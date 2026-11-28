@@ -1,0 +1,478 @@
+// JKD Montagne — Championnat de France de la Montagne
+"use strict";
+
+const $ = (s, r = document) => r.querySelector(s);
+const vue = $("#vue");
+const titre = $("#titre");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// ---------- Stockage local ----------
+const memo = {
+  lire(k, d) { try { const v = localStorage.getItem("jkdm." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  ecrire(k, v) { try { localStorage.setItem("jkdm." + k, JSON.stringify(v)); } catch { } },
+};
+const favoris = new Set(memo.lire("favoris", []));
+const estFavori = (nom) => favoris.has(nom);
+function basculerFavori(nom) {
+  favoris.has(nom) ? favoris.delete(nom) : favoris.add(nom);
+  memo.ecrire("favoris", [...favoris]);
+}
+
+// ---------- Données ----------
+const cache = new Map();
+async function charger(chemin, { frais = false } = {}) {
+  if (!frais && cache.has(chemin)) return cache.get(chemin);
+  try {
+    const r = await fetch("data/" + chemin, { cache: "no-cache" });
+    const j = r.ok ? await r.json() : null;
+    cache.set(chemin, j);
+    return j;
+  } catch { return cache.get(chemin) ?? null; }
+}
+
+// ---------- Formats ----------
+const MOIS = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const auj = () => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris" }).format(new Date());
+const jourMois = (iso) => { const [, m, j] = iso.split("-"); return { j: +j, m: MOIS[+m - 1] }; };
+function chrono(ms) {
+  if (ms == null) return "";
+  const m = Math.floor(ms / 60000), s = ((ms % 60000) / 1000).toFixed(3).padStart(6, "0");
+  return m ? `${m}:${s}` : (ms / 1000).toFixed(3);
+}
+const ecart = (ms) => (ms > 0 ? "+" + chrono(ms) : "");
+const nomCourt = (titre) => titre.replace(/^\d+\s*(ème|e|er)\s*/i, "").replace(/^Course de Côte\s*(Nationale\s*)?(PEA\s*)?(de |du |des |d')?/i, "").trim() || titre;
+const etatEpreuve = (e) => (e.debut <= auj() && auj() <= e.fin ? "encours" : e.fin < auj() ? "termine" : "avenir");
+
+// ---------- Navigation ----------
+let nettoyage = [];
+function quitterVue() { nettoyage.forEach((f) => f()); nettoyage = []; }
+function entete(t, retour) {
+  titre.innerHTML = t;
+  $("#retour").hidden = !retour;
+  $("#retour").onclick = () => (history.length > 1 ? history.back() : (location.hash = retour));
+}
+function marquerBarre(nom) {
+  document.querySelectorAll(".barre a").forEach((a) => a.dataset.nom === nom ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+}
+async function router() {
+  quitterVue();
+  document.body.classList.remove("ecran-video");
+  $("#choix-annee").hidden = true;
+  const [, page, a, b, c] = location.hash.split("/");
+  window.scrollTo(0, 0);
+  if (page === "e") return vueEpreuve(a, b, c);
+  if (page === "v") return vueVideo(a, b, c);
+  if (page === "f") return vueFavoris();
+  return vueAccueil(page === "s" ? a : null);
+}
+window.addEventListener("hashchange", router);
+
+// ---------- Accueil : prochaine manche + saison ----------
+async function vueAccueil(anneeDemandee) {
+  marquerBarre("saison");
+  entete("JKD <b>Montagne</b>");
+  vue.innerHTML = `<p class="vide-msg">Chargement…</p>`;
+  const index = await charger("index.json");
+  const annees = index?.annees || [];
+  if (!annees.length) { vue.innerHTML = `<p class="vide-msg">Les données ne sont pas encore disponibles. Reviens dans quelques minutes.</p>`; return; }
+
+  const saisons = await Promise.all(annees.map((a) => charger(`${a}/calendrier.json`)));
+  const toutes = saisons.flatMap((s) => s?.epreuves || []);
+  const prochaine = toutes.find((e) => e.fin >= auj());
+  const anneeDefaut = prochaine && toutes.some((e) => e.debut.startsWith(prochaine.debut.slice(0, 4)) && e.fin < auj()) ? +prochaine.debut.slice(0, 4) : annees.find((a) => saisons[annees.indexOf(a)]?.epreuves?.some((e) => e.fin < auj())) || annees[0];
+  const annee = +anneeDemandee || anneeDefaut;
+
+  const sel = $("#choix-annee");
+  sel.hidden = false;
+  sel.innerHTML = annees.map((a) => `<option ${a === annee ? "selected" : ""}>${a}</option>`).join("");
+  sel.onchange = () => (location.hash = "#/s/" + sel.value);
+
+  let html = "";
+  if (prochaine) {
+    const enCours = etatEpreuve(prochaine) === "encours";
+    const jours = Math.round((new Date(prochaine.debut) - new Date(auj())) / 864e5);
+    const d = jourMois(prochaine.debut), f = jourMois(prochaine.fin);
+    html += `<h2>${enCours ? "En ce moment" : "Prochaine manche"}</h2>
+      <a class="prochaine ${enCours ? "direct" : ""}" href="#/${enCours ? "v" : "e"}/${prochaine.debut.slice(0, 4)}/${prochaine.id}">
+        <span class="quoi">${d.j}${d.m !== f.m ? " " + d.m : ""} – ${f.j} ${f.m} ${prochaine.debut.slice(0, 4)}</span>
+        <span class="nom">${esc(nomCourt(prochaine.titre))}</span>
+        <span class="lieu">ASA ${esc(prochaine.club.toLowerCase().replace(/(^|\s)\S/g, (x) => x.toUpperCase()))}</span>
+        <span class="compte">${enCours ? "Direct" : jours <= 1 ? (jours === 1 ? "Demain" : "Aujourd'hui") : jours}${!enCours && jours > 1 ? "<small>jours</small>" : ""}</span>
+      </a>`;
+  } else {
+    html += `<h2>Prochaine manche</h2><p class="discret">Le calendrier de la saison prochaine n'est pas encore publié sur PatrickSoft.</p>`;
+  }
+
+  const saison = saisons[annees.indexOf(annee)]?.epreuves || [];
+  html += `<h2>Saison ${annee}</h2>`;
+  html += saison.length ? `<ul class="saison">${saison.map((e) => {
+    const etat = etatEpreuve(e), d = jourMois(e.debut);
+    const lab = { termine: "Terminé", encours: "En cours", avenir: "À venir" }[etat];
+    return `<li class="${etat === "termine" ? "passee" : ""}"><a href="#/e/${annee}/${e.id}">
+      <span class="date"><span>${d.j}</span>${d.m}</span>
+      <span><span class="titre">${esc(nomCourt(e.titre))}</span><br><span class="club">${esc(e.titre)}</span></span>
+      <span class="etiquette ${etat}">${lab}</span></a></li>`;
+  }).join("")}</ul>` : `<p class="vide-msg">Aucune manche publiée pour ${annee}.</p>`;
+  vue.innerHTML = html;
+}
+
+// ---------- Classement (rendu commun) ----------
+function lignesClassees(lignes) {
+  // Positions recalculées par série, à partir des temps.
+  const parSerie = new Map();
+  for (const l of lignes) { if (!parSerie.has(l.serie)) parSerie.set(l.serie, []); parSerie.get(l.serie).push(l); }
+  const res = [];
+  for (const [serie, ls] of parSerie) {
+    const avecT = ls.filter((l) => l.t).sort((a, b) => a.t - b.t);
+    const sansT = ls.filter((l) => !l.t);
+    avecT.forEach((l, i) => res.push({ ...l, rang: i + 1, ecart: l.t - avecT[0].t, serie }));
+    sansT.forEach((l) => res.push({ ...l, rang: null, ecart: null, serie }));
+  }
+  return res;
+}
+function rendreClassement(lignes, { filtre = {}, neuf = null } = {}) {
+  const q = (filtre.q || "").toLowerCase();
+  const visibles = lignes.filter((l) =>
+    (!filtre.serie || l.serie === filtre.serie) && (!filtre.grp || l.grp === filtre.grp) &&
+    (!filtre.fav || estFavori(l.pilote)) &&
+    (!q || l.pilote.toLowerCase().includes(q) || String(l.num) === q || l.voiture.toLowerCase().includes(q)));
+  if (!visibles.length) return `<div class="clt"><p class="vide-msg">${lignes.length ? "Aucun pilote ne correspond à ce filtre." : "Pas encore de temps sur cette montée."}</p></div>`;
+  let html = "", serie = null;
+  for (const l of visibles) {
+    if (l.serie !== serie) { serie = l.serie; html += `<div class="serie">${esc(serie)}</div>`; }
+    html += `<div class="ligne ${estFavori(l.pilote) ? "fav" : ""} ${neuf === l.num ? "neuf" : ""}">
+      <span class="pos">${l.rang ?? "–"}</span><span class="n">${l.num}</span>
+      <span class="qui"><b>${esc(l.pilote)}</b><small>${esc(l.voiture)} · ${esc(l.grp)} ${esc(l.cla)}</small></span>
+      <span class="t">${l.t ? chrono(l.t) : "—"}<small>${l.rang > 1 ? ecart(l.ecart) : ""}</small></span>
+      <button class="etoile" data-fav="${esc(l.pilote)}" aria-pressed="${estFavori(l.pilote)}" aria-label="Suivre ${esc(l.pilote)}">★</button>
+    </div>`;
+  }
+  return `<div class="clt">${html}</div>`;
+}
+function brancherEtoiles(zone, rafraichir) {
+  zone.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-fav]");
+    if (!b) return;
+    basculerFavori(b.dataset.fav);
+    rafraichir();
+  });
+}
+function filtresHtml(lignes, filtre) {
+  const series = [...new Set(lignes.map((l) => l.serie))];
+  const grps = [...new Set(lignes.map((l) => l.grp))].filter(Boolean).sort();
+  return `<div class="filtres">
+    ${series.length > 1 ? `<select data-f="serie"><option value="">Toutes séries</option>${series.map((s) => `<option ${filtre.serie === s ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>` : ""}
+    <select data-f="grp"><option value="">Tous groupes</option>${grps.map((g) => `<option ${filtre.grp === g ? "selected" : ""}>${esc(g)}</option>`).join("")}</select>
+    <select data-f="fav"><option value="">Tous les pilotes</option><option value="1" ${filtre.fav ? "selected" : ""}>Mes pilotes</option></select>
+    <input type="search" data-f="q" placeholder="N°, pilote, voiture" value="${esc(filtre.q || "")}" enterkeyhint="search">
+  </div>`;
+}
+function brancherFiltres(zone, filtre, rafraichir) {
+  zone.addEventListener("input", (ev) => {
+    const k = ev.target.dataset?.f;
+    if (!k) return;
+    filtre[k] = ev.target.value;
+    memo.ecrire("filtre", { serie: filtre.serie, grp: filtre.grp, fav: filtre.fav });
+    rafraichir(k !== "q");
+  });
+}
+
+// ---------- Vue épreuve ----------
+async function vueEpreuve(annee, id, esDemande) {
+  marquerBarre("saison");
+  entete("Épreuve", "#/s/" + annee);
+  vue.innerHTML = `<p class="vide-msg">Chargement…</p>`;
+  const ep = await charger(`${annee}/${id}.json`);
+  if (!ep) { vue.innerHTML = `<p class="vide-msg">Cette épreuve n'est pas encore disponible.</p>`; return; }
+  entete(esc(nomCourt(ep.titre)), "#/s/" + annee);
+
+  const onglets = [...ep.montees, ...(ep.final ? [{ ...ep.final, es: "final", court: "Final" }] : [])];
+  const avecTemps = onglets.filter((o) => o.lignes?.length && o.es !== "final");
+  let choix = esDemande ? (esDemande === "final" ? "final" : +esDemande) : (ep.final?.lignes?.length ? "final" : (avecTemps.at(-1) || onglets[0] || {}).es);
+  const filtre = { ...memo.lire("filtre", {}), q: "" };
+
+  vue.innerHTML = `
+    <h2>${esc(ep.titre)}</h2>
+    <p class="discret">${esc(ep.sousTitre)} · ${esc(ep.statut || "")}</p>
+    <div class="commandes"><a class="bouton fort" id="regarder">▶ Regarder avec la vidéo</a></div>
+    <div class="puces" role="group" aria-label="Montées">${onglets.map((o) => `<button data-es="${o.es}" class="${o.lignes?.length ? "" : "vide"}">${esc(o.court)}</button>`).join("")}</div>
+    <div id="infos" class="discret"></div>
+    <div id="zone-filtres"></div>
+    <div id="zone-clt"></div>`;
+
+  const afficher = (refiltres = true) => {
+    const o = onglets.find((x) => x.es === choix) || onglets[0];
+    if (!o) { $("#zone-clt").innerHTML = `<p class="vide-msg">Programme pas encore publié.</p>`; return; }
+    vue.querySelectorAll(".puces button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.es === String(o.es))));
+    $("#infos").textContent = [o.nom, o.km && o.km + " km", o.jour, o.heure].filter(Boolean).join(" · ");
+    const lignes = o.es === "final" ? o.lignes.map((l) => ({ ...l, rang: l.pos, ecart: null })) : lignesClassees(o.lignes || []);
+    if (o.es === "final") { const t1 = {}; lignes.forEach((l) => { t1[l.serie] ??= l.t; l.ecart = l.t - t1[l.serie]; }); }
+    if (refiltres) $("#zone-filtres").innerHTML = o.lignes?.length ? filtresHtml(lignes, filtre) : "";
+    $("#zone-clt").innerHTML = rendreClassement(lignes, { filtre });
+    $("#regarder").href = `#/v/${annee}/${id}/${o.es === "final" ? (avecTemps.at(-1)?.es || ep.montees[0]?.es || "") : o.es}`;
+    history.replaceState(null, "", `#/e/${annee}/${id}/${o.es}`);
+  };
+  vue.querySelector(".puces").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    choix = b.dataset.es === "final" ? "final" : +b.dataset.es; afficher();
+  });
+  brancherFiltres($("#zone-filtres"), filtre, afficher);
+  brancherEtoiles($("#zone-clt"), () => afficher(false));
+  afficher();
+}
+
+// ---------- YouTube ----------
+function idYoutube(url) {
+  const m = (url || "").match(/(?:youtu\.be\/|v=|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/);
+  return m ? m[1] : /^[\w-]{11}$/.test(url || "") ? url : null;
+}
+function debutYoutube(url) {
+  const m = (url || "").match(/[?&]t=(?:(\d+)h)?(?:(\d+)m)?(\d+)s?/);
+  return m ? (+(m[1] || 0)) * 3600 + (+(m[2] || 0)) * 60 + +m[3] : 0;
+}
+let apiYoutube = null;
+function chargerApiYoutube() {
+  if (apiYoutube) return apiYoutube;
+  apiYoutube = new Promise((ok) => {
+    window.onYouTubeIframeAPIReady = () => ok(window.YT);
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+  });
+  return apiYoutube;
+}
+
+// ---------- Vue vidéo : classement au rythme de la vidéo ----------
+async function vueVideo(annee, id, esDemande) {
+  marquerBarre("saison");
+  document.body.classList.add("ecran-video");
+  entete("Vidéo", `#/e/${annee}/${id}`);
+  vue.innerHTML = `<p class="vide-msg">Chargement…</p>`;
+  let [ep, chronoData] = await Promise.all([charger(`${annee}/${id}.json`, { frais: true }), charger(`${annee}/${id}-chrono.json`, { frais: true })]);
+  if (!ep) { vue.innerHTML = `<p class="vide-msg">Cette épreuve n'est pas encore disponible.</p>`; return; }
+  entete(esc(nomCourt(ep.titre)), `#/e/${annee}/${id}`);
+  const enCours = etatEpreuve(ep) === "encours";
+
+  let es = +esDemande || (ep.montees.filter((m) => m.lignes.length).at(-1) || ep.montees[0])?.es;
+  const filtre = { ...memo.lire("filtre", {}), q: "" };
+  let joueur = null, minuteur = null, dernierNeuf = null;
+
+  vue.innerHTML = `<div id="ecran">
+    <div class="video"><div class="cadre"><div id="joueur"></div></div><div class="panneau attente" id="panneau"></div></div>
+    <div>
+      <div class="puces" role="group" aria-label="Montées" style="margin-top:12px">${ep.montees.map((m) => `<button data-es="${m.es}" class="${m.lignes.length ? "" : "vide"}">${esc(m.court)}</button>`).join("")}</div>
+      <form class="lien-video" id="form-lien"><input id="lien" type="url" inputmode="url" placeholder="Colle le lien YouTube FFSA TV"><button class="bouton">Charger</button></form>
+      <div class="commandes"><div class="mode" role="group" aria-label="Mode">
+        <button data-mode="auto">Synchro auto</button><button data-mode="bouton">Bouton</button><button data-mode="tout">Tout voir</button>
+      </div></div>
+      <div id="zone-mode"></div>
+      <div id="zone-filtres"></div>
+      <div id="zone-clt"></div>
+    </div></div>`;
+  const ecran = $("#ecran");
+
+  // --- état par montée ---
+  const cle = () => `video.${id}.${es}`;
+  const etatMontee = () => memo.lire(cle(), {});
+  const majEtat = (p) => memo.ecrire(cle(), { ...etatMontee(), ...p });
+  const montee = () => ep.montees.find((m) => m.es === es) || ep.montees[0];
+  const passages = () => {
+    const m = Object.values(chronoData?.montees || {}).find((x) => x.es === es || x.nom === montee()?.nom);
+    return m ? m.passages : [];
+  };
+  const passagesDates = () => passages().filter((p) => p.heure).sort((a, b) => a.heure - b.heure);
+  const autoPossible = () => passagesDates().length >= 3;
+  const ordreDepart = () => {
+    const m = montee();
+    const essai = /essai/i.test(m.court + m.nom);
+    const liste = ep.departs.find((d) => (essai ? /essai/i : /course/i).test(d.nom)) || ep.departs[0];
+    const ordre = liste ? liste.ordre.map((x) => x.num) : [];
+    const vus = new Set();
+    return ordre.filter((n) => !vus.has(n) && vus.add(n)).concat(m.lignes.map((l) => l.num).filter((n) => !ordre.includes(n)));
+  };
+  const mode = () => etatMontee().mode || (enCours ? "tout" : autoPossible() ? "auto" : "bouton");
+  const tempsVideo = () => (joueur?.getCurrentTime ? joueur.getCurrentTime() * 1000 : 0);
+
+  // --- numéros dévoilés selon le mode ---
+  function devoiles() {
+    const m = montee();
+    if (mode() === "tout") return { nums: m.lignes.map((l) => l.num), dernier: null };
+    if (mode() === "bouton") { const r = etatMontee().reveles || []; return { nums: r, dernier: r.at(-1) ?? null }; }
+    const dec = etatMontee().decalage;
+    if (dec == null) return { nums: [], dernier: null };
+    const vt = dec + tempsVideo();
+    const datees = passagesDates().filter((p) => p.heure <= vt);
+    const sansHeure = datees.length ? passages().filter((p) => !p.heure).map((p) => p.num) : [];
+    return { nums: [...sansHeure, ...datees.map((p) => p.num)], dernier: datees.at(-1)?.num ?? null };
+  }
+
+  function majPanneau(lignes, dernier) {
+    const p = $("#panneau");
+    const l = lignes.find((x) => x.num === dernier);
+    if (!l) {
+      p.className = "panneau attente";
+      p.innerHTML = `<span class="rang">–</span><span class="qui"><b>En attente d'une arrivée</b><small>${esc(montee()?.nom || "")}</small></span><span class="chrono"></span>`;
+      return;
+    }
+    p.className = "panneau";
+    p.innerHTML = `<span class="rang">${l.rang ?? "–"}</span>
+      <span class="qui"><b>${l.num} · ${esc(l.pilote)}</b><small>${esc(l.voiture)} · ${esc(l.grp)} ${esc(l.cla)}</small></span>
+      <span class="chrono">${l.t ? chrono(l.t) : "—"}<small>${l.rang > 1 ? ecart(l.ecart) : l.rang === 1 ? "Meilleur temps" : "Pas de temps"}</small></span>`;
+  }
+
+  let signature = "";
+  function afficher(forcer = false) {
+    const m = montee(); if (!m) return;
+    const { nums, dernier } = devoiles();
+    const sig = mode() + "|" + nums.join(",") + "|" + JSON.stringify(filtre) + "|" + favoris.size;
+    if (!forcer && sig === signature) return;
+    signature = sig;
+    const set = new Set(nums);
+    const lignes = lignesClassees(m.lignes.filter((l) => set.has(l.num)));
+    // pilotes dévoilés sans temps (bouton sur un abandonné, par ex.)
+    if (mode() === "bouton") for (const n of nums) if (!m.lignes.some((l) => l.num === n)) {
+      const d = ep.departs.flatMap((x) => x.ordre).find((x) => x.num === n);
+      if (d) lignes.push({ ...d, serie: "Sans temps", t: null, rang: null });
+    }
+    if (dernier !== dernierNeuf) dernierNeuf = dernier;
+    majPanneau(lignes, dernier);
+    if (forcer || !$("#zone-filtres").innerHTML) $("#zone-filtres").innerHTML = filtresHtml(m.lignes.length ? lignesClassees(m.lignes) : [], filtre);
+    $("#zone-clt").innerHTML = rendreClassement(lignes, { filtre, neuf: dernier });
+    if (mode() === "bouton") rendreBouton();
+  }
+
+  // --- panneaux de mode ---
+  function rendreMode() {
+    vue.querySelectorAll(".mode button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode())));
+    vue.querySelector('[data-mode="auto"]').disabled = !autoPossible();
+    const z = $("#zone-mode");
+    if (mode() === "tout") {
+      z.innerHTML = enCours ? `<p class="discret">Classement complet, mis à jour toutes les minutes pendant la course.</p>` : `<p class="discret">Tous les temps de la montée sont affichés.</p>`;
+    } else if (mode() === "auto") {
+      const dec = etatMontee().decalage;
+      if (dec == null) {
+        z.innerHTML = `<div class="aide"><p><b>Calage de la vidéo</b></p><p>Lance la vidéo et mets-la en pause au moment où une voiture franchit l'arrivée, puis choisis cette voiture ci-dessous.</p></div>
+          <div class="calage">${passagesDates().map((p) => { const l = montee().lignes.find((x) => x.num === p.num); return `<button data-caler="${p.num}"><b>${p.num}</b> · ${esc(l?.pilote || "")} <span class="discret">${esc(l?.voiture || "")}</span></button>`; }).join("")}</div>`;
+      } else {
+        z.innerHTML = `<div class="commandes"><span class="discret">Réglage :</span>
+          <button class="bouton" data-regler="-5000">−5 s</button><button class="bouton" data-regler="-1000">−1 s</button>
+          <button class="bouton" data-regler="1000">+1 s</button><button class="bouton" data-regler="5000">+5 s</button>
+          <button class="bouton" data-recaler>Recaler</button></div>`;
+      }
+    } else {
+      z.innerHTML = `<div id="zone-bouton"></div>`;
+      rendreBouton();
+    }
+  }
+  function rendreBouton() {
+    const zb = $("#zone-bouton"); if (!zb) return;
+    const ordre = ordreDepart();
+    const st = etatMontee();
+    const i = st.i || 0;
+    const n = ordre[i];
+    const m = montee();
+    const info = n != null ? (m.lignes.find((l) => l.num === n) || ep.departs.flatMap((x) => x.ordre).find((x) => x.num === n)) : null;
+    zb.innerHTML = `
+      <div class="prochain">${n != null ? `<span class="discret">Prochain au départ (${i + 1}/${ordre.length})</span><br><b>${n} · ${esc(info?.pilote || "")}</b><br><span class="discret">${esc(info?.voiture || "")} · ${esc(info?.grp || "")} ${esc(info?.cla || "")}</span>` : `<b>Tous les pilotes sont passés.</b>`}</div>
+      <div class="commandes">
+        <button class="bouton fort large" data-act="arrive" ${n == null ? "disabled" : ""}>Arrivé</button>
+        <button class="bouton" data-act="passer" ${n == null ? "disabled" : ""}>Passer</button>
+        <button class="bouton" data-act="annuler" ${i === 0 ? "disabled" : ""}>Annuler</button>
+      </div>`;
+  }
+
+  ecran.addEventListener("click", (ev) => {
+    const t = ev.target.closest("button"); if (!t || t.dataset.fav) return;
+    if (t.dataset.mode) { majEtat({ mode: t.dataset.mode }); rendreMode(); afficher(true); }
+    else if (t.dataset.caler) {
+      const p = passagesDates().find((x) => x.num === +t.dataset.caler);
+      majEtat({ decalage: p.heure - tempsVideo() }); rendreMode(); afficher(true);
+    } else if (t.dataset.regler) { majEtat({ decalage: etatMontee().decalage - +t.dataset.regler }); afficher(true); }
+    else if (t.hasAttribute("data-recaler")) { majEtat({ decalage: null }); rendreMode(); afficher(true); }
+    else if (t.dataset.act) {
+      const st = etatMontee(), ordre = ordreDepart(), i = st.i || 0;
+      const reveles = st.reveles || [], hist = st.hist || [];
+      if (t.dataset.act === "arrive") majEtat({ i: i + 1, reveles: [...reveles, ordre[i]], hist: [...hist, "a"] });
+      if (t.dataset.act === "passer") majEtat({ i: i + 1, hist: [...hist, "p"] });
+      if (t.dataset.act === "annuler") { const h = hist.at(-1); majEtat({ i: Math.max(0, i - 1), reveles: h === "a" ? reveles.slice(0, -1) : reveles, hist: hist.slice(0, -1) }); }
+      afficher(true);
+    }
+  });
+  vue.querySelector(".puces").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-es]"); if (!b) return;
+    es = +b.dataset.es; history.replaceState(null, "", `#/v/${annee}/${id}/${es}`);
+    choisirMontee();
+  });
+  brancherFiltres($("#zone-filtres"), filtre, (f) => afficher(f));
+  brancherEtoiles($("#zone-clt"), () => afficher(true));
+
+  // --- vidéo ---
+  async function chargerVideo(url) {
+    const vid = idYoutube(url);
+    if (!vid) return;
+    memo.ecrire(`video.${id}.lien`, url);
+    majEtat({ lien: url });
+    const YT = await chargerApiYoutube();
+    if (joueur && joueur.loadVideoById) {
+      if (joueur.getVideoData?.().video_id !== vid) joueur.cueVideoById({ videoId: vid, startSeconds: debutYoutube(url) });
+      return;
+    }
+    joueur = new YT.Player("joueur", { videoId: vid, playerVars: { playsinline: 1, rel: 0, start: debutYoutube(url) } });
+  }
+  $("#form-lien").addEventListener("submit", (ev) => { ev.preventDefault(); chargerVideo($("#lien").value.trim()); });
+
+  function choisirMontee() {
+    vue.querySelectorAll(".puces button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.es === es)));
+    const lien = etatMontee().lien || memo.lire(`video.${id}.lien`, "");
+    $("#lien").value = lien;
+    if (lien) chargerVideo(lien);
+    $("#zone-filtres").innerHTML = "";
+    rendreMode();
+    afficher(true);
+  }
+  choisirMontee();
+
+  minuteur = setInterval(() => { if (mode() === "auto") afficher(); }, 400);
+  let rechargement = null;
+  if (enCours) rechargement = setInterval(async () => {
+    [ep, chronoData] = await Promise.all([charger(`${annee}/${id}.json`, { frais: true }), charger(`${annee}/${id}-chrono.json`, { frais: true })]);
+    afficher(true);
+  }, 60000);
+  nettoyage.push(() => { clearInterval(minuteur); clearInterval(rechargement); try { joueur?.destroy(); } catch { } joueur = null; });
+}
+
+// ---------- Mes pilotes ----------
+async function vueFavoris() {
+  marquerBarre("favoris");
+  entete("Mes pilotes");
+  if (!favoris.size) {
+    vue.innerHTML = `<h2>Mes pilotes</h2><p class="vide-msg">Touche l'étoile à côté d'un pilote dans un classement pour le suivre ici.</p>`;
+    return;
+  }
+  vue.innerHTML = `<p class="vide-msg">Chargement…</p>`;
+  const index = await charger("index.json");
+  let epreuves = [];
+  for (const a of index?.annees || []) {
+    const cal = await charger(`${a}/calendrier.json`);
+    const passees = (cal?.epreuves || []).filter((e) => e.debut <= auj());
+    if (passees.length) { epreuves = await Promise.all(passees.map((e) => charger(`${a}/${e.id}.json`))); break; }
+  }
+  epreuves = epreuves.filter(Boolean);
+  const blocs = [...favoris].sort().map((nom) => {
+    const res = epreuves.map((ep) => {
+      const f = ep.final?.lignes.find((l) => l.pilote === nom);
+      const vu = f || ep.montees.flatMap((m) => m.lignes).find((l) => l.pilote === nom);
+      return vu ? { ep, f, vu } : null;
+    }).filter(Boolean);
+    const voiture = res.at(-1)?.vu.voiture || "";
+    return `<div class="pilote"><header><b>${esc(nom)}</b><button class="etoile" data-fav="${esc(nom)}" aria-pressed="true" aria-label="Ne plus suivre">★</button></header>
+      <span class="discret">${esc(voiture)}</span>
+      ${res.length ? `<table>${res.map((r) => `<tr><td><a href="#/e/${r.ep.debut.slice(0, 4)}/${r.ep.id}">${esc(nomCourt(r.ep.titre))}</a></td><td>${r.f ? `${r.f.pos}<sup>e</sup> · ${chrono(r.f.t)}` : "Non classé"}</td></tr>`).join("")}</table>` : `<p class="discret">Pas encore de résultat cette saison.</p>`}</div>`;
+  });
+  vue.innerHTML = `<h2>Mes pilotes</h2><p class="discret">Classement final de chaque manche de la saison.</p><div class="favoris-liste">${blocs.join("")}</div>`;
+  brancherEtoiles($(".favoris-liste"), vueFavoris);
+}
+
+// ---------- Démarrage ----------
+router();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });

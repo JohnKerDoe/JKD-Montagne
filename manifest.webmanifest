@@ -1,0 +1,16 @@
+{
+  "name": "JKD Montagne",
+  "short_name": "JKD Montagne",
+  "description": "Championnat de France de la Montagne : calendrier, classements et vidéos FFSA TV synchronisées.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8edef",
+  "theme_color": "#262b31",
+  "lang": "fr",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
