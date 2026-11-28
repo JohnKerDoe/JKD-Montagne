@@ -1,0 +1,253 @@
+// pksoft.fr — page Direct d'un rallye (aucune dépendance).
+// - Options (menu hamburger) gardées dans le navigateur, par meeting.
+// - Version du meeting contrôlée toutes les 5 s ; tableaux rechargés seulement quand elle change.
+// - Par tableau : Fixe, Dernier arrivé (centré sur le dernier concurrent arrivé), Défilement
+//   (lent, pause de 5 s sur le premier avant chaque cycle).
+// - Sélection d'un groupe ou d'une catégorie : positions, flèches et écarts recalculés dans la sélection.
+// - Logos en haut / en bas : un à la fois, changement toutes les 5 s.
+(function () {
+    "use strict";
+
+    var corps = document.body;
+    var base = corps.getAttribute("data-base");
+    var meet = corps.getAttribute("data-meet");
+    var version = corps.getAttribute("data-version");
+    var etat = parseInt(corps.getAttribute("data-etat"), 10) || 0;
+    var CLE = "pks-direct:" + base + ":" + meet;
+
+    // Vitesse du défilement (menu), en pixels par seconde.
+    var VITESSES = { lente: 22, normale: 35, rapide: 55, "tres-rapide": 85 };
+    var PAUSE_HAUT = 5000;    // pause sur le premier avant chaque cycle
+    var PAUSE_BAS = 2000;     // pause sur le dernier avant de revenir en haut
+    var PAUSE_MAIN = 10000;   // défilement suspendu après une action du visiteur
+
+    /* ---------- Options ---------- */
+    var opts = { epr: "fixe", gen: "fixe", sel: "", es: "0", vit: "normale" };
+    try {
+        var lu = JSON.parse(localStorage.getItem(CLE) || "{}");
+        ["epr", "gen", "sel", "es", "vit"].forEach(function (k) { if (typeof lu[k] === "string") opts[k] = lu[k]; });
+    } catch (e) { }
+    var enregistrer = function () { try { localStorage.setItem(CLE, JSON.stringify(opts)); } catch (e) { } };
+
+    var menu = document.getElementById("dir-menu");
+    var bouton = document.querySelector(".dir-menu-btn");
+    if (menu && bouton) {
+        bouton.addEventListener("click", function () {
+            if (typeof menu.showModal === "function") menu.showModal(); else menu.setAttribute("open", "");
+        });
+        menu.addEventListener("click", function (e) { if (e.target === menu) menu.close(); });
+        menu.querySelectorAll("select[data-option]").forEach(function (s) {
+            var k = s.getAttribute("data-option");
+            // Valeur gardée qui n'existe plus (autre meeting, épreuve retirée) : valeur par défaut.
+            if (Array.prototype.some.call(s.options, function (o) { return o.value === opts[k]; })) s.value = opts[k];
+            else opts[k] = s.options[0].value;
+            s.addEventListener("change", function () {
+                opts[k] = s.value;
+                enregistrer();
+                if (k === "es") charger();
+                else { if (k === "epr" || k === "gen") reinitialiser(k); appliquer(); }
+            });
+        });
+    }
+
+    /* ---------- Formatage (tronqué, jamais arrondi) ---------- */
+    var deux = function (n) { return (n < 10 ? "0" : "") + n; };
+    var ecart = function (ms, prec) {
+        var dec = Math.max(0, Math.min(3, prec));
+        var pas = Math.pow(10, 3 - dec);
+        var a = Math.floor(Math.abs(ms) / pas) * pas;
+        var s = a / 1000;
+        var h = Math.floor(s / 3600), mn = Math.floor((s - h * 3600) / 60), sec = s - h * 3600 - mn * 60;
+        var secTxt = (Math.floor(sec * Math.pow(10, dec) + 1e-6) / Math.pow(10, dec)).toFixed(dec);
+        if (s < 60) return secTxt;
+        if (sec < 10) secTxt = "0" + secTxt;
+        return h > 0 ? h + ":" + deux(mn) + ":" + secTxt : mn + ":" + secTxt;
+    };
+
+    /* ---------- Sélection et positions ---------- */
+    var retenue = function (l) {
+        if (!opts.sel) return true;
+        var type = opts.sel.charAt(0), code = opts.sel.substring(2);
+        if (type === "g") return l.getAttribute("data-grp") === code;
+        return (l.getAttribute("data-cat") || "").indexOf("|" + code + "|") >= 0;
+    };
+
+    var calculer = function (bloc, prec) {
+        var lignes = Array.prototype.slice.call(bloc.querySelectorAll(".dir-defil .dir-ligne"));
+        var vues = lignes.filter(function (l) { var ok = retenue(l); l.hidden = !ok; return ok; });
+        // Rang précédent dans la sélection : ordre des rangs précédents du classement complet.
+        var avecPrec = vues.filter(function (l) { return (parseInt(l.getAttribute("data-prec"), 10) || 0) > 0; })
+            .sort(function (a, b) { return parseInt(a.getAttribute("data-prec"), 10) - parseInt(b.getAttribute("data-prec"), 10); });
+        var rangPrec = new Map();
+        avecPrec.forEach(function (l, i) { rangPrec.set(l, i + 1); });
+        var premier = vues.length ? parseFloat(vues[0].getAttribute("data-ms")) : 0;
+        vues.forEach(function (l, i) {
+            var pos = i + 1, rp = rangPrec.get(l) || 0;
+            l.querySelector(".c-pos").textContent = pos;
+            var f = l.querySelector(".fleche");
+            if (f) f.className = "fleche" + (rp > 0 && rp !== pos ? (pos < rp ? " monte" : " descend") : "");
+            var ms = parseFloat(l.getAttribute("data-ms"));
+            l.querySelector(".c-ecart").textContent = ms > premier ? "+ " + ecart(ms - premier, prec) : "";
+        });
+        var nb = bloc.querySelector(".dir-nb");
+        if (nb) {
+            var total = parseInt(nb.getAttribute("data-total"), 10) || 0;
+            nb.textContent = (opts.sel ? vues.length + " / " + total : total) + " classé" + ((opts.sel ? vues.length : total) > 1 ? "s" : "");
+        }
+    };
+
+    /* ---------- Modes d'affichage ---------- */
+    var etats = { epr: { phase: "pause", jusqua: 0, main: 0 }, gen: { phase: "pause", jusqua: 0, main: 0 } };
+    var reinitialiser = function (k) { etats[k] = { phase: "pause", jusqua: performance.now() + PAUSE_HAUT, main: 0 }; };
+
+    var centrerDernier = function (bloc) {
+        var tables = document.getElementById("dir-tables");
+        var num = tables && tables.getAttribute("data-dernier");
+        var zone = bloc.querySelector(".dir-defil");
+        bloc.querySelectorAll(".dir-ligne.dernier").forEach(function (l) { l.classList.remove("dernier"); });
+        if (!num || !zone) return;
+        var l = zone.querySelector('.dir-ligne[data-num="' + (window.CSS && CSS.escape ? CSS.escape(num) : num) + '"]');
+        if (!l || l.hidden) return;
+        l.classList.add("dernier");
+        // .dir-defil est positionné (CSS) : offsetTop de la ligne est relatif à la zone.
+        zone.scrollTop = Math.max(0, l.offsetTop - (zone.clientHeight - l.offsetHeight) / 2);
+    };
+
+    var appliquer = function () {
+        var tables = document.getElementById("dir-tables");
+        if (!tables) return;
+        var prec = parseInt(tables.getAttribute("data-prec"), 10) || 1;
+        tables.querySelectorAll(".dir-bloc").forEach(function (bloc) {
+            var k = bloc.getAttribute("data-bloc");
+            calculer(bloc, prec);
+            bloc.classList.toggle("mode-defil", opts[k] === "defil");
+            if (opts[k] === "dernier") centrerDernier(bloc);
+            else bloc.querySelectorAll(".dir-ligne.dernier").forEach(function (l) { l.classList.remove("dernier"); });
+        });
+    };
+
+    // Défilement continu (requestAnimationFrame) ; positions fractionnaires gardées à part.
+    var positions = { epr: 0, gen: 0 };
+    var derniereImage = 0;
+    var animer = function (t) {
+        var dt = derniereImage ? Math.min(100, t - derniereImage) : 0;
+        derniereImage = t;
+        document.querySelectorAll(".dir-bloc").forEach(function (bloc) {
+            var k = bloc.getAttribute("data-bloc");
+            if (opts[k] !== "defil") return;
+            var zone = bloc.querySelector(".dir-defil");
+            var e = etats[k];
+            if (!zone || t < e.main) { positions[k] = zone ? zone.scrollTop : 0; return; }
+            var max = zone.scrollHeight - zone.clientHeight;
+            if (max <= 1) return;
+            if (e.phase === "pause") {
+                if (t >= e.jusqua) { e.phase = "defil"; positions[k] = zone.scrollTop; }
+                return;
+            }
+            if (e.phase === "bas") {
+                if (t >= e.jusqua) { zone.scrollTop = 0; positions[k] = 0; e.phase = "pause"; e.jusqua = t + PAUSE_HAUT; }
+                return;
+            }
+            positions[k] += (VITESSES[opts.vit] || VITESSES.normale) * dt / 1000;
+            if (positions[k] >= max) { positions[k] = max; e.phase = "bas"; e.jusqua = t + PAUSE_BAS; }
+            zone.scrollTop = positions[k];
+        });
+        requestAnimationFrame(animer);
+    };
+
+    // Action du visiteur sur un tableau qui défile : pause de quelques secondes.
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (type) {
+        document.addEventListener(type, function (ev) {
+            var bloc = ev.target && ev.target.closest && ev.target.closest(".dir-bloc");
+            if (!bloc) return;
+            var k = bloc.getAttribute("data-bloc");
+            if (opts[k] === "defil") { etats[k].main = performance.now() + PAUSE_MAIN; etats[k].phase = "defil"; }
+        }, { passive: true });
+    });
+
+    /* ---------- Rechargement des tableaux ---------- */
+    var enCours = false;
+    var charger = function () {
+        if (enCours) return;
+        enCours = true;
+        var avant = document.getElementById("dir-tables");
+        var hauteurs = {};
+        if (avant) avant.querySelectorAll(".dir-bloc").forEach(function (b) {
+            var z = b.querySelector(".dir-defil");
+            hauteurs[b.getAttribute("data-bloc")] = z ? z.scrollTop : 0;
+        });
+        var eprAvant = avant ? avant.getAttribute("data-epr") : null;
+        fetch("/direct/" + base + "/" + meet + "?f=1&es=" + encodeURIComponent(opts.es), { headers: { "Accept": "text/html", "X-Pks-Auto": "1" }, cache: "no-store" })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then(function (html) {
+                var tmp = document.createElement("div");
+                tmp.innerHTML = html;
+                var nouveau = tmp.querySelector("#dir-tables");
+                if (!nouveau || !avant) return;
+                avant.replaceWith(nouveau);
+                var memeEpreuve = nouveau.getAttribute("data-epr") === eprAvant;
+                nouveau.querySelectorAll(".dir-bloc").forEach(function (b) {
+                    var k = b.getAttribute("data-bloc");
+                    var z = b.querySelector(".dir-defil");
+                    // Même épreuve : on garde la position (Fixe, Défilement) ; nouvelle épreuve : retour en haut.
+                    if (z && memeEpreuve && hauteurs[k] != null) { z.scrollTop = hauteurs[k]; positions[k] = hauteurs[k]; }
+                    else { positions[k] = 0; reinitialiser(k); }
+                });
+                appliquer();
+            })
+            .catch(function () { })
+            .finally(function () { enCours = false; });
+    };
+
+    var pause = false, arret = false;
+    var controler = function () {
+        fetch("/meeting/" + base + "/" + meet + "/version", { cache: "no-store", headers: { "X-Pks-Auto": "1" } })
+            .then(function (r) {
+                if (r.status === 429) { pause = true; return null; }      // trop de requêtes : on ralentit
+                if (r.status === 403) { arret = true; return null; }      // accès refusé : on n'insiste pas
+                return r.ok ? r.json() : null;
+            })
+            .then(function (v) {
+                if (!v) return;
+                etat = v.etat;
+                if (v.version !== version) { version = v.version; charger(); }
+            })
+            .catch(function () { })
+            .finally(function () {
+                // Meeting terminé : contrôle espacé (une correction reste possible).
+                if (arret) return;
+                window.setTimeout(controler, etat === 2 || pause ? 60000 : 5000);
+                pause = false;
+            });
+    };
+
+    /* ---------- Logos ---------- */
+    document.querySelectorAll(".dir-logos").forEach(function (zone) {
+        var imgs = zone.querySelectorAll("img");
+        if (imgs.length < 2) return;
+        var i = 0;
+        window.setInterval(function () {
+            imgs[i].classList.remove("actif");
+            i = (i + 1) % imgs.length;
+            imgs[i].classList.add("actif");
+        }, 5000);
+    });
+    // Logo introuvable : retiré plutôt qu'affiché cassé.
+    document.addEventListener("error", function (e) {
+        var t = e.target;
+        if (t && t.tagName === "IMG" && t.parentElement && t.parentElement.classList.contains("dir-logos")) {
+            var zone = t.parentElement;
+            t.remove();
+            if (!zone.querySelector("img")) zone.remove();
+            else if (!zone.querySelector("img.actif")) zone.querySelector("img").classList.add("actif");
+        }
+    }, true);
+
+    /* ---------- Démarrage ---------- */
+    reinitialiser("epr");
+    reinitialiser("gen");
+    if (opts.es !== "0") charger(); else appliquer();
+    window.addEventListener("resize", function () { ["epr", "gen"].forEach(function (k) { if (opts[k] === "dernier") appliquer(); }); });
+    requestAnimationFrame(animer);
+    window.setTimeout(controler, 5000);
+})();
