@@ -1,3 +1,0 @@
-src="/js/direct-cote.js?v=dW-GjwSzsEWdc0xpigCF9fv0MTilsdDWH4HIdlCHK0c"
-src="/js/direct.js?v=1Z9JmRTHDThyfABBo_MlIgEzi135ow6BJkHocU6AjqI"
-src="/js/site.js?v=Hkym5gouZKyDS-6eplnIZyrxrc_UDIRUtyYwRhmvLag"

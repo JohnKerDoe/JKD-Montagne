@@ -1,0 +1,24 @@
+name: Direct (heures de passage)
+on:
+  schedule:
+    - cron: "*/20 5-18 * * 5,6,0"   # vendredi, samedi, dimanche en journée
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: direct
+  cancel-in-progress: false
+jobs:
+  direct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Enregistrer le direct
+        run: |
+          git config user.name "jkd-montagne-bot"
+          git config user.email "actions@github.com"
+          node scripts/direct.mjs

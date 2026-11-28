@@ -1,0 +1,39 @@
+name: Synchro résultats
+on:
+  schedule:
+    - cron: "23 4 * * *"      # chaque nuit
+    - cron: "41 19 * * 0"     # dimanche soir, après les courses
+  workflow_dispatch:
+    inputs:
+      annees:
+        description: "Années (ex : 2024 2025 2026), vide = année précédente, en cours, suivante"
+        required: false
+      epreuve:
+        description: "Ou un n° d'épreuve PatrickSoft à relire (ex : 2312)"
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: donnees
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Synchroniser
+        run: |
+          if [ -n "${{ inputs.epreuve }}" ]; then node scripts/sync.mjs --epreuve ${{ inputs.epreuve }}
+          else node scripts/sync.mjs ${{ inputs.annees }}; fi
+      - name: Enregistrer
+        run: |
+          git config user.name "jkd-montagne-bot"
+          git config user.email "actions@github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Synchro résultats"
+          git push -q || (git pull -q --rebase -X theirs && git push -q)
