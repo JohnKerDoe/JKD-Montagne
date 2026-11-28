@@ -15,17 +15,21 @@ jobs:
           mkdir -p raw
           UA="Mozilla/5.0 (Linux; Android 14) JKD-Montagne"
           get() { curl -sL -A "$UA" "https://5.pksoft.fr$1" -o "raw/$2" -w "$1 %{http_code} %{size_download}\n" >> raw/_log.txt || true; }
-          get "/meetings" meetings.html
-          get "/meetings?categorie=2&annee=2026&vue=tableau" meetings_2026_tableau.html
-          for c in 1 3 4 5 6 7 8 9 10 11 12; do get "/meetings?categorie=$c&annee=2026&vue=tableau" "meetings_cat$c.html"; done
-          get "/meeting/1/2312" mtg2312.html
-          for t in programme classements engages departs direct affichage synthese infos; do get "/meeting/1/2312/$t" "mtg2312_$t.html"; done
-          get "/meeting/1/2525/direct" mtg2525_direct.html
-          get "/meeting/1/2525/classements" mtg2525_classements.html
-          get "/meeting/1/2533" mtg2533.html
-          get "/pilotes" pilotes.html
-          grep -ohE '(src|href)="[^"]+\.js[^"]*"' raw/*.html | sort -u > raw/_scripts.txt || true
-          for s in $(sed -E 's/.*"([^"]+)"/\1/' raw/_scripts.txt | grep -v '^http' | head -20); do n=$(echo "$s" | tr '/?=&' '____'); get "$s" "js$n"; done
+          get "/direct/1/2312" direct2312.html
+          get "/direct/1/2525" direct2525.html
+          get "/direct/1/11200632" direct11200632.html
+          get "/meeting/1/2312/version" version2312.json
+          get "/meeting/1/2525/version" version2525.json
+          get "/meeting/1/2312/classements?final=1" mtg2312_final.html
+          get "/meeting/1/2312/classements?es=4" mtg2312_es4.html
+          get "/meeting/1/2312/pilote/3" mtg2312_pilote3.html
+          get "/meeting/1/2312/cartes" mtg2312_cartes.html
+          get "/meeting/1/2504" mtg2504.html
+          get "/meeting/1/2504/classements?final=1" mtg2504_final.html
+          get "/meetings?categorie=12&annee=2027&vue=tableau" cat12_2027.html
+          get "/meetings?categorie=12&annee=2025&vue=tableau" cat12_2025.html
+          grep -ohE '(src|href)="[^"]+\.js[^"]*"' raw/direct*.html | sort -u > raw/_scripts.txt || true
+          for s in $(sed -E 's/.*"([^"]+)"/\1/' raw/_scripts.txt | grep -v '^http' | head -20); do n=$(echo "$s" | tr '/?=&' '____'); get "$s" "js2$n"; done
       - name: Commit
         run: |
           git config user.name "github-actions"
