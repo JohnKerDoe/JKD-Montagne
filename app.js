@@ -282,13 +282,19 @@ async function vueVideo(annee, id, esDemande) {
   };
   const passagesDates = () => passages().filter((p) => p.heure).sort((a, b) => a.heure - b.heure);
   const autoPossible = () => passagesDates().length >= 3;
-  const ordreDepart = () => {
+  // Ordre de passage : liste des essais, ou listes de course (série B puis série A).
+  const departsMontee = () => {
     const m = montee();
     const essai = /essai/i.test(m.court + m.nom);
-    const liste = ep.departs.find((d) => (essai ? /essai/i : /course/i).test(d.nom)) || ep.departs[0];
-    const ordre = liste ? liste.ordre.map((x) => x.num) : [];
+    let listes = ep.departs.filter((d) => (essai ? /essai/i : /course/i).test(d.nom));
+    if (!listes.length) listes = ep.departs.slice(0, 1);
+    const serieA = (d) => d.ordre.some((o) => /s[ée]rie A/i.test(o.groupe)) && !d.ordre.some((o) => /s[ée]rie B/i.test(o.groupe));
+    return [...listes].sort((a, b) => serieA(a) - serieA(b)).flatMap((d) => d.ordre);
+  };
+  const ordreDepart = () => {
     const vus = new Set();
-    return ordre.filter((n) => !vus.has(n) && vus.add(n)).concat(m.lignes.map((l) => l.num).filter((n) => !ordre.includes(n)));
+    const ordre = departsMontee().map((x) => x.num).filter((n) => !vus.has(n) && vus.add(n));
+    return ordre.concat(montee().lignes.map((l) => l.num).filter((n) => !vus.has(n)));
   };
   const mode = () => etatMontee().mode || (enCours ? "tout" : autoPossible() ? "auto" : "bouton");
   const tempsVideo = () => (joueur?.getCurrentTime ? joueur.getCurrentTime() * 1000 : 0);
@@ -364,6 +370,22 @@ async function vueVideo(annee, id, esDemande) {
       rendreBouton();
     }
   }
+  function groupesDepart() {
+    const ordre = ordreDepart(), vus = new Set(), res = [];
+    for (const d of departsMontee()) {
+      if (vus.has(d.groupe)) continue;
+      vus.add(d.groupe);
+      const i = ordre.indexOf(d.num);
+      if (i >= 0) res.push({ nom: d.groupe, i });
+    }
+    return res;
+  }
+  ecran.addEventListener("change", (ev) => {
+    if (ev.target.id !== "sauter" || ev.target.value === "") return;
+    const st = etatMontee(), i = +ev.target.value;
+    majEtat({ i, hist: [...(st.hist || []), "s" + (st.i || 0)] });
+    afficher(true);
+  });
   function rendreBouton() {
     const zb = $("#zone-bouton"); if (!zb) return;
     const ordre = ordreDepart();
@@ -375,9 +397,12 @@ async function vueVideo(annee, id, esDemande) {
     zb.innerHTML = `
       <div class="prochain">${n != null ? `<span class="discret">Prochain au départ (${i + 1}/${ordre.length})</span><br><b>${n} · ${esc(info?.pilote || "")}</b><br><span class="discret">${esc(info?.voiture || "")} · ${esc(info?.grp || "")} ${esc(info?.cla || "")}</span>` : `<b>Tous les pilotes sont passés.</b>`}</div>
       <div class="commandes">
+        <select id="sauter" class="bouton" aria-label="Reprendre à un groupe"><option value="">Reprendre à…</option>${groupesDepart().map((g) => `<option value="${g.i}">${esc(g.nom)}</option>`).join("")}</select>
+      </div>
+      <div class="commandes">
         <button class="bouton fort large" data-act="arrive" ${n == null ? "disabled" : ""}>Arrivé</button>
         <button class="bouton" data-act="passer" ${n == null ? "disabled" : ""}>Passer</button>
-        <button class="bouton" data-act="annuler" ${i === 0 ? "disabled" : ""}>Annuler</button>
+        <button class="bouton" data-act="annuler" ${!(st.hist || []).length ? "disabled" : ""}>Annuler</button>
       </div>`;
   }
 
@@ -394,7 +419,11 @@ async function vueVideo(annee, id, esDemande) {
       const reveles = st.reveles || [], hist = st.hist || [];
       if (t.dataset.act === "arrive") majEtat({ i: i + 1, reveles: [...reveles, ordre[i]], hist: [...hist, "a"] });
       if (t.dataset.act === "passer") majEtat({ i: i + 1, hist: [...hist, "p"] });
-      if (t.dataset.act === "annuler") { const h = hist.at(-1); majEtat({ i: Math.max(0, i - 1), reveles: h === "a" ? reveles.slice(0, -1) : reveles, hist: hist.slice(0, -1) }); }
+      if (t.dataset.act === "annuler") {
+        const h = hist.at(-1) || "";
+        const precedent = h.startsWith("s") ? +h.slice(1) : Math.max(0, i - 1);
+        majEtat({ i: precedent, reveles: h === "a" ? reveles.slice(0, -1) : reveles, hist: hist.slice(0, -1) });
+      }
       afficher(true);
     }
   });
