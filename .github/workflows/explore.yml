@@ -1,0 +1,35 @@
+name: Exploration PatrickSoft
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/explore.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger des pages
+        run: |
+          mkdir -p raw
+          UA="Mozilla/5.0 (Linux; Android 14) JKD-Montagne"
+          get() { curl -sL -A "$UA" "https://5.pksoft.fr$1" -o "raw/$2" -w "$1 %{http_code} %{size_download}\n" >> raw/_log.txt || true; }
+          get "/meetings" meetings.html
+          get "/meetings?categorie=2&annee=2026&vue=tableau" meetings_2026_tableau.html
+          for c in 1 3 4 5 6 7 8 9 10 11 12; do get "/meetings?categorie=$c&annee=2026&vue=tableau" "meetings_cat$c.html"; done
+          get "/meeting/1/2312" mtg2312.html
+          for t in programme classements engages departs direct affichage synthese infos; do get "/meeting/1/2312/$t" "mtg2312_$t.html"; done
+          get "/meeting/1/2525/direct" mtg2525_direct.html
+          get "/meeting/1/2525/classements" mtg2525_classements.html
+          get "/meeting/1/2533" mtg2533.html
+          get "/pilotes" pilotes.html
+          grep -ohE '(src|href)="[^"]+\.js[^"]*"' raw/*.html | sort -u > raw/_scripts.txt || true
+          for s in $(sed -E 's/.*"([^"]+)"/\1/' raw/_scripts.txt | grep -v '^http' | head -20); do n=$(echo "$s" | tr '/?=&' '____'); get "$s" "js$n"; done
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add raw
+          git commit -m "Pages PatrickSoft brutes" || exit 0
+          git push
