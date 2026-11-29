@@ -356,8 +356,8 @@ async function vueVideo(annee, id, esDemande) {
     const e1 = rg > 1 ? l.t - groupe[0].t : null;
     box.innerHTML = `<div class="inc-haut"><span class="inc-num">${l.num}</span><span class="inc-nom">${esc(l.pilote)}<small>${esc(l.voiture)}</small></span></div>
       <div class="inc-bas"><span class="inc-temps">${l.t ? chrono(l.t) : "Pas de temps"}</span>
-      ${rg ? `<span class="inc-place"><b>${rg}<sup>${rg === 1 ? "er" : "e"}</sup></b> groupe ${esc(l.grp)}${e1 ? `<small>${ecart(e1)}</small>` : ""}</span>` : ""}
-      ${l.rang ? `<span class="inc-scratch"><b>${l.rang}<sup>${l.rang === 1 ? "er" : "e"}</sup></b> scratch</span>` : ""}</div>`;
+      ${rg ? `<span class="inc-place"><span><b>${rg}<sup>${rg === 1 ? "er" : "e"}</sup></b> groupe ${esc(l.grp)}</span>${e1 ? `<small>${ecart(e1)}</small>` : ""}</span>` : ""}
+      ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}<sup>${l.rang === 1 ? "er" : "e"}</sup></b> scratch</span></span>` : ""}</div>`;
     box.hidden = false;
     box.classList.remove("entre"); void box.offsetWidth; box.classList.add("entre");
     minuteurIncrust = setTimeout(() => (box.hidden = true), 12000);
