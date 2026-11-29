@@ -458,34 +458,47 @@ async function vueVideo(annee, id, esDemande) {
   }
 
   // ----- Suivi semi-automatique -----
-  // À partir de 2 arrivées touchées à la main, on estime l'écart entre deux voitures
-  // (médiane des derniers écarts) et on fait arriver les pilotes suivants tout seuls.
-  function cadence() {
-    const st = etatMontee(), v = st.v || {}, m = st.m || {}, r = st.reveles || [];
-    const ecarts = [];
-    for (let k = 1; k < r.length; k++) {
-      const a = r[k - 1], b = r[k];
-      if (m[a] && m[b] && v[a] != null && v[b] != null) {
-        const d = v[b] - v[a];
-        if (d >= 3 && d <= 180) ecarts.push(d);
-      }
+  // En course de côte, ce qui est régulier, c'est l'intervalle entre deux DÉPARTS.
+  // Arrivée d'un pilote (dans la vidéo) = départ du 1er + rang de départ × intervalle + son temps de montée.
+  // Les arrivées touchées à la main servent à calculer l'intervalle et à recaler le modèle.
+  const tempsMontee = (n) => (montee().lignes.find((l) => l.num === n)?.t ?? null);
+  function modele() {
+    const st = etatMontee(), v = st.v || {}, m = st.m || {};
+    const ordre = ordreDepart();
+    // ancres : arrivées touchées à la main, avec un temps connu
+    const ancres = (st.reveles || []).filter((n) => m[n] && v[n] != null && tempsMontee(n) != null)
+      .map((n) => ({ n, k: ordre.indexOf(n), depart: v[n] - tempsMontee(n) / 1000 }))
+      .filter((a) => a.k >= 0);
+    if (ancres.length < 2) return null;
+    const intervalles = [];
+    for (let i = 1; i < ancres.length; i++) {
+      const a = ancres[i - 1], b = ancres[i];
+      if (b.k <= a.k) continue;
+      const d = (b.depart - a.depart) / (b.k - a.k);
+      if (d >= 5 && d <= 240) intervalles.push(d);
     }
-    const derniers = ecarts.slice(-6).sort((x, y) => x - y);
-    return derniers.length ? derniers[Math.floor(derniers.length / 2)] : null;
+    if (!intervalles.length) return null;
+    const recents = intervalles.slice(-4).sort((x, y) => x - y);
+    const D = recents[Math.floor(recents.length / 2)];
+    const der = ancres.at(-1);
+    // on recale sur la dernière arrivée touchée
+    return { D, arrivee: (n) => { const k = ordre.indexOf(n), t = tempsMontee(n); return k < 0 || t == null ? null : der.depart + (k - der.k) * D + t / 1000; } };
   }
+  function cadence() { return modele()?.D ?? null; }
   function moteurAuto() {
     if (mode() !== "bouton" || !joueur?.getPlayerState || joueur.getPlayerState() !== 1) return;
     const st = etatMontee();
     if (st.semi === false || st.suspendu) return;
-    const pas = cadence(); if (!pas) return;
-    const r = st.reveles || [], v = st.v || {};
-    const dernier = r.at(-1); if (dernier == null || v[dernier] == null) return;
-    const prevu = v[dernier] + pas;
-    if (tempsVideo() / 1000 < prevu) return;
-    const suivant = enPiste()[0]; if (suivant == null) return;
-    memoriser({ reveles: [...r, suivant], v: { ...v, [suivant]: prevu } });
+    const mod = modele(); if (!mod) return;
+    const maintenant = tempsVideo() / 1000;
+    // parmi les voitures attendues, la première dont l'arrivée prévue est passée
+    const candidats = enPiste().map((n) => ({ n, a: mod.arrivee(n) })).filter((c) => c.a != null && c.a <= maintenant).sort((x, y) => x.a - y.a);
+    if (!candidats.length) return;
+    const c = candidats[0];
+    memoriser({ reveles: [...(st.reveles || []), c.n], v: { ...(st.v || {}), [c.n]: c.a } });
     afficher(true);
   }
+
   function etatSuivi() {
     const st = etatMontee();
     if (st.semi === false) return `<div class="suivi"><span>Suivi auto désactivé.</span><button class="bouton" data-act="semi">Activer</button></div>`;
@@ -493,7 +506,7 @@ async function vueVideo(annee, id, esDemande) {
     const pas = cadence();
     if (!pas) return `<div class="suivi"><span>Suivi auto : touche ${(st.m && Object.keys(st.m).length) ? "encore une arrivée" : "2 arrivées de suite"} pour le lancer.</span><button class="bouton" data-act="semi">Désactiver</button></div>`;
     if (st.suspendu) return `<div class="suivi pause"><span>Suivi auto en pause. Touche le prochain pilote à son arrivée pour reprendre.</span><button class="bouton" data-act="pause-auto">Reprendre</button></div>`;
-    return `<div class="suivi actif"><span>Suivi auto : une arrivée toutes les ~${Math.round(pas)} s. Si l'appli est en avance, touche « Annuler » ; si elle est en retard, touche le pilote.</span><button class="bouton" data-act="pause-auto">Pause</button></div>`;
+    return `<div class="suivi actif"><span>Suivi auto : un départ toutes les ~${Math.round(pas)} s, arrivées calculées avec le temps de chaque pilote. Si l'appli est en avance, touche « Annuler » ; si elle est en retard, touche le pilote.</span><button class="bouton" data-act="pause-auto">Pause</button></div>`;
   }
   function rendreBouton() {
     const zb = $("#zone-bouton"); if (!zb) return;
