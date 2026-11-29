@@ -318,7 +318,12 @@ async function vueVideo(annee, id, esDemande) {
   function devoiles() {
     const m = montee();
     if (mode() === "tout") return { nums: m.lignes.map((l) => l.num), dernier: null };
-    if (mode() === "bouton") { const r = etatMontee().reveles || []; return { nums: r, dernier: r.at(-1) ?? null }; }
+    if (mode() === "bouton") {
+      // Chaque arrivée garde son moment dans la vidéo : revenir en arrière masque les suivantes.
+      const st = etatMontee(), v = st.v || {}, t = joueur ? tempsVideo() / 1000 + 0.5 : Infinity;
+      const r = (st.reveles || []).filter((n) => v[n] == null || v[n] <= t);
+      return { nums: r, dernier: r.at(-1) ?? null };
+    }
     let vt;
     if (mode() === "direct") vt = Date.now() - (etatMontee().retard ?? 20000);
     else {
@@ -441,12 +446,54 @@ async function vueVideo(annee, id, esDemande) {
   const EN_PISTE = 4;
   function enPiste() {
     const st = etatMontee(), pris = new Set([...(st.reveles || []), ...(st.passes || [])]);
-    return ordreDepart().slice(st.i || 0).filter((n) => !pris.has(n)).slice(0, EN_PISTE);
+    // Les pilotes sans temps sur cette montée (abandon, non-partant) n'arriveront jamais : on les saute.
+    const avecTemps = new Set(montee().lignes.filter((l) => l.t).map((l) => l.num));
+    const filtrer = avecTemps.size > 0;
+    return ordreDepart().slice(st.i || 0).filter((n) => !pris.has(n) && (!filtrer || avecTemps.has(n))).slice(0, EN_PISTE);
   }
   function memoriser(changement) {
     const st = etatMontee();
-    const avant = { i: st.i || 0, reveles: st.reveles || [], passes: st.passes || [] };
+    const avant = { i: st.i || 0, reveles: st.reveles || [], passes: st.passes || [], v: st.v || {}, m: st.m || {}, suspendu: !!st.suspendu };
     majEtat({ ...changement, hist: [...(st.hist || []), avant].slice(-80) });
+  }
+
+  // ----- Suivi semi-automatique -----
+  // À partir de 2 arrivées touchées à la main, on estime l'écart entre deux voitures
+  // (médiane des derniers écarts) et on fait arriver les pilotes suivants tout seuls.
+  function cadence() {
+    const st = etatMontee(), v = st.v || {}, m = st.m || {}, r = st.reveles || [];
+    const ecarts = [];
+    for (let k = 1; k < r.length; k++) {
+      const a = r[k - 1], b = r[k];
+      if (m[a] && m[b] && v[a] != null && v[b] != null) {
+        const d = v[b] - v[a];
+        if (d >= 3 && d <= 180) ecarts.push(d);
+      }
+    }
+    const derniers = ecarts.slice(-6).sort((x, y) => x - y);
+    return derniers.length ? derniers[Math.floor(derniers.length / 2)] : null;
+  }
+  function moteurAuto() {
+    if (mode() !== "bouton" || !joueur?.getPlayerState || joueur.getPlayerState() !== 1) return;
+    const st = etatMontee();
+    if (st.semi === false || st.suspendu) return;
+    const pas = cadence(); if (!pas) return;
+    const r = st.reveles || [], v = st.v || {};
+    const dernier = r.at(-1); if (dernier == null || v[dernier] == null) return;
+    const prevu = v[dernier] + pas;
+    if (tempsVideo() / 1000 < prevu) return;
+    const suivant = enPiste()[0]; if (suivant == null) return;
+    memoriser({ reveles: [...r, suivant], v: { ...v, [suivant]: prevu } });
+    afficher(true);
+  }
+  function etatSuivi() {
+    const st = etatMontee();
+    if (st.semi === false) return `<div class="suivi"><span>Suivi auto désactivé.</span><button class="bouton" data-act="semi">Activer</button></div>`;
+    if (!joueur) return `<div class="suivi"><span>Charge la vidéo pour activer le suivi auto.</span></div>`;
+    const pas = cadence();
+    if (!pas) return `<div class="suivi"><span>Suivi auto : touche ${(st.m && Object.keys(st.m).length) ? "encore une arrivée" : "2 arrivées de suite"} pour le lancer.</span><button class="bouton" data-act="semi">Désactiver</button></div>`;
+    if (st.suspendu) return `<div class="suivi pause"><span>Suivi auto en pause. Touche le prochain pilote à son arrivée pour reprendre.</span><button class="bouton" data-act="pause-auto">Reprendre</button></div>`;
+    return `<div class="suivi actif"><span>Suivi auto : une arrivée toutes les ~${Math.round(pas)} s. Si l'appli est en avance, touche « Annuler » ; si elle est en retard, touche le pilote.</span><button class="bouton" data-act="pause-auto">Pause</button></div>`;
   }
   function rendreBouton() {
     const zb = $("#zone-bouton"); if (!zb) return;
@@ -455,6 +502,7 @@ async function vueVideo(annee, id, esDemande) {
     const total = ordreDepart().length, faits = (st.reveles || []).length + (st.passes || []).length;
     zb.innerHTML = `
       <p class="discret">Touche le pilote dès que son temps apparaît dans « Derniers chronos » de FFSA TV (${faits}/${total}).</p>
+      ${etatSuivi()}
       ${liste.length ? `<div class="piste">${liste.map((n, k) => { const f = infoPilote(n); return `
         <div class="en-piste ${k === 0 ? "premier" : ""}">
           <button class="arrivee" data-arrive="${n}"><b>${n} · ${esc(f.pilote)}</b><small>${esc(f.voiture)} · ${esc(f.grp)} ${esc(f.cla)}</small></button>
@@ -481,11 +529,19 @@ async function vueVideo(annee, id, esDemande) {
       rendreMode(); afficher(true);
     } else if (t.hasAttribute("data-recaler")) { majEtat(mode() === "direct" ? { caler: true } : { decalage: null }); rendreMode(); afficher(true); }
     else if (t.id === "plein") pleinEcran();
-    else if (t.dataset.arrive) { const st = etatMontee(); memoriser({ reveles: [...(st.reveles || []), +t.dataset.arrive] }); afficher(true); }
+    else if (t.dataset.arrive) {
+      const st = etatMontee(), n = +t.dataset.arrive;
+      const ch = { reveles: [...(st.reveles || []), n], suspendu: false };
+      if (joueur) { ch.v = { ...(st.v || {}), [n]: tempsVideo() / 1000 }; ch.m = { ...(st.m || {}), [n]: true }; }
+      memoriser(ch); afficher(true);
+    }
+    else if (t.dataset.act === "pause-auto") { majEtat({ suspendu: !etatMontee().suspendu }); afficher(true); }
+    else if (t.dataset.act === "semi") { majEtat({ semi: etatMontee().semi === false }); afficher(true); }
     else if (t.dataset.passe) { const st = etatMontee(); memoriser({ passes: [...(st.passes || []), +t.dataset.passe] }); afficher(true); }
     else if (t.dataset.act === "annuler") {
       const hist = etatMontee().hist || [];
-      if (hist.length) majEtat({ ...hist.at(-1), hist: hist.slice(0, -1) });
+      // Après une annulation, le suivi auto attend la prochaine arrivée touchée à la main.
+      if (hist.length) majEtat({ ...hist.at(-1), suspendu: true, hist: hist.slice(0, -1) });
       afficher(true);
     }
   });
@@ -563,7 +619,10 @@ async function vueVideo(annee, id, esDemande) {
   let sondeDirect = null;
   if (enCours) { lireLeDirect(); sondeDirect = setInterval(() => { if (mode() === "direct" && !document.hidden) lireLeDirect(); }, 5000); }
 
-  minuteur = setInterval(() => { if (mode() === "auto" || mode() === "direct") afficher(); }, 400);
+  minuteur = setInterval(() => {
+    if (mode() === "auto" || mode() === "direct") afficher();
+    if (mode() === "bouton") { moteurAuto(); afficher(); }
+  }, 400);
   let rechargement = null;
   if (enCours) rechargement = setInterval(async () => {
     [ep, chronoData] = await Promise.all([charger(`${annee}/${id}.json`, { frais: true }), charger(`${annee}/${id}-chrono.json`, { frais: true })]);
