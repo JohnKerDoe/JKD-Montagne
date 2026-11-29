@@ -291,11 +291,24 @@ async function vueVideo(annee, id, esDemande) {
       <div class="commandes"><div class="mode" role="group" aria-label="Mode">
         ${enCours ? `<button data-mode="direct">Direct</button>` : ""}<button data-mode="auto">Synchro vidéo</button><button data-mode="bouton">Bouton</button><button data-mode="tout">Tout voir</button>
       </div></div>
+      <div class="reglages">
+        <label>Décalage de l'affichage <span><input type="number" id="reg-decal" step="0.5" inputmode="decimal" value="${memo.lire("decalageAffichage", 0)}"> s</span></label>
+        <label>Durée du bandeau d'arrivée <span><input type="number" id="reg-duree" min="1" step="1" inputmode="numeric" value="${memo.lire("dureeResultat", 12)}"> s</span></label>
+        <p class="discret">Décalage positif : les temps s'affichent plus tard ; négatif : plus tôt.</p>
+      </div>
       <div id="zone-mode"></div>
       <div id="zone-filtres"></div>
       <div id="zone-clt"></div>
     </div></div>`;
   const ecran = $("#ecran");
+
+  // --- réglages de l'incrustation (communs à toutes les courses) ---
+  const decalUtil = () => (parseFloat(memo.lire("decalageAffichage", 0)) || 0) * 1000;
+  const dureeResultat = () => Math.max(1, parseFloat(memo.lire("dureeResultat", 12)) || 12) * 1000;
+  ecran.addEventListener("input", (ev) => {
+    if (ev.target.id === "reg-decal") { memo.ecrire("decalageAffichage", parseFloat(ev.target.value.replace(",", ".")) || 0); afficher(true); }
+    if (ev.target.id === "reg-duree") memo.ecrire("dureeResultat", Math.max(1, parseFloat(ev.target.value) || 12));
+  });
 
   // --- état par montée ---
   const cle = () => `video.${id}.${es}`;
@@ -348,11 +361,11 @@ async function vueVideo(annee, id, esDemande) {
       return { nums: r, dernier: r.at(-1) ?? null };
     }
     let vt;
-    if (mode() === "direct") vt = Date.now() - (etatMontee().retard ?? 20000);
+    if (mode() === "direct") vt = Date.now() - (etatMontee().retard ?? 20000) - decalUtil();
     else {
       const dec = etatMontee().decalage;
       if (dec == null) return { nums: [], dernier: null };
-      vt = dec + tempsVideo();
+      vt = dec + tempsVideo() - decalUtil();
     }
     const datees = passagesDates().filter((p) => p.heure <= vt);
     const sansHeure = datees.length ? passages().filter((p) => !p.heure).map((p) => p.num) : [];
@@ -380,9 +393,9 @@ async function vueVideo(annee, id, esDemande) {
   // Instant courant dans l'échelle des heures d'arrivée (ms) ou de la vidéo (s, mode bouton).
   function instantCourant() {
     const st = etatMontee();
-    if (mode() === "direct") return Date.now() - (st.retard ?? 20000);
-    if (mode() === "auto") return st.decalage == null ? null : st.decalage + tempsVideo();
-    if (mode() === "bouton") return joueur ? tempsVideo() / 1000 : null;
+    if (mode() === "direct") return Date.now() - (st.retard ?? 20000) - decalUtil();
+    if (mode() === "auto") return st.decalage == null ? null : st.decalage + tempsVideo() - decalUtil();
+    if (mode() === "bouton") return joueur ? (tempsVideo() - decalUtil()) / 1000 : null;
     return null;
   }
   function prochainEnPiste() {
@@ -471,8 +484,8 @@ async function vueVideo(annee, id, esDemande) {
       ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}<sup>${l.rang === 1 ? "er" : "e"}</sup></b> scratch</span></span>` : ""}</div></div>`;
     box.hidden = false;
     box.classList.remove("entre"); void box.offsetWidth; box.classList.add("entre");
-    resultatJusqua = Date.now() + 12000; pisteNum = null;
-    minuteurIncrust = setTimeout(() => { box.hidden = true; majEnPiste(); }, 12000);
+    resultatJusqua = Date.now() + dureeResultat(); pisteNum = null;
+    minuteurIncrust = setTimeout(() => { box.hidden = true; majEnPiste(); }, dureeResultat());
   }
 
   let signature = "";
@@ -601,7 +614,7 @@ async function vueVideo(annee, id, esDemande) {
     const st = etatMontee();
     if (st.semi === false || st.suspendu) return;
     const mod = modele(); if (!mod) return;
-    const maintenant = tempsVideo() / 1000;
+    const maintenant = (tempsVideo() - decalUtil()) / 1000;
     // parmi les voitures attendues, la première dont l'arrivée prévue est passée
     const candidats = enPiste().map((n) => ({ n, a: mod.arrivee(n) })).filter((c) => c.a != null && c.a <= maintenant).sort((x, y) => x.a - y.a);
     if (!candidats.length) return;

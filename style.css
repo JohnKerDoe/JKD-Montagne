@@ -244,3 +244,10 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 .incrust .point { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--rouge); margin-right: .3em; vertical-align: .05em; animation: clignote 1s steps(2, start) infinite; }
 @keyframes clignote { to { visibility: hidden; } }
 .incrust.piste .inc-place small { white-space: nowrap; }
+
+/* ---------- Réglages de l'incrustation ---------- */
+.reglages { background: var(--papier); border-radius: var(--rayon); padding: 10px 12px; margin: 6px 0 10px; display: grid; gap: 8px; }
+.reglages label { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+.reglages label span { display: flex; align-items: center; gap: 6px; font-weight: 400; color: var(--gris); }
+.reglages input { width: 84px; text-align: right; background: #fff; border: 1px solid var(--trait); border-radius: var(--rayon); padding: 8px; font: 600 18px/1 var(--titre); font-variant-numeric: tabular-nums; }
+.reglages p { margin: 0; font-size: 13px; }
