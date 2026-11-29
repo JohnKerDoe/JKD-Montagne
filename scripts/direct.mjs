@@ -93,7 +93,7 @@ async function principal() {
       const ep = lireJson(path.join(DATA, annee, `${s.e.id}.json`), { montees: [] });
       const es = (ep.montees.find((m) => norm(m.nom) === norm(nom)) || {}).es ?? null;
       const m = (s.chrono.montees[nom] ||= { es, nom, passages: [] });
-      if (es && !m.es) m.es = es;
+      if (es && (!m.es || (m.es >= 900 && es < 900))) m.es = es;
       for (const l of d.lignes) {
         if (!l.t) continue;
         const p = m.passages.find((x) => x.num === l.num);

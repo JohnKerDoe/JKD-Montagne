@@ -45,10 +45,12 @@ export async function synchroEpreuve(base, id, { forcer = false } = {}) {
     if (p.final) epreuve.final = bloc; else epreuve.montees.push(bloc);
   }
   // Montées du programme pas encore classées
-  for (const p of programme) {
-    if (p.es && !epreuve.montees.some((m) => m.es === p.es))
-      epreuve.montees.push({ es: p.es, court: p.court, nom: p.nom, statut: "avenir", km: p.km, heure: p.heure, jour: p.jour, lignes: [] });
-  }
+  // (avant la course, PatrickSoft ne donne pas encore de n° de montée : on en met un provisoire, 900+)
+  programme.forEach((p, i) => {
+    if (p.final || p.court === "Final") return;
+    if (epreuve.montees.some((m) => (p.es && m.es === p.es) || m.nom === p.nom)) return;
+    epreuve.montees.push({ es: p.es || 900 + i, court: p.court, nom: p.nom, statut: "avenir", km: p.km, heure: p.heure, jour: p.jour, lignes: [] });
+  });
   epreuve.montees.sort((a, b) => a.es - b.es);
 
   const depHtml = await get(`${racine}/departs`);
