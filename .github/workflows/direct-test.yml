@@ -1,0 +1,28 @@
+name: Direct test (Cévennes Race Track Hillclimb)
+# Test de l'enregistrement du direct sur une course de côte hors championnat, le dimanche 6 décembre 2026.
+on:
+  schedule:
+    - cron: "*/20 6-15 6 12 *"   # 6 décembre, de 7 h à 17 h (heure de Paris)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: direct
+  cancel-in-progress: false
+jobs:
+  direct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      JKD_EPREUVES: "1/2533"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Enregistrer le direct
+        run: |
+          git config user.name "jkd-montagne-bot"
+          git config user.email "actions@github.com"
+          node scripts/sync.mjs --epreuve 2533 --base 1
+          node scripts/direct.mjs

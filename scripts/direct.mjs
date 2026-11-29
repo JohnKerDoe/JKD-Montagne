@@ -54,6 +54,13 @@ async function principal() {
   const annee = jour.slice(0, 4);
   const cal = lireJson(path.join(DATA, annee, "calendrier.json"), { epreuves: [] });
   const actives = cal.epreuves.filter((e) => e.debut <= jour && jour <= e.fin);
+  // Épreuves hors championnat à suivre quand même (tests) : JKD_EPREUVES="1/2533,1/2600"
+  for (const ref of (process.env.JKD_EPREUVES || "").split(",").map((x) => x.trim()).filter(Boolean)) {
+    const [base, id] = ref.split("/").map(Number);
+    if (!id || actives.some((e) => e.id === id)) continue;
+    const ep = lireJson(path.join(DATA, annee, `${id}.json`), {});
+    actives.push({ base, id, titre: ep.titre || `Épreuve ${id}`, debut: jour, fin: jour });
+  }
   if (!actives.length) { console.log("Aucune épreuve aujourd'hui (" + jour + ")."); return; }
   console.log("Épreuves suivies :", actives.map((e) => e.titre).join(" | "));
 
