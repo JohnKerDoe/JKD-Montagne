@@ -282,7 +282,7 @@ async function vueVideo(annee, id, esDemande) {
   document.body.classList.add("ecran-video");
   entete("Vidéo", `#/e/${annee}/${id}`);
   vue.innerHTML = `<p class="vide-msg">Chargement…</p>`;
-  let [ep, chronoData] = await Promise.all([charger(`${annee}/${id}.json`, { frais: true }), charger(`${annee}/${id}-chrono.json`, { frais: true })]);
+  let [ep, chronoData, videosFFSA] = await Promise.all([charger(`${annee}/${id}.json`, { frais: true }), charger(`${annee}/${id}-chrono.json`, { frais: true }), charger("videos.json", { frais: true })]);
   if (!ep) { vue.innerHTML = `<p class="vide-msg">Cette épreuve n'est pas encore disponible.</p>`; return; }
   entete(esc(nomCourt(ep.titre)), `#/e/${annee}/${id}`);
   const enCours = etatEpreuve(ep) === "encours";
@@ -295,6 +295,9 @@ async function vueVideo(annee, id, esDemande) {
     <div class="video"><div class="cadre" id="cadre"><div id="joueur"></div>
       <div class="incrust" id="incrust" aria-live="polite" hidden></div>
       <div class="prog-coin" id="prog" hidden></div>
+      <button class="zone-clt" id="zone-clt" aria-label="Classement complet"></button>
+      <div class="voile-clt" id="voile-clt" hidden></div>
+      <div class="panneau-clt" id="panneau-clt" hidden></div>
       <button class="plein" id="plein" aria-label="Plein écran">⛶</button></div>
       <div class="panneau attente" id="panneau"></div></div>
     <div>
@@ -581,6 +584,39 @@ async function vueVideo(annee, id, esDemande) {
     minuteurIncrust = setTimeout(() => { box.hidden = true; majEnPiste(); }, dureeResultat());
   }
 
+  // ----- Panneau de classement complet (toucher la zone « Derniers chronos » de FFSA TV) -----
+  let lignesVisibles = [], ongletClt = "scratch";
+  function fermerClt() { $("#panneau-clt").hidden = true; $("#voile-clt").hidden = true; }
+  function rendrePanneauClt() {
+    const p = $("#panneau-clt"), m = montee();
+    // référence : le dernier arrivé avec un temps (pas un pilote « sans temps »)
+    const avecTemps = lignesVisibles.filter((x) => x.t);
+    const der = avecTemps.find((x) => x.num === dernierNeuf) || null;
+    const series = [...new Set(avecTemps.map((x) => x.serie).filter(Boolean))];
+    const serie = der?.serie || series[0] || "";
+    const autre = series.find((x) => x !== serie);
+    const avecCumul = typeMontee(m) === "C" && numMontee(m) >= 2;
+    const onglets = [["scratch", "Scratch"], ...(der?.grp ? [["groupe", "Groupe " + der.grp]] : []), ...(der?.cla ? [["classe", `Classe ${der.grp}-${der.cla}`]] : []), ...(avecCumul ? [["cumul", "Cumul"]] : []), ...(autre ? [["autre", (/sport/i.test(autre) ? "Série Sport" : "Série Production")]] : [])];
+    if (!onglets.some(([k]) => k === ongletClt)) ongletClt = "scratch";
+    let liste, titreSerie = serie;
+    const tri = (xs) => xs.filter((x) => x.t).sort((a, b) => a.t - b.t);
+    if (ongletClt === "groupe") liste = tri(lignesVisibles.filter((x) => x.grp === der.grp));
+    else if (ongletClt === "classe") liste = tri(lignesVisibles.filter((x) => x.grp === der.grp && x.cla === der.cla));
+    else if (ongletClt === "autre") { liste = tri(lignesVisibles.filter((x) => x.serie === autre)); titreSerie = autre; }
+    else if (ongletClt === "cumul") {
+      const avant = ep.montees.filter((x) => typeMontee(x) === "C" && numMontee(x) < numMontee(m));
+      liste = lignesVisibles.filter((x) => x.serie === serie && x.t).map((x) => {
+        const ts = [...avant.map((a) => a.lignes.find((y) => y.num === x.num)?.t).filter(Boolean), x.t].sort((a, b) => a - b);
+        return ts.length >= 2 ? { ...x, t: ts[0] + ts[1] } : null;
+      }).filter(Boolean).sort((a, b) => a.t - b.t);
+    } else liste = tri(lignesVisibles.filter((x) => x.serie === serie));
+    const court = (s) => (/sport/i.test(s) ? "Sport" : /prod/i.test(s) ? "Production" : s);
+    p.innerHTML = `<div class="pc-tete"><b>${esc(m.court)} · ${esc(court(titreSerie))}${ongletClt === "cumul" ? " · cumul provisoire" : ""}</b><button class="pc-x" id="fermer-clt" aria-label="Fermer">✕</button></div>
+      <div class="pc-onglets">${onglets.map(([k, l]) => `<button data-onglet="${k}" class="${k === ongletClt ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
+      <ol>${liste.map((x, i) => `<li class="${x.num === dernierNeuf ? "moi" : estFavori(x.pilote) ? "fav" : ""}"><span class="p">${i + 1}</span><span class="nn">${x.num}</span><span class="n">${esc(x.pilote)}</span><span class="g">${esc(x.grp)}</span><span class="e">${i === 0 ? chrono(x.t) : ecart(x.t - liste[0].t)}</span></li>`).join("") || `<li class="vide">Aucun pilote arrivé pour l'instant.</li>`}</ol>
+      <div class="pc-pied">${lignesVisibles.filter((x) => x.t).length} pilotes arrivés · touche l'image pour fermer</div>`;
+  }
+
   let signature = "";
   function afficher(forcer = false) {
     const m = montee(); if (!m) return;
@@ -600,6 +636,8 @@ async function vueVideo(annee, id, esDemande) {
     }
     if (dernier !== dernierNeuf) { if (dernierNeuf !== undefined) incruster(lignes, dernier); dernierNeuf = dernier; }
     majPanneau(lignes, dernier);
+    lignesVisibles = lignes;
+    if (!$("#panneau-clt").hidden) rendrePanneauClt();
     if (forcer || !$("#zone-filtres").innerHTML) $("#zone-filtres").innerHTML = filtresHtml(m.lignes.length ? lignesClassees(m.lignes) : [], filtre);
     $("#zone-clt").innerHTML = rendreClassement(lignes, { filtre, neuf: dernier });
     if (mode() === "bouton") rendreBouton();
@@ -760,6 +798,9 @@ async function vueVideo(annee, id, esDemande) {
       rendreMode(); afficher(true);
     } else if (t.hasAttribute("data-recaler")) { majEtat(mode() === "direct" ? { caler: true } : { decalage: null }); rendreMode(); afficher(true); }
     else if (t.id === "plein") pleinEcran();
+    else if (t.id === "zone-clt") { ongletClt = "scratch"; $("#panneau-clt").hidden = false; $("#voile-clt").hidden = false; rendrePanneauClt(); }
+    else if (t.dataset.onglet) { ongletClt = t.dataset.onglet; rendrePanneauClt(); }
+    else if (t.id === "fermer-clt") fermerClt();
     else if (t.dataset.arrive) {
       const st = etatMontee(), n = +t.dataset.arrive;
       const ch = { reveles: [...(st.reveles || []), n], suspendu: false };
@@ -802,7 +843,9 @@ async function vueVideo(annee, id, esDemande) {
 
   function choisirMontee() {
     vue.querySelectorAll(".puces button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.es === es)));
-    const lien = etatMontee().lien || memo.lire(`video.${id}.lien`, "");
+    // Vidéo : lien collé pour cette montée, sinon vidéo FFSA TV trouvée automatiquement, sinon dernier lien de l'épreuve.
+    const auto = Object.entries(videosFFSA?.epreuves?.[id] || {}).find(([k, v]) => +k === es || v.nom === montee()?.nom)?.[1];
+    const lien = etatMontee().lien || (auto ? `https://youtu.be/${auto.id}` : "") || memo.lire(`video.${id}.lien`, "");
     $("#lien").value = lien;
     if (lien) chargerVideo(lien);
     $("#zone-filtres").innerHTML = "";
@@ -828,6 +871,7 @@ async function vueVideo(annee, id, esDemande) {
     if (diff > 432e5) diff -= 864e5; else if (diff < -432e5) diff += 864e5;
     return ref - (ref % 1000) + diff;
   }
+  $("#voile-clt").addEventListener("click", fermerClt);
   ecran.addEventListener("submit", (ev) => {
     if (ev.target.id === "form-horloge") {
       ev.preventDefault();
