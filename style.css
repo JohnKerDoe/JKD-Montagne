@@ -197,3 +197,13 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
   --u: min(1cqw, 1.7778cqh); --bx: calc((100cqw - 100 * var(--u)) / 2); --by: calc((100cqh - 56.25 * var(--u)) / 2);
 }
 @media (prefers-reduced-motion: reduce) { .incrust.entre { animation: none; } }
+
+/* ---------- Mode bouton : voitures en piste ---------- */
+.piste { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.en-piste { display: flex; background: var(--papier); border-radius: var(--rayon); border-left: 6px solid var(--trait); overflow: hidden; }
+.en-piste.premier { border-left-color: var(--jaune); }
+.en-piste .arrivee { flex: 1; text-align: left; border: 0; background: none; padding: 10px 12px; cursor: pointer; min-width: 0; }
+.en-piste .arrivee b { display: block; font: 600 19px/1.15 var(--titre); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.en-piste .arrivee small { color: var(--gris); font-size: 13px; }
+.en-piste .arrivee:active { background: var(--jaune); }
+.en-piste .abandon { border: 0; border-left: 1px solid var(--trait); background: none; padding: 0 12px; font: 600 14px/1.1 var(--titre); color: var(--gris); cursor: pointer; width: 84px; }

@@ -284,7 +284,8 @@ async function vueVideo(annee, id, esDemande) {
     return l && (l.es === es || l.montee === montee()?.nom) ? l.passages : null;
   };
   const passages = () => {
-    if (mode() === "direct") return passagesDirect() || [];
+    // (pas d'appel à mode() ici : mode() dépend de passages())
+    if ((etatMontee().mode || (enCours ? "direct" : null)) === "direct") return passagesDirect() || [];
     const m = Object.values(chronoData?.montees || {}).find((x) => x.es === es || x.nom === montee()?.nom);
     return m ? m.passages : [];
   };
@@ -402,15 +403,15 @@ async function vueVideo(annee, id, esDemande) {
       z.innerHTML = erreurDirect ? `<div class="aide"><p><b>Direct indisponible</b></p><p>${esc(erreurDirect)}</p>
           <form id="form-jeton" class="lien-video"><input id="jeton" type="password" placeholder="Jeton GitHub (lecture seule)" value="${esc(jeton)}"><button class="bouton">Enregistrer</button></form></div>`
         : !passagesDirect() ? `<p class="discret">En attente des premiers temps de cette montée…</p>`
-        : etatMontee().caler ? `<div class="aide"><p><b>Calage sur le direct</b></p><p>Touche la voiture qui vient de franchir l'arrivée à l'écran.</p></div>
+        : etatMontee().caler ? `<div class="aide"><p><b>Calage sur le direct</b></p><p>Touche le pilote dès que son temps apparaît dans « Derniers chronos » de FFSA TV.</p></div>
           <div class="calage">${recents.map((p) => { const l = infoPilote(p.num); return `<button data-caler-direct="${p.num}"><b>${p.num}</b> · ${esc(l.pilote)} <span class="discret">${esc(l.voiture)}</span></button>`; }).join("")}</div>`
-        : `<p class="discret">Les temps s'affichent avec ${Math.round((etatMontee().retard ?? 20000) / 1000)} s de retard pour suivre l'image. Cale-toi sur une arrivée pour être pile au bon moment.</p>` + reglage("Caler sur une arrivée");
+        : `<p class="discret">Les temps s'affichent avec ${Math.round((etatMontee().retard ?? 20000) / 1000)} s de retard pour suivre l'image. Cale-toi sur « Derniers chronos » de FFSA TV pour être pile au bon moment.</p>` + reglage("Caler sur une arrivée");
     } else if (mode() === "tout") {
       z.innerHTML = enCours ? `<p class="discret">Classement complet, mis à jour toutes les minutes pendant la course.</p>` : `<p class="discret">Tous les temps de la montée sont affichés.</p>`;
     } else if (mode() === "auto") {
       const dec = etatMontee().decalage;
       if (dec == null) {
-        z.innerHTML = `<div class="aide"><p><b>Calage de la vidéo</b></p><p>Lance la vidéo et mets-la en pause au moment où une voiture franchit l'arrivée, puis choisis cette voiture ci-dessous.</p></div>
+        z.innerHTML = `<div class="aide"><p><b>Calage de la vidéo</b></p><p>Mets la vidéo en pause dès qu'un nouveau temps apparaît dans « Derniers chronos » de FFSA TV, puis choisis ce pilote ci-dessous.</p></div>
           <div class="calage">${passagesDates().map((p) => { const l = montee().lignes.find((x) => x.num === p.num); return `<button data-caler="${p.num}"><b>${p.num}</b> · ${esc(l?.pilote || "")} <span class="discret">${esc(l?.voiture || "")}</span></button>`; }).join("")}</div>`;
       } else {
         z.innerHTML = reglage("Recaler");
@@ -432,26 +433,35 @@ async function vueVideo(annee, id, esDemande) {
   }
   ecran.addEventListener("change", (ev) => {
     if (ev.target.id !== "sauter" || ev.target.value === "") return;
-    const st = etatMontee(), i = +ev.target.value;
-    majEtat({ i, hist: [...(st.hist || []), "s" + (st.i || 0)] });
+    memoriser({ i: +ev.target.value });
     afficher(true);
   });
+  // Mode bouton : jusqu'à 4 voitures peuvent être en piste en même temps.
+  // On affiche les 4 prochaines arrivées attendues ; on touche celle dont le temps apparaît.
+  const EN_PISTE = 4;
+  function enPiste() {
+    const st = etatMontee(), pris = new Set([...(st.reveles || []), ...(st.passes || [])]);
+    return ordreDepart().slice(st.i || 0).filter((n) => !pris.has(n)).slice(0, EN_PISTE);
+  }
+  function memoriser(changement) {
+    const st = etatMontee();
+    const avant = { i: st.i || 0, reveles: st.reveles || [], passes: st.passes || [] };
+    majEtat({ ...changement, hist: [...(st.hist || []), avant].slice(-80) });
+  }
   function rendreBouton() {
     const zb = $("#zone-bouton"); if (!zb) return;
-    const ordre = ordreDepart();
     const st = etatMontee();
-    const i = st.i || 0;
-    const n = ordre[i];
-    const m = montee();
-    const info = n != null ? (m.lignes.find((l) => l.num === n) || ep.departs.flatMap((x) => x.ordre).find((x) => x.num === n)) : null;
+    const liste = enPiste();
+    const total = ordreDepart().length, faits = (st.reveles || []).length + (st.passes || []).length;
     zb.innerHTML = `
-      <div class="prochain">${n != null ? `<span class="discret">Prochain au départ (${i + 1}/${ordre.length})</span><br><b>${n} · ${esc(info?.pilote || "")}</b><br><span class="discret">${esc(info?.voiture || "")} · ${esc(info?.grp || "")} ${esc(info?.cla || "")}</span>` : `<b>Tous les pilotes sont passés.</b>`}</div>
+      <p class="discret">Touche le pilote dès que son temps apparaît dans « Derniers chronos » de FFSA TV (${faits}/${total}).</p>
+      ${liste.length ? `<div class="piste">${liste.map((n, k) => { const f = infoPilote(n); return `
+        <div class="en-piste ${k === 0 ? "premier" : ""}">
+          <button class="arrivee" data-arrive="${n}"><b>${n} · ${esc(f.pilote)}</b><small>${esc(f.voiture)} · ${esc(f.grp)} ${esc(f.cla)}</small></button>
+          <button class="abandon" data-passe="${n}" aria-label="Pas de temps pour le ${n}">Pas de temps</button>
+        </div>`; }).join("")}</div>` : `<p class="prochain"><b>Tous les pilotes sont passés.</b></p>`}
       <div class="commandes">
         <select id="sauter" class="bouton" aria-label="Reprendre à un groupe"><option value="">Reprendre à…</option>${groupesDepart().map((g) => `<option value="${g.i}">${esc(g.nom)}</option>`).join("")}</select>
-      </div>
-      <div class="commandes">
-        <button class="bouton fort large" data-act="arrive" ${n == null ? "disabled" : ""}>Arrivé</button>
-        <button class="bouton" data-act="passer" ${n == null ? "disabled" : ""}>Passer</button>
         <button class="bouton" data-act="annuler" ${!(st.hist || []).length ? "disabled" : ""}>Annuler</button>
       </div>`;
   }
@@ -471,16 +481,11 @@ async function vueVideo(annee, id, esDemande) {
       rendreMode(); afficher(true);
     } else if (t.hasAttribute("data-recaler")) { majEtat(mode() === "direct" ? { caler: true } : { decalage: null }); rendreMode(); afficher(true); }
     else if (t.id === "plein") pleinEcran();
-    else if (t.dataset.act) {
-      const st = etatMontee(), ordre = ordreDepart(), i = st.i || 0;
-      const reveles = st.reveles || [], hist = st.hist || [];
-      if (t.dataset.act === "arrive") majEtat({ i: i + 1, reveles: [...reveles, ordre[i]], hist: [...hist, "a"] });
-      if (t.dataset.act === "passer") majEtat({ i: i + 1, hist: [...hist, "p"] });
-      if (t.dataset.act === "annuler") {
-        const h = hist.at(-1) || "";
-        const precedent = h.startsWith("s") ? +h.slice(1) : Math.max(0, i - 1);
-        majEtat({ i: precedent, reveles: h === "a" ? reveles.slice(0, -1) : reveles, hist: hist.slice(0, -1) });
-      }
+    else if (t.dataset.arrive) { const st = etatMontee(); memoriser({ reveles: [...(st.reveles || []), +t.dataset.arrive] }); afficher(true); }
+    else if (t.dataset.passe) { const st = etatMontee(); memoriser({ passes: [...(st.passes || []), +t.dataset.passe] }); afficher(true); }
+    else if (t.dataset.act === "annuler") {
+      const hist = etatMontee().hist || [];
+      if (hist.length) majEtat({ ...hist.at(-1), hist: hist.slice(0, -1) });
       afficher(true);
     }
   });
