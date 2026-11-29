@@ -255,15 +255,18 @@ async function vueVideo(annee, id, esDemande) {
 
   let es = +esDemande || (ep.montees.filter((m) => m.lignes.length).at(-1) || ep.montees[0])?.es;
   const filtre = { ...memo.lire("filtre", {}), q: "" };
-  let joueur = null, minuteur = null, dernierNeuf = null;
+  let joueur = null, minuteur = null, dernierNeuf, direct = null, erreurDirect = null, esDirect;
 
   vue.innerHTML = `<div id="ecran">
-    <div class="video"><div class="cadre"><div id="joueur"></div></div><div class="panneau attente" id="panneau"></div></div>
+    <div class="video"><div class="cadre" id="cadre"><div id="joueur"></div>
+      <div class="incrust" id="incrust" aria-live="polite" hidden></div>
+      <button class="plein" id="plein" aria-label="Plein écran">⛶</button></div>
+      <div class="panneau attente" id="panneau"></div></div>
     <div>
       <div class="puces" role="group" aria-label="Montées" style="margin-top:12px">${ep.montees.map((m) => `<button data-es="${m.es}" class="${m.lignes.length ? "" : "vide"}">${esc(m.court)}</button>`).join("")}</div>
       <form class="lien-video" id="form-lien"><input id="lien" type="url" inputmode="url" placeholder="Colle le lien YouTube FFSA TV"><button class="bouton">Charger</button></form>
       <div class="commandes"><div class="mode" role="group" aria-label="Mode">
-        <button data-mode="auto">Synchro auto</button><button data-mode="bouton">Bouton</button><button data-mode="tout">Tout voir</button>
+        ${enCours ? `<button data-mode="direct">Direct</button>` : ""}<button data-mode="auto">Synchro vidéo</button><button data-mode="bouton">Bouton</button><button data-mode="tout">Tout voir</button>
       </div></div>
       <div id="zone-mode"></div>
       <div id="zone-filtres"></div>
@@ -276,9 +279,20 @@ async function vueVideo(annee, id, esDemande) {
   const etatMontee = () => memo.lire(cle(), {});
   const majEtat = (p) => memo.ecrire(cle(), { ...etatMontee(), ...p });
   const montee = () => ep.montees.find((m) => m.es === es) || ep.montees[0];
+  const passagesDirect = () => {
+    const l = (direct?.epreuves || []).find((x) => x.id === +id);
+    return l && (l.es === es || l.montee === montee()?.nom) ? l.passages : null;
+  };
   const passages = () => {
+    if (mode() === "direct") return passagesDirect() || [];
     const m = Object.values(chronoData?.montees || {}).find((x) => x.es === es || x.nom === montee()?.nom);
     return m ? m.passages : [];
+  };
+  // Infos d'un pilote (nom, voiture, groupe, série) depuis les classements ou les listes de départ.
+  const infoPilote = (num) => {
+    for (const m of [montee(), ...ep.montees]) { const l = m?.lignes.find((x) => x.num === num); if (l) return l; }
+    const d = ep.departs.flatMap((x) => x.ordre).find((x) => x.num === num);
+    return d ? { ...d, serie: "" } : { num, pilote: "", voiture: "", grp: "", cla: "", serie: "" };
   };
   const passagesDates = () => passages().filter((p) => p.heure).sort((a, b) => a.heure - b.heure);
   const autoPossible = () => passagesDates().length >= 3;
@@ -296,7 +310,7 @@ async function vueVideo(annee, id, esDemande) {
     const ordre = departsMontee().map((x) => x.num).filter((n) => !vus.has(n) && vus.add(n));
     return ordre.concat(montee().lignes.map((l) => l.num).filter((n) => !vus.has(n)));
   };
-  const mode = () => etatMontee().mode || (enCours ? "tout" : autoPossible() ? "auto" : "bouton");
+  const mode = () => etatMontee().mode || (enCours ? "direct" : autoPossible() ? "auto" : "bouton");
   const tempsVideo = () => (joueur?.getCurrentTime ? joueur.getCurrentTime() * 1000 : 0);
 
   // --- numéros dévoilés selon le mode ---
@@ -304,9 +318,13 @@ async function vueVideo(annee, id, esDemande) {
     const m = montee();
     if (mode() === "tout") return { nums: m.lignes.map((l) => l.num), dernier: null };
     if (mode() === "bouton") { const r = etatMontee().reveles || []; return { nums: r, dernier: r.at(-1) ?? null }; }
-    const dec = etatMontee().decalage;
-    if (dec == null) return { nums: [], dernier: null };
-    const vt = dec + tempsVideo();
+    let vt;
+    if (mode() === "direct") vt = Date.now() - (etatMontee().retard ?? 20000);
+    else {
+      const dec = etatMontee().decalage;
+      if (dec == null) return { nums: [], dernier: null };
+      vt = dec + tempsVideo();
+    }
     const datees = passagesDates().filter((p) => p.heure <= vt);
     const sansHeure = datees.length ? passages().filter((p) => !p.heure).map((p) => p.num) : [];
     return { nums: [...sansHeure, ...datees.map((p) => p.num)], dernier: datees.at(-1)?.num ?? null };
@@ -326,6 +344,25 @@ async function vueVideo(annee, id, esDemande) {
       <span class="chrono">${l.t ? chrono(l.t) : "—"}<small>${l.rang > 1 ? ecart(l.ecart) : l.rang === 1 ? "Meilleur temps" : "Pas de temps"}</small></span>`;
   }
 
+  // Incrustation sur la vidéo : temps, place dans le groupe et au scratch, pendant 12 s.
+  let minuteurIncrust = null;
+  function incruster(lignes, dernier) {
+    const box = $("#incrust");
+    const l = lignes.find((x) => x.num === dernier);
+    clearTimeout(minuteurIncrust);
+    if (!l) { box.hidden = true; return; }
+    const groupe = lignes.filter((x) => x.grp === l.grp && x.t).sort((a, b) => a.t - b.t);
+    const rg = l.t ? groupe.findIndex((x) => x.num === l.num) + 1 : null;
+    const e1 = rg > 1 ? l.t - groupe[0].t : null;
+    box.innerHTML = `<div class="inc-haut"><span class="inc-num">${l.num}</span><span class="inc-nom">${esc(l.pilote)}<small>${esc(l.voiture)}</small></span></div>
+      <div class="inc-bas"><span class="inc-temps">${l.t ? chrono(l.t) : "Pas de temps"}</span>
+      ${rg ? `<span class="inc-place"><b>${rg}<sup>${rg === 1 ? "er" : "e"}</sup></b> groupe ${esc(l.grp)}${e1 ? `<small>${ecart(e1)}</small>` : ""}</span>` : ""}
+      ${l.rang ? `<span class="inc-scratch"><b>${l.rang}<sup>${l.rang === 1 ? "er" : "e"}</sup></b> scratch</span>` : ""}</div>`;
+    box.hidden = false;
+    box.classList.remove("entre"); void box.offsetWidth; box.classList.add("entre");
+    minuteurIncrust = setTimeout(() => (box.hidden = true), 12000);
+  }
+
   let signature = "";
   function afficher(forcer = false) {
     const m = montee(); if (!m) return;
@@ -334,13 +371,16 @@ async function vueVideo(annee, id, esDemande) {
     if (!forcer && sig === signature) return;
     signature = sig;
     const set = new Set(nums);
-    const lignes = lignesClassees(m.lignes.filter((l) => set.has(l.num)));
+    const source = mode() === "direct"
+      ? passages().filter((p) => set.has(p.num)).map((p) => ({ ...infoPilote(p.num), num: p.num, t: p.t }))
+      : m.lignes.filter((l) => set.has(l.num));
+    const lignes = lignesClassees(source);
     // pilotes dévoilés sans temps (bouton sur un abandonné, par ex.)
     if (mode() === "bouton") for (const n of nums) if (!m.lignes.some((l) => l.num === n)) {
       const d = ep.departs.flatMap((x) => x.ordre).find((x) => x.num === n);
       if (d) lignes.push({ ...d, serie: "Sans temps", t: null, rang: null });
     }
-    if (dernier !== dernierNeuf) dernierNeuf = dernier;
+    if (dernier !== dernierNeuf) { if (dernierNeuf !== undefined) incruster(lignes, dernier); dernierNeuf = dernier; }
     majPanneau(lignes, dernier);
     if (forcer || !$("#zone-filtres").innerHTML) $("#zone-filtres").innerHTML = filtresHtml(m.lignes.length ? lignesClassees(m.lignes) : [], filtre);
     $("#zone-clt").innerHTML = rendreClassement(lignes, { filtre, neuf: dernier });
@@ -350,9 +390,22 @@ async function vueVideo(annee, id, esDemande) {
   // --- panneaux de mode ---
   function rendreMode() {
     vue.querySelectorAll(".mode button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode())));
-    vue.querySelector('[data-mode="auto"]').disabled = !autoPossible();
+    vue.querySelector('[data-mode="auto"]').disabled = !autoPossible() && mode() !== "auto";
     const z = $("#zone-mode");
-    if (mode() === "tout") {
+    const reglage = (cal) => `<div class="commandes"><span class="discret">Incrustation :</span>
+          <button class="bouton" data-regler="-5000">−5 s</button><button class="bouton" data-regler="-1000">−1 s</button>
+          <button class="bouton" data-regler="1000">+1 s</button><button class="bouton" data-regler="5000">+5 s</button>
+          <button class="bouton" data-recaler>${cal}</button></div>`;
+    if (mode() === "direct") {
+      const recents = [...(passagesDirect() || [])].filter((p) => p.heure).sort((a, b) => b.heure - a.heure).slice(0, 8);
+      const jeton = memo.lire("jeton", "");
+      z.innerHTML = erreurDirect ? `<div class="aide"><p><b>Direct indisponible</b></p><p>${esc(erreurDirect)}</p>
+          <form id="form-jeton" class="lien-video"><input id="jeton" type="password" placeholder="Jeton GitHub (lecture seule)" value="${esc(jeton)}"><button class="bouton">Enregistrer</button></form></div>`
+        : !passagesDirect() ? `<p class="discret">En attente des premiers temps de cette montée…</p>`
+        : etatMontee().caler ? `<div class="aide"><p><b>Calage sur le direct</b></p><p>Touche la voiture qui vient de franchir l'arrivée à l'écran.</p></div>
+          <div class="calage">${recents.map((p) => { const l = infoPilote(p.num); return `<button data-caler-direct="${p.num}"><b>${p.num}</b> · ${esc(l.pilote)} <span class="discret">${esc(l.voiture)}</span></button>`; }).join("")}</div>`
+        : `<p class="discret">Les temps s'affichent avec ${Math.round((etatMontee().retard ?? 20000) / 1000)} s de retard pour suivre l'image. Cale-toi sur une arrivée pour être pile au bon moment.</p>` + reglage("Caler sur une arrivée");
+    } else if (mode() === "tout") {
       z.innerHTML = enCours ? `<p class="discret">Classement complet, mis à jour toutes les minutes pendant la course.</p>` : `<p class="discret">Tous les temps de la montée sont affichés.</p>`;
     } else if (mode() === "auto") {
       const dec = etatMontee().decalage;
@@ -360,10 +413,7 @@ async function vueVideo(annee, id, esDemande) {
         z.innerHTML = `<div class="aide"><p><b>Calage de la vidéo</b></p><p>Lance la vidéo et mets-la en pause au moment où une voiture franchit l'arrivée, puis choisis cette voiture ci-dessous.</p></div>
           <div class="calage">${passagesDates().map((p) => { const l = montee().lignes.find((x) => x.num === p.num); return `<button data-caler="${p.num}"><b>${p.num}</b> · ${esc(l?.pilote || "")} <span class="discret">${esc(l?.voiture || "")}</span></button>`; }).join("")}</div>`;
       } else {
-        z.innerHTML = `<div class="commandes"><span class="discret">Réglage :</span>
-          <button class="bouton" data-regler="-5000">−5 s</button><button class="bouton" data-regler="-1000">−1 s</button>
-          <button class="bouton" data-regler="1000">+1 s</button><button class="bouton" data-regler="5000">+5 s</button>
-          <button class="bouton" data-recaler>Recaler</button></div>`;
+        z.innerHTML = reglage("Recaler");
       }
     } else {
       z.innerHTML = `<div id="zone-bouton"></div>`;
@@ -412,8 +462,15 @@ async function vueVideo(annee, id, esDemande) {
     else if (t.dataset.caler) {
       const p = passagesDates().find((x) => x.num === +t.dataset.caler);
       majEtat({ decalage: p.heure - tempsVideo() }); rendreMode(); afficher(true);
-    } else if (t.dataset.regler) { majEtat({ decalage: etatMontee().decalage - +t.dataset.regler }); afficher(true); }
-    else if (t.hasAttribute("data-recaler")) { majEtat({ decalage: null }); rendreMode(); afficher(true); }
+    } else if (t.dataset.calerDirect) {
+      const p = passagesDirect().find((x) => x.num === +t.dataset.calerDirect);
+      majEtat({ retard: Date.now() - p.heure, caler: false }); rendreMode(); afficher(true);
+    } else if (t.dataset.regler) {
+      if (mode() === "direct") majEtat({ retard: (etatMontee().retard ?? 20000) + +t.dataset.regler });
+      else majEtat({ decalage: etatMontee().decalage - +t.dataset.regler });
+      rendreMode(); afficher(true);
+    } else if (t.hasAttribute("data-recaler")) { majEtat(mode() === "direct" ? { caler: true } : { decalage: null }); rendreMode(); afficher(true); }
+    else if (t.id === "plein") pleinEcran();
     else if (t.dataset.act) {
       const st = etatMontee(), ordre = ordreDepart(), i = st.i || 0;
       const reveles = st.reveles || [], hist = st.hist || [];
@@ -446,7 +503,7 @@ async function vueVideo(annee, id, esDemande) {
       if (joueur.getVideoData?.().video_id !== vid) joueur.cueVideoById({ videoId: vid, startSeconds: debutYoutube(url) });
       return;
     }
-    joueur = new YT.Player("joueur", { videoId: vid, playerVars: { playsinline: 1, rel: 0, start: debutYoutube(url) } });
+    joueur = new YT.Player("joueur", { videoId: vid, playerVars: { playsinline: 1, rel: 0, fs: 0, start: debutYoutube(url) } });
   }
   $("#form-lien").addEventListener("submit", (ev) => { ev.preventDefault(); chargerVideo($("#lien").value.trim()); });
 
@@ -456,18 +513,58 @@ async function vueVideo(annee, id, esDemande) {
     $("#lien").value = lien;
     if (lien) chargerVideo(lien);
     $("#zone-filtres").innerHTML = "";
+    dernierNeuf = undefined; $("#incrust").hidden = true;
     rendreMode();
     afficher(true);
   }
   choisirMontee();
 
-  minuteur = setInterval(() => { if (mode() === "auto") afficher(); }, 400);
+  // Plein écran sur le cadre (vidéo + incrustation), en paysage si possible.
+  function pleinEcran() {
+    const c = $("#cadre");
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    (c.requestFullscreen?.() || Promise.reject()).then(() => screen.orientation?.lock?.("landscape").catch(() => { })).catch(() => { });
+  }
+  ecran.addEventListener("submit", (ev) => {
+    if (ev.target.id !== "form-jeton") return;
+    ev.preventDefault(); memo.ecrire("jeton", $("#jeton").value.trim()); erreurDirect = null; lireLeDirect();
+  });
+
+  // Direct : live.json publié par GitHub Actions sur la branche « direct », lu via l'API GitHub.
+  async function lireLeDirect() {
+    const jeton = memo.lire("jeton", "");
+    try {
+      const r = await fetch("https://api.github.com/repos/JohnKerDoe/JKD-Montagne/contents/live.json?ref=direct", {
+        cache: "no-cache", headers: { Accept: "application/vnd.github.raw+json", ...(jeton ? { Authorization: "Bearer " + jeton } : {}) },
+      });
+      if (r.status === 403 || r.status === 429) throw new Error("GitHub limite les lectures sans jeton. Colle un jeton GitHub en lecture seule pour suivre le direct sans coupure.");
+      if (r.status === 401) throw new Error("Ce jeton GitHub n'est pas accepté. Vérifie-le ou crée-en un nouveau.");
+      if (!r.ok) throw new Error("Le direct n'a pas encore commencé.");
+      const avant = JSON.stringify(direct);
+      direct = await r.json();
+      // Suivre automatiquement la montée en cours.
+      const live = (direct.epreuves || []).find((x) => x.id === +id);
+      if (live?.es && live.es !== esDirect) {
+        const suivre = esDirect === undefined ? !esDemande : es === esDirect;
+        esDirect = live.es;
+        if (suivre && es !== live.es) { es = live.es; history.replaceState(null, "", `#/v/${annee}/${id}/${es}`); choisirMontee(); }
+      }
+      const avaitErreur = erreurDirect; erreurDirect = null;
+      if (avaitErreur || avant !== JSON.stringify(direct)) { if (mode() === "direct") rendreMode(); afficher(); }
+    } catch (e) {
+      if (erreurDirect !== e.message) { erreurDirect = e.message; if (mode() === "direct") rendreMode(); }
+    }
+  }
+  let sondeDirect = null;
+  if (enCours) { lireLeDirect(); sondeDirect = setInterval(() => { if (mode() === "direct" && !document.hidden) lireLeDirect(); }, 5000); }
+
+  minuteur = setInterval(() => { if (mode() === "auto" || mode() === "direct") afficher(); }, 400);
   let rechargement = null;
   if (enCours) rechargement = setInterval(async () => {
     [ep, chronoData] = await Promise.all([charger(`${annee}/${id}.json`, { frais: true }), charger(`${annee}/${id}-chrono.json`, { frais: true })]);
     afficher(true);
   }, 60000);
-  nettoyage.push(() => { clearInterval(minuteur); clearInterval(rechargement); try { joueur?.destroy(); } catch { } joueur = null; });
+  nettoyage.push(() => { clearInterval(minuteur); clearInterval(rechargement); clearInterval(sondeDirect); clearTimeout(minuteurIncrust); try { joueur?.destroy(); } catch { } joueur = null; });
 }
 
 // ---------- Mes pilotes ----------

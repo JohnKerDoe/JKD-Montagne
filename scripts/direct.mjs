@@ -13,6 +13,8 @@ const DUREE_MAX = (+process.env.DUREE_MINUTES || 340) * 60000;
 const HEURE_FIN = 20;                            // on s'arrête à 20 h (heure de Paris)
 const ENVOI_TOUTES = 3 * 60000;
 const RESULTATS_TOUTES = 10 * 60000;
+const DIRECT_TOUTES = 5000;                      // publication de live.json (branche « direct ») au plus toutes les 5 s
+const DOSSIER_DIRECT = "/tmp/direct";
 
 const parisJour = () => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris" }).format(new Date());
 const parisHeure = () => +new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", hour12: false }).format(new Date());
@@ -28,6 +30,25 @@ function envoyer(message) {
 const nomMontee = (titre) => titre.replace(/\s*\([^)]*km\)\s*$/i, "").trim();
 const norm = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
+// Branche orpheline « direct » avec un seul fichier live.json, réécrite à chaque mise à jour :
+// l'appli la lit via l'API GitHub pour l'incrustation en direct.
+function preparerDirect() {
+  try {
+    fs.rmSync(DOSSIER_DIRECT, { recursive: true, force: true });
+    fs.mkdirSync(DOSSIER_DIRECT, { recursive: true });
+    execSync(`git init -q -b direct && cp "${path.resolve(".git/config")}" .git/config && git config --unset-all core.bare || true`, { cwd: DOSSIER_DIRECT, shell: "/bin/bash" });
+    return true;
+  } catch (e) { console.log("Branche direct indisponible :", e.message); return false; }
+}
+let premierEnvoiDirect = true;
+function publierDirect(contenu) {
+  try {
+    fs.writeFileSync(path.join(DOSSIER_DIRECT, "live.json"), JSON.stringify(contenu));
+    execSync(`git add live.json && git -c user.name=jkd-montagne-bot -c user.email=actions@github.com commit -q -m direct ${premierEnvoiDirect ? "" : "--amend"} && git push -q -f origin direct`, { cwd: DOSSIER_DIRECT, shell: "/bin/bash", stdio: "ignore" });
+    premierEnvoiDirect = false;
+  } catch (e) { console.log("Publication direct impossible :", e.message); }
+}
+
 async function principal() {
   const jour = parisJour();
   const annee = jour.slice(0, 4);
@@ -41,6 +62,8 @@ async function principal() {
     return { e, fichier, etag: null, derniereHeure: null, chrono: lireJson(fichier, { id: e.id, titre: e.titre, montees: {} }), dernierResultat: 0 };
   });
 
+  const directOk = preparerDirect();
+  let directModifie = false, dernierDirect = 0;
   const debut = Date.now();
   let dernierEnvoi = Date.now();
   while (Date.now() - debut < DUREE_MAX && parisHeure() < HEURE_FIN) {
@@ -78,11 +101,23 @@ async function principal() {
         }
       }
       fs.writeFileSync(s.fichier, JSON.stringify(s.chrono, null, 1));
+      s.monteeEnCours = { nom, es: m.es, activite: d.activite };
+      directModifie = true;
 
       if (Date.now() - s.dernierResultat > RESULTATS_TOUTES) {
         s.dernierResultat = Date.now();
         await synchroEpreuve(s.e.base, s.e.id, { forcer: true }).catch((err) => console.log("Résultats :", err.message));
       }
+    }
+    if (directOk && directModifie && Date.now() - dernierDirect > DIRECT_TOUTES) {
+      publierDirect({
+        maj: Date.now(),
+        epreuves: etats.filter((s) => s.monteeEnCours).map((s) => {
+          const m = s.chrono.montees[s.monteeEnCours.nom];
+          return { id: s.e.id, annee: +annee, heure: s.derniereHeure, activite: s.monteeEnCours.activite, montee: m.nom, es: m.es, passages: m.passages.map(({ num, t, heure }) => ({ num, t, heure })) };
+        }),
+      });
+      directModifie = false; dernierDirect = Date.now();
     }
     if (Date.now() - dernierEnvoi > ENVOI_TOUTES) { envoyer("Direct : heures de passage"); dernierEnvoi = Date.now(); }
     await pk.pause(INTERVALLE);
