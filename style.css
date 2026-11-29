@@ -167,7 +167,7 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 .cadre { --u: 1cqw; --bx: 0px; --by: 0px; }
 /* En bas à droite : le bas à gauche est pris par le nom du pilote de FFSA TV, le haut à droite par « Derniers chronos ». */
 .incrust {
-  position: absolute; right: calc(var(--bx) + 2.5 * var(--u)); bottom: calc(var(--by) + 4.5 * var(--u)); z-index: 2; pointer-events: none; color: #fff;
+  position: absolute; right: calc(var(--bx) + 1.2 * var(--u)); bottom: calc(var(--by) + 1.2 * var(--u)); z-index: 2; pointer-events: none; color: #fff;
   font-family: var(--titre); max-width: 78%; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .45));
 }
 .incrust[hidden] { display: none; }
