@@ -441,6 +441,8 @@ async function vueVideo(annee, id, esDemande) {
     vue.querySelectorAll(".mode button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode())));
     vue.querySelector('[data-mode="auto"]').disabled = !autoPossible() && mode() !== "auto";
     const z = $("#zone-mode");
+    const horloge = `<form class="lien-video" id="form-horloge"><input id="horloge" type="time" step="1" required aria-label="Heure affichée sur la vidéo"><button class="bouton">Caler sur l'horloge</button></form>
+      <p class="discret">Ou recopie l'heure affichée au-dessus de « Derniers chronos »${mode() === "direct" ? "" : " (vidéo en pause)"}.</p>`;
     const reglage = (cal) => `<div class="commandes"><span class="discret">Incrustation :</span>
           <button class="bouton" data-regler="-5000">−5 s</button><button class="bouton" data-regler="-1000">−1 s</button>
           <button class="bouton" data-regler="1000">+1 s</button><button class="bouton" data-regler="5000">+5 s</button>
@@ -451,7 +453,7 @@ async function vueVideo(annee, id, esDemande) {
       z.innerHTML = erreurDirect ? `<div class="aide"><p><b>Direct indisponible</b></p><p>${esc(erreurDirect)}</p>
           <form id="form-jeton" class="lien-video"><input id="jeton" type="password" placeholder="Jeton GitHub (lecture seule)" value="${esc(jeton)}"><button class="bouton">Enregistrer</button></form></div>`
         : !passagesDirect() ? `<p class="discret">En attente des premiers temps de cette montée…</p>`
-        : etatMontee().caler ? `<div class="aide"><p><b>Calage sur le direct</b></p><p>Touche le pilote dès que son temps apparaît dans « Derniers chronos » de FFSA TV.</p></div>
+        : etatMontee().caler ? `<div class="aide"><p><b>Calage sur le direct</b></p><p>Touche le pilote dès que son temps apparaît dans « Derniers chronos » de FFSA TV.</p></div>${horloge}
           <div class="calage">${recents.map((p) => { const l = infoPilote(p.num); return `<button data-caler-direct="${p.num}"><b>${p.num}</b> · ${esc(l.pilote)} <span class="discret">${esc(l.voiture)}</span></button>`; }).join("")}</div>`
         : `<p class="discret">Les temps s'affichent avec ${Math.round((etatMontee().retard ?? 20000) / 1000)} s de retard pour suivre l'image. Cale-toi sur « Derniers chronos » de FFSA TV pour être pile au bon moment.</p>` + reglage("Caler sur une arrivée");
     } else if (mode() === "tout") {
@@ -460,6 +462,7 @@ async function vueVideo(annee, id, esDemande) {
       const dec = etatMontee().decalage;
       if (dec == null) {
         z.innerHTML = `<div class="aide"><p><b>Calage de la vidéo</b></p><p>Mets la vidéo en pause dès qu'un nouveau temps apparaît dans « Derniers chronos » de FFSA TV, puis choisis ce pilote ci-dessous.</p></div>
+          ${horloge}
           <div class="calage">${passagesDates().map((p) => { const l = montee().lignes.find((x) => x.num === p.num); return `<button data-caler="${p.num}"><b>${p.num}</b> · ${esc(l?.pilote || "")} <span class="discret">${esc(l?.voiture || "")}</span></button>`; }).join("")}</div>`;
       } else {
         z.innerHTML = reglage("Recaler");
@@ -646,7 +649,26 @@ async function vueVideo(annee, id, esDemande) {
     if (document.fullscreenElement) { document.exitFullscreen(); return; }
     (c.requestFullscreen?.() || Promise.reject()).then(() => screen.orientation?.lock?.("landscape").catch(() => { })).catch(() => { });
   }
+  // Calage sur l'horloge FFSA TV : l'heure affichée à l'image donne la correspondance vidéo ↔ heure réelle.
+  function heureVersInstant(hms) {
+    const ref = passages().find((p) => p.heure)?.heure;
+    if (!ref || !hms) return null;
+    const [h, mi, se = 0] = hms.split(":").map(Number);
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).formatToParts(new Date(ref)).map((x) => [x.type, +x.value]));
+    let diff = ((h * 3600 + mi * 60 + se) - (parts.hour * 3600 + parts.minute * 60 + parts.second)) * 1000;
+    if (diff > 432e5) diff -= 864e5; else if (diff < -432e5) diff += 864e5;
+    return ref - (ref % 1000) + diff;
+  }
   ecran.addEventListener("submit", (ev) => {
+    if (ev.target.id === "form-horloge") {
+      ev.preventDefault();
+      const instant = heureVersInstant($("#horloge").value);
+      if (instant == null) return;
+      if (mode() === "direct") majEtat({ retard: Date.now() - instant, caler: false });
+      else majEtat({ decalage: instant - tempsVideo() });
+      rendreMode(); afficher(true);
+      return;
+    }
     if (ev.target.id !== "form-jeton") return;
     ev.preventDefault(); memo.ecrire("jeton", $("#jeton").value.trim()); erreurDirect = null; lireLeDirect();
   });
