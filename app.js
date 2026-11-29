@@ -295,7 +295,7 @@ async function vueVideo(annee, id, esDemande) {
     <div class="video"><div class="cadre" id="cadre"><div id="joueur"></div>
       <div class="incrust" id="incrust" aria-live="polite" hidden></div>
       <div class="prog-coin" id="prog" hidden></div>
-      <button class="zone-clt" id="zone-clt" aria-label="Classement complet"></button>
+      <button class="zone-clt" id="toucher-clt" aria-label="Classement complet"></button>
       <div class="voile-clt" id="voile-clt" hidden></div>
       <div class="panneau-clt" id="panneau-clt" hidden></div>
       <button class="plein" id="plein" aria-label="Plein écran">⛶</button></div>
@@ -812,7 +812,7 @@ async function vueVideo(annee, id, esDemande) {
     } else if (t.hasAttribute("data-recaler")) { if (mode() === "direct") majEtat({ caler: true }); else majDecalage(null); rendreMode(); afficher(true); }
     else if (t.id === "plein") pleinEcran();
     else if (t.dataset.partie) { const url = `https://youtu.be/${t.dataset.partie}`; $("#lien").value = url; chargerVideo(url); afficher(true); rendreMode(); }
-    else if (t.id === "zone-clt") { ongletClt = "scratch"; $("#panneau-clt").hidden = false; $("#voile-clt").hidden = false; rendrePanneauClt(); }
+    else if (t.id === "toucher-clt") { ongletClt = "scratch"; $("#panneau-clt").hidden = false; $("#voile-clt").hidden = false; rendrePanneauClt(); }
     else if (t.dataset.onglet) { ongletClt = t.dataset.onglet; rendrePanneauClt(); }
     else if (t.id === "fermer-clt") fermerClt();
     else if (t.dataset.arrive) {
