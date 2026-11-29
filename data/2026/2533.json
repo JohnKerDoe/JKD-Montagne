@@ -50,8 +50,49 @@
    "statut": "Non courue"
   }
  ],
- "montees": [],
+ "montees": [
+  {
+   "es": 900,
+   "court": "Essai 1",
+   "nom": "1ère Montée d'Essai",
+   "statut": "avenir",
+   "km": 2.12,
+   "heure": "08:30",
+   "jour": "Dimanche 6 Décembre",
+   "lignes": []
+  },
+  {
+   "es": 901,
+   "court": "Course 1",
+   "nom": "1ère Montée de Course",
+   "statut": "avenir",
+   "km": 2.12,
+   "heure": "10:30",
+   "jour": "Dimanche 6 Décembre",
+   "lignes": []
+  },
+  {
+   "es": 902,
+   "court": "Course 2",
+   "nom": "2ème Montée de Course",
+   "statut": "avenir",
+   "km": 2.12,
+   "heure": "12:30",
+   "jour": "Dimanche 6 Décembre",
+   "lignes": []
+  },
+  {
+   "es": 903,
+   "court": "Course 3",
+   "nom": "3ème Montée de Course",
+   "statut": "avenir",
+   "km": 2.12,
+   "heure": "14:30",
+   "jour": "Dimanche 6 Décembre",
+   "lignes": []
+  }
+ ],
  "final": null,
  "departs": [],
- "maj": "2026-11-29T15:51:43.200Z"
+ "maj": "2026-11-29T15:53:39.023Z"
 }
