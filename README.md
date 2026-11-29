@@ -10,7 +10,7 @@ Les résultats viennent de [PatrickSoft](https://5.pksoft.fr/) (catégorie « Co
 
 - `scripts/sync.mjs` : calendrier + classements, chaque nuit (workflow **Synchro résultats**).
   Relancer une saison : Actions → Synchro résultats → Run workflow → `2025 2026`.
-- `scripts/direct.mjs` : pendant les week-ends de course, lit la page Direct toutes les 6 s et note
+- `scripts/direct.mjs` : pendant les week-ends de course, lit la page Direct toutes les 3 s et note
   l'heure d'arrivée de chaque pilote dans `data/<année>/<épreuve>-chrono.json` (workflow **Direct**).
 
 ## Synchro vidéo

@@ -8,7 +8,7 @@ import * as pk from "./pksoft.mjs";
 import { synchroEpreuve } from "./sync-lib.mjs";
 
 const DATA = path.resolve("data");
-const INTERVALLE = 6000;                         // une lecture du direct toutes les 6 s (ETag : 304 si rien de neuf)
+const INTERVALLE = 3000;                         // une lecture du direct toutes les 3 s (ETag : 304 si rien de neuf)
 const DUREE_MAX = (+process.env.DUREE_MINUTES || 340) * 60000;
 const HEURE_FIN = 20;                            // on s'arrête à 20 h (heure de Paris)
 const ENVOI_TOUTES = 3 * 60000;
