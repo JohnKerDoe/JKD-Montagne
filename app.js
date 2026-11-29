@@ -381,10 +381,32 @@ async function vueVideo(annee, id, esDemande) {
     const groupe = lignes.filter((x) => x.grp === l.grp && x.t).sort((a, b) => a.t - b.t);
     const rg = l.t ? groupe.findIndex((x) => x.num === l.num) + 1 : null;
     const e1 = rg > 1 ? l.t - groupe[0].t : null;
-    box.innerHTML = `<div class="inc-haut"><span class="inc-num">${l.num}</span><span class="inc-nom">${esc(l.pilote)}<small>${esc(l.voiture)}</small></span></div>
+    // Mini-classements groupe et classe : le 1er, puis la fenêtre autour du pilote.
+    // Nom de famille = mots en majuscules (« DE PIERO Charly » → « DE PIERO »).
+    const nomCourtPilote = (p) => { const m = (p || "").split(" "), nom = []; for (const w of m) { if (w && w === w.toUpperCase()) nom.push(w); else break; } return esc((nom.length ? nom : m.slice(0, 1)).join(" ")); };
+    const tableau = (titre, liste) => {
+      const r = liste.findIndex((x) => x.num === l.num) + 1;
+      if (!r) return "";
+      const n = liste.length;
+      const idx = r <= 4 ? [...Array(Math.min(4, n)).keys()] : r < n ? [0, r - 2, r - 1, r] : [0, r - 3, r - 2, r - 1];
+      let prec = null;
+      const lis = idx.map((k) => {
+        const x = liste[k], cls = [];
+        if (prec !== null && k !== prec + 1) cls.push("saut");
+        if (x.num === l.num) cls.push("moi"); else if (k + 1 > r) cls.push("apres");
+        prec = k;
+        return `<li class="${cls.join(" ")}"><span class="p">${k + 1}</span><span class="n">${nomCourtPilote(x.pilote)}</span><span class="e">${k === 0 ? chrono(x.t) : ecart(x.t - liste[0].t)}</span></li>`;
+      }).join("");
+      return `<div class="inc-tab"><div class="inc-tab-titre">${esc(titre)}</div><ol>${lis}</ol></div>`;
+    };
+    const classe = l.cla ? groupe.filter((x) => x.cla === l.cla) : [];
+    const tables = l.t ? tableau("Groupe " + l.grp, groupe) + (classe.length ? tableau(`Classe ${l.grp}-${l.cla}`, classe) : "") : "";
+    box.classList.toggle("large", !!tables);
+    box.innerHTML = `${tables ? `<div class="inc-tables">${tables}</div>` : ""}<div class="inc-principal">
+      <div class="inc-haut"><span class="inc-num">${l.num}</span><span class="inc-nom">${esc(l.pilote)}<small>${esc(l.voiture)}</small></span></div>
       <div class="inc-bas"><span class="inc-temps">${l.t ? chrono(l.t) : "Pas de temps"}</span>
       ${rg ? `<span class="inc-place"><span><b>${rg}<sup>${rg === 1 ? "er" : "e"}</sup></b> groupe ${esc(l.grp)}</span>${e1 ? `<small>${ecart(e1)}</small>` : ""}</span>` : ""}
-      ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}<sup>${l.rang === 1 ? "er" : "e"}</sup></b> scratch</span></span>` : ""}</div>`;
+      ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}<sup>${l.rang === 1 ? "er" : "e"}</sup></b> scratch</span></span>` : ""}</div></div>`;
     box.hidden = false;
     box.classList.remove("entre"); void box.offsetWidth; box.classList.add("entre");
     minuteurIncrust = setTimeout(() => (box.hidden = true), 12000);

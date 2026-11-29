@@ -213,3 +213,29 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 .suivi.actif { border-left-color: var(--sapin); }
 .suivi.pause { border-left-color: var(--rouge); }
 .saison.programme a { grid-template-columns: 82px 1fr auto; }
+/* ---------- Bandeau étendu : classements groupe + classe ---------- */
+.incrust.large { flex-direction: row; align-items: stretch; max-width: none; }
+.inc-principal { display: flex; flex-direction: column; justify-content: flex-end; }
+.inc-tables { display: flex; align-items: stretch; background: rgba(38, 43, 49, .88); transform-origin: right center; }
+.inc-tab { display: flex; flex-direction: column; padding: calc(.5 * var(--u)) calc(.8 * var(--u)) calc(.4 * var(--u)); min-width: calc(15 * var(--u)); border-right: 1px solid #4a525b; }
+.inc-tab-titre { font-weight: 600; font-size: max(10px, calc(1.25 * var(--u))); color: var(--jaune); line-height: 1.1; padding-bottom: calc(.3 * var(--u)); border-bottom: 2px solid var(--jaune); margin-bottom: calc(.2 * var(--u)); white-space: nowrap; }
+.inc-tab ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-around; flex: 1; overflow: hidden; }
+.inc-tab li { display: grid; grid-template-columns: calc(1.6 * var(--u)) 1fr auto; gap: calc(.6 * var(--u)); align-items: center; font-size: max(10px, calc(1.35 * var(--u))); line-height: 1.25; padding: 0 calc(.35 * var(--u)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.inc-tab li .p { text-align: right; font-weight: 700; color: #c7ced4; }
+.inc-tab li .n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.inc-tab li .e { color: #c7ced4; }
+.inc-tab li.saut { border-top: 1px dashed #6b737b; }
+.inc-tab li.moi { background: var(--jaune); color: var(--bitume); }
+.inc-tab li.moi .p, .inc-tab li.moi .e { color: var(--bitume); }
+/* animation : bloc principal, puis tableaux qui se déplient vers la gauche, puis le pilote qui prend sa place */
+.incrust.large.entre .inc-principal { animation: incrust-entree .45s cubic-bezier(.2, .8, .2, 1) both; }
+.incrust.entre .inc-tables { animation: tables-entree .45s .35s cubic-bezier(.2, .8, .2, 1) both; }
+.incrust.entre li.moi { animation: pilote-entree .5s .8s cubic-bezier(.2, .8, .2, 1) both; }
+.incrust.entre li.apres { animation: pousse .5s .8s cubic-bezier(.2, .8, .2, 1) both; }
+.incrust.large.entre { animation: none; }
+@keyframes tables-entree { from { transform: scaleX(0); opacity: 0; } }
+@keyframes pilote-entree { from { transform: translateX(110%); opacity: 0; } }
+@keyframes pousse { from { transform: translateY(-100%); } }
+@media (prefers-reduced-motion: reduce) { .incrust.entre * { animation: none !important; } }
+/* Vidéo trop étroite (téléphone en portrait) : seul le bloc du pilote s'affiche. */
+@container (max-width: 599px) { .inc-tables { display: none; } }
