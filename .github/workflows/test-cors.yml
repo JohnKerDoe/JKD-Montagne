@@ -1,0 +1,12 @@
+name: Test CORS
+on:
+  push:
+    paths: ['.github/workflows/test-cors.yml']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sI -H "Origin: https://johnkerdoe.github.io" "https://5.pksoft.fr/direct/1/2312?f=1" | head -30
+          echo ----
+          curl -sI -X OPTIONS -H "Origin: https://johnkerdoe.github.io" -H "Access-Control-Request-Method: GET" -H "Access-Control-Request-Headers: x-pks-auto" "https://5.pksoft.fr/direct/1/2312?f=1" | head -20
