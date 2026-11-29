@@ -294,6 +294,7 @@ async function vueVideo(annee, id, esDemande) {
   vue.innerHTML = `<div id="ecran">
     <div class="video"><div class="cadre" id="cadre"><div id="joueur"></div>
       <div class="incrust" id="incrust" aria-live="polite" hidden></div>
+      <div class="prog-coin" id="prog" hidden></div>
       <button class="plein" id="plein" aria-label="Plein écran">⛶</button></div>
       <div class="panneau attente" id="panneau"></div></div>
     <div>
@@ -438,6 +439,40 @@ async function vueVideo(annee, id, esDemande) {
     const depart = der.d + (ordre.indexOf(n) - der.k) * D;
     return depart <= vt ? { num: n, ecoule: vt - depart } : null;
   }
+  // ----- Avancement de la montée (coin bas gauche) -----
+  function intervalleDeparts() {
+    const ordre = ordreDepart();
+    const deps = passages().filter((p) => p.heure && p.t).map((p) => ({ k: ordre.indexOf(p.num), d: p.heure - p.t })).filter((x) => x.k >= 0).sort((a, b) => a.k - b.k);
+    const iv = [];
+    for (let i = 1; i < deps.length; i++) { const dk = deps[i].k - deps[i - 1].k; if (dk > 0) { const v = (deps[i].d - deps[i - 1].d) / dk; if (v >= 5000 && v <= 240000) iv.push(v); } }
+    if (!iv.length) return null;
+    iv.sort((a, b) => a - b);
+    return { D: iv[Math.floor(iv.length / 2)], deps };
+  }
+  const heureParis = (ms) => new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" }).format(new Date(ms)).replace(":", "h");
+  let progSig = "";
+  function majProgression() {
+    const el = $("#prog"); if (!el) return;
+    if (mode() === "tout" || (mode() === "auto" && etatMontee().decalage == null)) { el.hidden = true; progSig = ""; return; }
+    const total = ordreDepart().length || montee().lignes.length;
+    const st = etatMontee();
+    const faits = devoiles().nums.length + (mode() === "bouton" ? (st.passes || []).length : 0);
+    let fin = "";
+    if (mode() !== "bouton") {
+      const iv = intervalleDeparts();
+      if (iv) {
+        const der = iv.deps.at(-1);
+        const tps = passages().filter((p) => p.t).map((p) => p.t).sort((a, b) => a - b);
+        const tMed = tps[Math.floor(tps.length / 2)] || 0;
+        fin = ` · fin ~ ${heureParis(der.d + (total - 1 - der.k) * iv.D + tMed)}`;
+      }
+    }
+    const sig = `${faits}|${total}|${fin}|${montee().court}`;
+    if (sig === progSig) return;
+    progSig = sig;
+    el.innerHTML = `${esc(montee().court)} · <b>${Math.min(faits, total)}</b>/${total}${fin}<i style="width:${total ? Math.min(100, faits / total * 100) : 0}%"></i>`;
+    el.hidden = !total;
+  }
   const chronoCourt = (ms) => { const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 100) / 10; return `${m}:${s.toFixed(1).padStart(4, "0")}`; };
   function majEnPiste() {
     const box = $("#incrust");
@@ -449,15 +484,54 @@ async function vueVideo(annee, id, esDemande) {
       const f = infoPilote(p.num);
       const { nums } = devoiles(), vus = new Set(nums);
       const meilleur = montee().lignes.filter((l) => vus.has(l.num) && l.t && l.grp === f.grp).sort((a, b) => a.t - b.t)[0];
-      const ref = meilleur ? `Meilleur groupe ${esc(f.grp)} : ${nomFamille(meilleur.pilote)} ${chrono(meilleur.t)}` : "";
-      box.className = "incrust piste";
-      box.innerHTML = `<div class="inc-principal"><div class="inc-haut"><span class="inc-num">${p.num}</span><span class="inc-nom">${esc(f.pilote)}<small>${esc(f.voiture)}</small></span></div>
-        <div class="inc-bas"><span class="inc-temps inc-course"></span><span class="inc-place"><span><i class="point"></i> En piste</span>${ref ? `<small>${ref}</small>` : ""}</span></div></div>`;
+      const ref = meilleur ? `Meilleur ${esc(f.grp)} : ${nomFamille(meilleur.pilote)} ${chrono(meilleur.t)}` : "";
+      box.className = "incrust inc-piste";
+      const prec = reference(p.num);
+      box.innerHTML = `<div class="inc-principal"><div class="inc-haut"><span class="inc-num">${p.num}</span><span class="inc-nom">${esc(f.pilote)} <small class="inline">${esc(f.voiture)}</small></span></div>
+        <div class="inc-bas"><span class="inc-temps inc-course"><span class="ch"></span>${prec ? `<small class="sous">${esc(prec.court.replace("essais", "Essais"))} : ${chrono(prec.t)}</small>` : ""}</span><span class="inc-place"><span><i class="point"></i> En piste</span>${ref ? `<small>${ref}</small>` : ""}</span></div></div>`;
       box.hidden = false;
       void box.offsetWidth; box.classList.add("entre");
     }
-    box.querySelector(".inc-course").textContent = chronoCourt(Math.max(0, p.ecoule));
+    box.querySelector(".inc-course .ch").textContent = chronoCourt(Math.max(0, p.ecoule));
   }
+  // Montée de référence : Course N → Course N-1 ; Course 1 → meilleur essai ; Essai 2 → Essai 1.
+  const typeMontee = (m) => (/course/i.test(m.court) ? "C" : /essai/i.test(m.court) ? "E" : "?");
+  const numMontee = (m) => +((m.court.match(/\d+/) || [0])[0]);
+  function reference(num) {
+    const m = montee(), ty = typeMontee(m), n = numMontee(m);
+    const tps = (x) => x.lignes.find((l) => l.num === num)?.t ?? null;
+    if (ty === "C" && n > 1) {
+      const p = ep.montees.find((x) => typeMontee(x) === "C" && numMontee(x) === n - 1);
+      const t = p && tps(p); return t ? { t, court: "C" + (n - 1) } : null;
+    }
+    if (ty === "C" && n === 1) {
+      const ts = ep.montees.filter((x) => typeMontee(x) === "E").map(tps).filter(Boolean);
+      return ts.length ? { t: Math.min(...ts), court: "essais" } : null;
+    }
+    if (ty === "E" && n > 1) {
+      const p = ep.montees.find((x) => typeMontee(x) === "E" && numMontee(x) === n - 1);
+      const t = p && tps(p); return t ? { t, court: "E" + (n - 1) } : null;
+    }
+    return null;
+  }
+  // Cumul provisoire (règlement : 2 meilleures montées de course), parmi les pilotes déjà passés de la série.
+  function cumulProvisoire(lignes, l) {
+    const m = montee();
+    if (typeMontee(m) !== "C" || numMontee(m) < 2) return null;
+    const avant = ep.montees.filter((x) => typeMontee(x) === "C" && numMontee(x) < numMontee(m));
+    const tempsAvant = (num) => avant.map((x) => x.lignes.find((y) => y.num === num)?.t).filter(Boolean);
+    const deuxMeilleurs = (ts) => (ts.length >= 2 ? [...ts].sort((a, b) => a - b).slice(0, 2).reduce((a, b) => a + b, 0) : null);
+    const ref = (ts) => (ts.length >= 2 ? deuxMeilleurs(ts) : ts[0] ?? null);
+    const pool = lignes.filter((x) => x.serie === l.serie && x.t).map((x) => {
+      const av = tempsAvant(x.num);
+      return { num: x.num, apres: deuxMeilleurs([...av, x.t]), avant: ref(av) };
+    }).filter((x) => x.apres != null && x.avant != null);
+    const moi = pool.find((x) => x.num === l.num); if (!moi) return null;
+    const rang = [...pool].sort((a, b) => a.apres - b.apres).findIndex((x) => x.num === l.num) + 1;
+    const rangAvant = [...pool].sort((a, b) => a.avant - b.avant).findIndex((x) => x.num === l.num) + 1;
+    return { rang, gain: rangAvant - rang };
+  }
+
   function incruster(lignes, dernier) {
     const box = $("#incrust");
     const l = lignes.find((x) => x.num === dernier);
@@ -473,7 +547,8 @@ async function vueVideo(annee, id, esDemande) {
       const r = liste.findIndex((x) => x.num === l.num) + 1;
       if (!r) return "";
       const n = liste.length;
-      const idx = r <= 4 ? [...Array(Math.min(4, n)).keys()] : r < n ? [0, r - 2, r - 1, r] : [0, r - 3, r - 2, r - 1];
+      // 3 lignes : les 3 premiers, ou le 1er + celui juste devant + le pilote
+      const idx = r <= 3 ? [...Array(Math.min(3, n)).keys()] : [0, r - 2, r - 1];
       let prec = null;
       const lis = idx.map((k) => {
         const x = liste[k], cls = [];
@@ -486,13 +561,20 @@ async function vueVideo(annee, id, esDemande) {
     };
     const classe = l.cla ? groupe.filter((x) => x.cla === l.cla) : [];
     const tables = l.t ? tableau("Groupe " + l.grp, groupe) + (classe.length ? tableau(`Classe ${l.grp}-${l.cla}`, classe) : "") : "";
-    box.classList.remove("piste");
+    box.classList.remove("inc-piste");
     box.classList.toggle("large", !!tables);
+    // Infos en plus : écart avec la montée précédente, cumul provisoire, vitesse moyenne
+    const prec = l.t ? reference(l.num) : null;
+    const dPrec = prec ? l.t - prec.t : null;
+    const cum = l.t ? cumulProvisoire(lignes, l) : null;
+    const km = montee().km;
+    const vitesse = l.t && km ? (km / (l.t / 3600000)).toFixed(1).replace(".", ",") : null;
+    const sousPlace = cum ? `${cum.rang}<sup>${cum.rang === 1 ? "er" : "e"}</sup> cumul${cum.gain ? ` <span class="${cum.gain > 0 ? "mieux" : "moins"}">${cum.gain > 0 ? "▲" : "▼"}${Math.abs(cum.gain)}</span>` : ""}` : e1 ? ecart(e1) : "";
     box.innerHTML = `${tables ? `<div class="inc-tables">${tables}</div>` : ""}<div class="inc-principal">
-      <div class="inc-haut"><span class="inc-num">${l.num}</span><span class="inc-nom">${esc(l.pilote)}<small>${esc(l.voiture)}</small></span></div>
-      <div class="inc-bas"><span class="inc-temps">${l.t ? chrono(l.t) : "Pas de temps"}</span>
-      ${rg ? `<span class="inc-place"><span><b>${rg}<sup>${rg === 1 ? "er" : "e"}</sup></b> groupe ${esc(l.grp)}</span>${e1 ? `<small>${ecart(e1)}</small>` : ""}</span>` : ""}
-      ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}<sup>${l.rang === 1 ? "er" : "e"}</sup></b> scratch</span></span>` : ""}</div></div>`;
+      <div class="inc-haut"><span class="inc-num">${l.num}</span><span class="inc-nom">${esc(l.pilote)} <small class="inline">${esc(l.voiture)}</small></span></div>
+      <div class="inc-bas"><span class="inc-temps">${l.t ? chrono(l.t) : "Pas de temps"}${dPrec != null ? `<small class="sous ${dPrec < 0 ? "mieux" : "moins"}">${dPrec < 0 ? "−" : "+"}${chrono(Math.abs(dPrec))} vs ${esc(prec.court)}</small>` : ""}</span>
+      ${rg ? `<span class="inc-place"><span><b>${rg}<sup>${rg === 1 ? "er" : "e"}</sup></b> groupe ${esc(l.grp)}</span>${sousPlace ? `<small>${sousPlace}</small>` : ""}</span>` : ""}
+      ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}<sup>${l.rang === 1 ? "er" : "e"}</sup></b> scratch</span>${vitesse ? `<small>${vitesse} km/h</small>` : ""}</span>` : ""}</div></div>`;
     box.hidden = false;
     box.classList.remove("entre"); void box.offsetWidth; box.classList.add("entre");
     resultatJusqua = Date.now() + dureeResultat(); pisteNum = null;
@@ -791,6 +873,7 @@ async function vueVideo(annee, id, esDemande) {
   minuteur = setInterval(() => {
     if (mode() === "auto" || mode() === "direct") afficher();
     try { majEnPiste(); } catch { }
+    try { majProgression(); } catch { }
     if (mode() === "bouton") { moteurAuto(); afficher(); }
   }, 400);
   let rechargement = null;

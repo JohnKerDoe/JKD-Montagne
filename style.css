@@ -238,12 +238,12 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 @keyframes pousse { from { transform: translateY(-100%); } }
 @media (prefers-reduced-motion: reduce) { .incrust.entre * { animation: none !important; } }
 /* Vidéo trop étroite (téléphone en portrait) : seul le bloc du pilote s'affiche. */
-@container (max-width: 599px) { .inc-tables { display: none; } }
+@container (max-width: 599px) { .inc-tables, .prog-coin { display: none; } }
 /* Pilote en piste : chrono qui tourne */
 .inc-temps.inc-course { color: #fff; }
 .incrust .point { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--rouge); margin-right: .3em; vertical-align: .05em; animation: clignote 1s steps(2, start) infinite; }
 @keyframes clignote { to { visibility: hidden; } }
-.incrust.piste .inc-place small { white-space: nowrap; }
+.incrust.inc-piste .inc-place small { white-space: nowrap; }
 
 /* ---------- Réglages de l'incrustation ---------- */
 .reglages { background: var(--papier); border-radius: var(--rayon); padding: 10px 12px; margin: 6px 0 10px; display: grid; gap: 8px; }
@@ -251,3 +251,22 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 .reglages label span { display: flex; align-items: center; gap: 6px; font-weight: 400; color: var(--gris); }
 .reglages input { width: 84px; text-align: right; background: #fff; border: 1px solid var(--trait); border-radius: var(--rayon); padding: 8px; font: 600 18px/1 var(--titre); font-variant-numeric: tabular-nums; }
 .reglages p { margin: 0; font-size: 13px; }
+
+/* ---------- Bandeau compact (version 10) et transparent (version 8) ---------- */
+.incrust .inc-tables, .incrust .inc-haut, .incrust .inc-bas { background: rgba(20, 24, 28, .58); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.incrust .inc-num { background: rgba(242, 194, 0, .92); font-size: max(12px, calc(1.9 * var(--u))); }
+.incrust .inc-nom { font-size: max(11px, calc(1.6 * var(--u))); padding: 2px .6em; }
+.inc-nom small.inline { display: inline; margin-left: .4em; font-size: .6em; color: #c7ced4; font-weight: 500; }
+.inc-temps small.sous { display: block; font-size: .4em; font-weight: 600; margin-top: .15em; color: #c7ced4; }
+.inc-temps small.sous.mieux, .inc-bas .mieux { color: #6fdc8c; }
+.inc-temps small.sous.moins, .inc-bas .moins { color: #ff8a80; }
+.inc-bas .inc-place small, .inc-bas .inc-scratch small { font-size: .8em; color: #c7ced4; }
+.inc-bas .inc-scratch { flex-direction: column; align-items: flex-start; }
+.prog-coin {
+  position: absolute; z-index: 2; pointer-events: none; left: calc(var(--bx) + .8 * var(--u)); bottom: calc(var(--by) + .8 * var(--u));
+  background: rgba(20, 24, 28, .7); color: #c7ced4; font: 500 max(10px, calc(1.15 * var(--u)))/1.2 var(--titre);
+  padding: calc(.3 * var(--u)) calc(.6 * var(--u)) calc(.5 * var(--u)); white-space: nowrap;
+}
+.prog-coin[hidden] { display: none; }
+.prog-coin b { color: #fff; }
+.prog-coin i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--jaune); }
