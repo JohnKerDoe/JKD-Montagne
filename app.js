@@ -37,6 +37,8 @@ async function charger(chemin, { frais = false } = {}) {
 }
 
 // ---------- Formats ----------
+// Nom de famille = mots en majuscules (« DE PIERO Charly » → « DE PIERO »).
+function nomFamille(p) { const m = (p || "").split(" "), nom = []; for (const w of m) { if (w && w === w.toUpperCase()) nom.push(w); else break; } return esc((nom.length ? nom : m.slice(0, 1)).join(" ")); }
 const MOIS = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 const auj = () => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris" }).format(new Date());
 const jourMois = (iso) => { const [, m, j] = iso.split("-"); return { j: +j, m: MOIS[+m - 1] }; };
@@ -372,7 +374,66 @@ async function vueVideo(annee, id, esDemande) {
   }
 
   // Incrustation sur la vidéo : temps, place dans le groupe et au scratch, pendant 12 s.
-  let minuteurIncrust = null;
+  let minuteurIncrust = null, resultatJusqua = 0, pisteNum = null;
+
+  // ----- Pilote en piste : prochain à arriver, avec son chrono qui tourne -----
+  // Instant courant dans l'échelle des heures d'arrivée (ms) ou de la vidéo (s, mode bouton).
+  function instantCourant() {
+    const st = etatMontee();
+    if (mode() === "direct") return Date.now() - (st.retard ?? 20000);
+    if (mode() === "auto") return st.decalage == null ? null : st.decalage + tempsVideo();
+    if (mode() === "bouton") return joueur ? tempsVideo() / 1000 : null;
+    return null;
+  }
+  function prochainEnPiste() {
+    const vt = instantCourant(); if (vt == null) return null;
+    const ordre = ordreDepart();
+    if (mode() === "bouton") {
+      const mod = modele();
+      if (!mod) return null;
+      const c = enPiste().map((n) => ({ n, a: mod.arrivee(n), t: tempsMontee(n) })).filter((x) => x.a != null && x.a > vt).sort((x, y) => x.a - y.a)[0];
+      if (!c) return null;
+      const depart = c.a - c.t / 1000;
+      return depart <= vt ? { num: c.n, ecoule: (vt - depart) * 1000 } : null;
+    }
+    const ps = passages().filter((p) => p.heure && p.t);
+    // 1) connu exactement : arrivée enregistrée mais pas encore affichée
+    const ex = ps.filter((p) => p.heure > vt).sort((a, b) => a.heure - b.heure)[0];
+    if (ex) { const depart = ex.heure - ex.t; return depart <= vt ? { num: ex.num, ecoule: vt - depart } : null; }
+    // 2) sinon (direct) : départ estimé = départs connus + intervalle moyen entre deux départs
+    const deps = ps.map((p) => ({ k: ordre.indexOf(p.num), d: p.heure - p.t })).filter((x) => x.k >= 0).sort((a, b) => a.k - b.k);
+    if (deps.length < 2) return null;
+    const iv = [];
+    for (let i = 1; i < deps.length; i++) { const dk = deps[i].k - deps[i - 1].k; if (dk > 0) { const v = (deps[i].d - deps[i - 1].d) / dk; if (v >= 5000 && v <= 240000) iv.push(v); } }
+    if (!iv.length) return null;
+    iv.sort((a, b) => a - b);
+    const D = iv[Math.floor(iv.length / 2)], der = deps.at(-1);
+    const vus = new Set(ps.map((p) => p.num));
+    const n = ordre.slice(der.k + 1).find((x) => !vus.has(x));
+    if (n == null) return null;
+    const depart = der.d + (ordre.indexOf(n) - der.k) * D;
+    return depart <= vt ? { num: n, ecoule: vt - depart } : null;
+  }
+  const chronoCourt = (ms) => { const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 100) / 10; return `${m}:${s.toFixed(1).padStart(4, "0")}`; };
+  function majEnPiste() {
+    const box = $("#incrust");
+    if (Date.now() < resultatJusqua || mode() === "tout") return;
+    const p = prochainEnPiste();
+    if (!p) { if (pisteNum != null) { box.hidden = true; pisteNum = null; } return; }
+    if (p.num !== pisteNum) {
+      pisteNum = p.num;
+      const f = infoPilote(p.num);
+      const { nums } = devoiles(), vus = new Set(nums);
+      const meilleur = montee().lignes.filter((l) => vus.has(l.num) && l.t && l.grp === f.grp).sort((a, b) => a.t - b.t)[0];
+      const ref = meilleur ? `Meilleur groupe ${esc(f.grp)} : ${nomFamille(meilleur.pilote)} ${chrono(meilleur.t)}` : "";
+      box.className = "incrust piste";
+      box.innerHTML = `<div class="inc-principal"><div class="inc-haut"><span class="inc-num">${p.num}</span><span class="inc-nom">${esc(f.pilote)}<small>${esc(f.voiture)}</small></span></div>
+        <div class="inc-bas"><span class="inc-temps inc-course"></span><span class="inc-place"><span><i class="point"></i> En piste</span>${ref ? `<small>${ref}</small>` : ""}</span></div></div>`;
+      box.hidden = false;
+      void box.offsetWidth; box.classList.add("entre");
+    }
+    box.querySelector(".inc-course").textContent = chronoCourt(Math.max(0, p.ecoule));
+  }
   function incruster(lignes, dernier) {
     const box = $("#incrust");
     const l = lignes.find((x) => x.num === dernier);
@@ -401,6 +462,7 @@ async function vueVideo(annee, id, esDemande) {
     };
     const classe = l.cla ? groupe.filter((x) => x.cla === l.cla) : [];
     const tables = l.t ? tableau("Groupe " + l.grp, groupe) + (classe.length ? tableau(`Classe ${l.grp}-${l.cla}`, classe) : "") : "";
+    box.classList.remove("piste");
     box.classList.toggle("large", !!tables);
     box.innerHTML = `${tables ? `<div class="inc-tables">${tables}</div>` : ""}<div class="inc-principal">
       <div class="inc-haut"><span class="inc-num">${l.num}</span><span class="inc-nom">${esc(l.pilote)}<small>${esc(l.voiture)}</small></span></div>
@@ -409,7 +471,8 @@ async function vueVideo(annee, id, esDemande) {
       ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}<sup>${l.rang === 1 ? "er" : "e"}</sup></b> scratch</span></span>` : ""}</div></div>`;
     box.hidden = false;
     box.classList.remove("entre"); void box.offsetWidth; box.classList.add("entre");
-    minuteurIncrust = setTimeout(() => (box.hidden = true), 12000);
+    resultatJusqua = Date.now() + 12000; pisteNum = null;
+    minuteurIncrust = setTimeout(() => { box.hidden = true; majEnPiste(); }, 12000);
   }
 
   let signature = "";
@@ -703,6 +766,7 @@ async function vueVideo(annee, id, esDemande) {
 
   minuteur = setInterval(() => {
     if (mode() === "auto" || mode() === "direct") afficher();
+    try { majEnPiste(); } catch { }
     if (mode() === "bouton") { moteurAuto(); afficher(); }
   }, 400);
   let rechargement = null;

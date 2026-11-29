@@ -239,3 +239,8 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 @media (prefers-reduced-motion: reduce) { .incrust.entre * { animation: none !important; } }
 /* Vidéo trop étroite (téléphone en portrait) : seul le bloc du pilote s'affiche. */
 @container (max-width: 599px) { .inc-tables { display: none; } }
+/* Pilote en piste : chrono qui tourne */
+.inc-temps.inc-course { color: #fff; }
+.incrust .point { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--rouge); margin-right: .3em; vertical-align: .05em; animation: clignote 1s steps(2, start) infinite; }
+@keyframes clignote { to { visibility: hidden; } }
+.incrust.piste .inc-place small { white-space: nowrap; }
