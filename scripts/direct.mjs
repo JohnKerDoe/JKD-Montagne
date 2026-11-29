@@ -114,6 +114,7 @@ async function principal() {
       if (Date.now() - s.dernierResultat > RESULTATS_TOUTES) {
         s.dernierResultat = Date.now();
         await synchroEpreuve(s.e.base, s.e.id, { forcer: true }).catch((err) => console.log("Résultats :", err.message));
+        try { execSync("node scripts/videos.mjs", { stdio: "inherit" }); } catch { }
       }
     }
     if (directOk && directModifie && Date.now() - dernierDirect > DIRECT_TOUTES) {

@@ -29,6 +29,8 @@ jobs:
         run: |
           if [ -n "${{ inputs.epreuve }}" ]; then node scripts/sync.mjs --epreuve ${{ inputs.epreuve }}
           else node scripts/sync.mjs ${{ inputs.annees }}; fi
+      - name: Vidéos FFSA TV
+        run: node scripts/videos.mjs || true
       - name: Enregistrer
         run: |
           git config user.name "jkd-montagne-bot"
