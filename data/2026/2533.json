@@ -1,0 +1,57 @@
+{
+ "base": 1,
+ "id": 2533,
+ "titre": "Cévennes Race Track Hillclimb",
+ "sousTitre": "6 décembre 2026",
+ "statut": "À venir",
+ "etat": 0,
+ "version": "0",
+ "debut": "2026-12-04",
+ "fin": "2026-12-06",
+ "programme": [
+  {
+   "jour": "Dimanche 6 Décembre",
+   "es": null,
+   "final": false,
+   "court": "Essai 1",
+   "nom": "1ère Montée d'Essai",
+   "km": 2.12,
+   "heure": "08:30",
+   "statut": "Non courue"
+  },
+  {
+   "jour": "Dimanche 6 Décembre",
+   "es": null,
+   "final": false,
+   "court": "Course 1",
+   "nom": "1ère Montée de Course",
+   "km": 2.12,
+   "heure": "10:30",
+   "statut": "Non courue"
+  },
+  {
+   "jour": "Dimanche 6 Décembre",
+   "es": null,
+   "final": false,
+   "court": "Course 2",
+   "nom": "2ème Montée de Course",
+   "km": 2.12,
+   "heure": "12:30",
+   "statut": "Non courue"
+  },
+  {
+   "jour": "Dimanche 6 Décembre",
+   "es": null,
+   "final": false,
+   "court": "Course 3",
+   "nom": "3ème Montée de Course",
+   "km": 2.12,
+   "heure": "14:30",
+   "statut": "Non courue"
+  }
+ ],
+ "montees": [],
+ "final": null,
+ "departs": [],
+ "maj": "2026-11-29T15:51:43.200Z"
+}
