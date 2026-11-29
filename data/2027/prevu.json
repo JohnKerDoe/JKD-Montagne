@@ -1,0 +1,17 @@
+{
+ "source": "Calendrier FFSA 2027 du Championnat de France de la Montagne",
+ "epreuves": [
+  { "debut": "2027-04-02", "fin": "2027-04-04", "nom": "Bagnols-Sabran" },
+  { "debut": "2027-04-09", "fin": "2027-04-11", "nom": "Saint-Jean-du-Gard – Col Saint-Pierre" },
+  { "debut": "2027-04-24", "fin": "2027-04-25", "nom": "Abreschviller – Saint-Quirin" },
+  { "debut": "2027-05-14", "fin": "2027-05-16", "nom": "Hébécrevon / Agneaux" },
+  { "debut": "2027-05-21", "fin": "2027-05-23", "nom": "La Pommeraye" },
+  { "debut": "2027-05-28", "fin": "2027-05-30", "nom": "Saint-Gouëno" },
+  { "debut": "2027-06-18", "fin": "2027-06-20", "nom": "Marchampt-en-Beaujolais" },
+  { "debut": "2027-07-02", "fin": "2027-07-04", "nom": "Vuillafans – Échevannes" },
+  { "debut": "2027-07-16", "fin": "2027-07-18", "nom": "Dunières – Auvergne" },
+  { "debut": "2027-07-30", "fin": "2027-08-01", "nom": "Mont-Dore – Chambon-sur-Lac" },
+  { "debut": "2027-08-27", "fin": "2027-08-29", "nom": "Turckheim – 3 Épis" },
+  { "debut": "2027-09-17", "fin": "2027-09-19", "nom": "Limonest – Mont-Verdun" }
+ ]
+}

@@ -56,7 +56,7 @@ h3 { font: 600 19px/1.2 var(--titre); margin: 18px 0 8px; }
 /* ---------- Calendrier ---------- */
 .saison { list-style: none; padding: 0; margin: 0; background: var(--papier); border-radius: var(--rayon); }
 .saison li + li { border-top: 1px solid var(--trait); }
-.saison a { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; text-decoration: none; }
+.saison a, .saison .ligne-saison { display: grid; grid-template-columns: 58px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; text-decoration: none; }
 .saison .date { font: 600 17px/1 var(--titre); text-align: center; }
 .saison .date span { display: block; font-size: 30px; }
 .saison .titre { font-weight: 600; line-height: 1.25; }

@@ -84,7 +84,14 @@ async function vueAccueil(anneeDemandee) {
   const annees = index?.annees || [];
   if (!annees.length) { vue.innerHTML = `<p class="vide-msg">Les données ne sont pas encore disponibles. Reviens dans quelques minutes.</p>`; return; }
 
-  const saisons = await Promise.all(annees.map((a) => charger(`${a}/calendrier.json`)));
+  // Calendrier PatrickSoft, complété par le calendrier FFSA (prevu.json) tant que PatrickSoft n'a pas créé les épreuves.
+  const saisons = await Promise.all(annees.map(async (a) => {
+    const [cal, prevu] = await Promise.all([charger(`${a}/calendrier.json`), charger(`${a}/prevu.json`)]);
+    const pk = cal?.epreuves || [];
+    const extra = (prevu?.epreuves || []).filter((p) => !pk.some((e) => e.debut <= p.fin && p.debut <= e.fin))
+      .map((p) => ({ ...p, prevu: true, titre: p.nom, club: "" }));
+    return { epreuves: [...pk, ...extra].sort((x, y) => x.debut.localeCompare(y.debut)) };
+  }));
   const toutes = saisons.flatMap((s) => s?.epreuves || []);
   const prochaine = toutes.find((e) => e.fin >= auj());
   const anneeDefaut = prochaine && toutes.some((e) => e.debut.startsWith(prochaine.debut.slice(0, 4)) && e.fin < auj()) ? +prochaine.debut.slice(0, 4) : annees.find((a) => saisons[annees.indexOf(a)]?.epreuves?.some((e) => e.fin < auj())) || annees[0];
@@ -101,10 +108,10 @@ async function vueAccueil(anneeDemandee) {
     const jours = Math.round((new Date(prochaine.debut) - new Date(auj())) / 864e5);
     const d = jourMois(prochaine.debut), f = jourMois(prochaine.fin);
     html += `<h2>${enCours ? "En ce moment" : "Prochaine manche"}</h2>
-      <a class="prochaine ${enCours ? "direct" : ""}" href="#/${enCours ? "v" : "e"}/${prochaine.debut.slice(0, 4)}/${prochaine.id}">
+      <a class="prochaine ${enCours ? "direct" : ""}" ${prochaine.prevu ? "" : `href="#/${enCours ? "v" : "e"}/${prochaine.debut.slice(0, 4)}/${prochaine.id}"`}>
         <span class="quoi">${d.j}${d.m !== f.m ? " " + d.m : ""} – ${f.j} ${f.m} ${prochaine.debut.slice(0, 4)}</span>
         <span class="nom">${esc(nomCourt(prochaine.titre))}</span>
-        <span class="lieu">ASA ${esc(prochaine.club.toLowerCase().replace(/(^|\s)\S/g, (x) => x.toUpperCase()))}</span>
+        <span class="lieu">${prochaine.prevu ? "Calendrier FFSA · pas encore sur PatrickSoft" : "ASA " + esc(prochaine.club.toLowerCase().replace(/(^|\s)\S/g, (x) => x.toUpperCase()))}</span>
         <span class="compte">${enCours ? "Direct" : jours <= 1 ? (jours === 1 ? "Demain" : "Aujourd'hui") : jours}${!enCours && jours > 1 ? "<small>jours</small>" : ""}</span>
       </a>`;
   } else {
@@ -116,6 +123,10 @@ async function vueAccueil(anneeDemandee) {
   html += saison.length ? `<ul class="saison">${saison.map((e) => {
     const etat = etatEpreuve(e), d = jourMois(e.debut);
     const lab = { termine: "Terminé", encours: "En cours", avenir: "À venir" }[etat];
+    if (e.prevu) return `<li class="prevue"><div class="ligne-saison">
+      <span class="date"><span>${d.j}</span>${d.m}</span>
+      <span><span class="titre">${esc(e.nom)}</span><br><span class="club">Calendrier FFSA</span></span>
+      <span class="etiquette avenir">Prévu</span></div></li>`;
     return `<li class="${etat === "termine" ? "passee" : ""}"><a href="#/e/${annee}/${e.id}">
       <span class="date"><span>${d.j}</span>${d.m}</span>
       <span><span class="titre">${esc(nomCourt(e.titre))}</span><br><span class="club">${esc(e.titre)}</span></span>
