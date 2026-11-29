@@ -103,6 +103,14 @@ async function vueAccueil(anneeDemandee) {
   sel.onchange = () => (location.hash = "#/s/" + sel.value);
 
   let html = "";
+  // Reprendre la dernière vidéo regardée, avec tous ses réglages
+  const rep = memo.lire("reprise", null);
+  if (rep && Date.now() - rep.quand < 60 * 864e5) {
+    const h = Math.floor(rep.pos / 3600), mi = Math.floor((rep.pos % 3600) / 60), se = Math.floor(rep.pos % 60);
+    const pos = (h ? h + ":" + String(mi).padStart(2, "0") : mi) + ":" + String(se).padStart(2, "0");
+    html += `<a class="reprendre" href="#/v/${rep.annee}/${rep.id}/${rep.es}"><span class="rp-icone">▶</span>
+      <span><b>Reprendre</b><br>${esc(rep.titre)} · ${esc(rep.court)} · à ${pos}</span></a>`;
+  }
   if (prochaine) {
     const enCours = etatEpreuve(prochaine) === "encours";
     const jours = Math.round((new Date(prochaine.debut) - new Date(auj())) / 864e5);
@@ -856,12 +864,15 @@ async function vueVideo(annee, id, esDemande) {
     rendreParties();
     memo.ecrire(`video.${id}.lien`, url);
     majEtat({ lien: url });
+    // Reprise : on repart de la position enregistrée pour cette vidéo, sinon du début demandé dans le lien.
+    const st = etatMontee();
+    const depart = st.posVid === vid && st.pos > 5 ? Math.floor(st.pos) : debutYoutube(url);
     const YT = await chargerApiYoutube();
     if (joueur && joueur.loadVideoById) {
-      if (joueur.getVideoData?.().video_id !== vid) joueur.cueVideoById({ videoId: vid, startSeconds: debutYoutube(url) });
+      if (joueur.getVideoData?.().video_id !== vid) joueur.cueVideoById({ videoId: vid, startSeconds: depart });
       return;
     }
-    joueur = new YT.Player("joueur", { videoId: vid, playerVars: { playsinline: 1, rel: 0, fs: 0, start: debutYoutube(url) } });
+    joueur = new YT.Player("joueur", { videoId: vid, playerVars: { playsinline: 1, rel: 0, fs: 0, start: depart } });
   }
   $("#form-lien").addEventListener("submit", (ev) => { ev.preventDefault(); chargerVideo($("#lien").value.trim()); });
 
@@ -963,8 +974,16 @@ async function vueVideo(annee, id, esDemande) {
   }
   imageChrono = requestAnimationFrame(tourner);
 
+  let derniereSauvegarde = 0;
   minuteur = setInterval(() => {
     if (mode() === "auto" || mode() === "direct") afficher();
+    // Enregistre la position toutes les 5 s pendant la lecture (pour « Reprendre »)
+    if (joueur?.getPlayerState?.() === 1 && Date.now() - derniereSauvegarde > 5000) {
+      derniereSauvegarde = Date.now();
+      const pos = tempsVideo() / 1000;
+      majEtat({ pos, posVid: vidActive });
+      memo.ecrire("reprise", { annee: +annee, id: +id, es, titre: nomCourt(ep.titre), court: montee().court, pos, quand: Date.now() });
+    }
     try { majEnPiste(); } catch { }
     try { majProgression(); } catch { }
     if (mode() === "bouton") { moteurAuto(); afficher(); }
