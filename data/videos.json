@@ -1,0 +1,43 @@
+{
+ "chaine": "UC3RJmzn1phGiO3hNsYNvpvQ",
+ "epreuves": {
+  "2504": {
+   "1": {
+    "id": "Xb_cPnrM7tI",
+    "nom": "1ère Montée d'Essai",
+    "titre": "#Direct : 1ère Montée d'essai de la 100ème Course de Côte Limonest-Mont Verdun",
+    "date": "2026-09-12T11:10:30+00:00"
+   },
+   "2": {
+    "id": "cIXnMOaLYbk",
+    "nom": "2ème Montée d'Essai",
+    "titre": "#Direct : 2ème Montée d'essai de la 100ème Course de Côte Limonest-Mont Verdun",
+    "date": "2026-09-12T14:38:58+00:00"
+   },
+   "3": {
+    "id": "tlT4HtuLu7Y",
+    "nom": "1ère Montée de Course",
+    "titre": "#Direct : 1ère Montée de Course de la 100ème Course de Côte Limonest-Mont Verdun",
+    "date": "2026-09-12T19:21:56+00:00"
+   },
+   "4": {
+    "id": "TmvDzk96yOQ",
+    "nom": "2ème Montée de Course",
+    "titre": "#Direct : 2ème Montée de Course de la 100ème Course de Côte Limonest - Mont Verdun",
+    "date": "2026-09-13T10:18:44+00:00"
+   },
+   "5": {
+    "id": "U_WTfPcBVtE",
+    "nom": "3ème Montée de Course",
+    "titre": "#Direct : 3ème Montée de Course de la 100ème Course de Côte Limonest - Mont Verdun",
+    "date": "2026-09-13T12:51:45+00:00"
+   },
+   "6": {
+    "id": "CXmGik1hMCg",
+    "nom": "4ème Montée de Course",
+    "titre": "#Direct : 4ème Montée de Course de la 100ème Course de Côte Limonest - Mont Verdun",
+    "date": "2026-09-13T16:54:39+00:00"
+   }
+  }
+ }
+}
