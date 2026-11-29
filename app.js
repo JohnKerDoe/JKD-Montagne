@@ -302,6 +302,7 @@ async function vueVideo(annee, id, esDemande) {
       <div class="panneau attente" id="panneau"></div></div>
     <div>
       <div class="puces" role="group" aria-label="Montées" style="margin-top:12px">${ep.montees.map((m) => `<button data-es="${m.es}" class="${m.lignes.length ? "" : "vide"}">${esc(m.court)}</button>`).join("")}</div>
+      <div class="parties" id="parties"></div>
       <form class="lien-video" id="form-lien"><input id="lien" type="url" inputmode="url" placeholder="Colle le lien YouTube FFSA TV"><button class="bouton">Charger</button></form>
       <div class="commandes"><div class="mode" role="group" aria-label="Mode">
         ${enCours ? `<button data-mode="direct">Direct</button>` : ""}<button data-mode="auto">Synchro vidéo</button><button data-mode="bouton">Bouton</button><button data-mode="tout">Tout voir</button>
@@ -324,6 +325,17 @@ async function vueVideo(annee, id, esDemande) {
     if (ev.target.id === "reg-decal") { memo.ecrire("decalageAffichage", parseFloat(ev.target.value.replace(",", ".")) || 0); afficher(true); }
     if (ev.target.id === "reg-duree") memo.ecrire("dureeResultat", Math.max(1, parseFloat(ev.target.value) || 12));
   });
+
+  // --- vidéo active : une montée peut être en plusieurs parties (direct relancé), chacune a son propre calage ---
+  let vidActive = null;
+  function decalageVideo() {
+    const st = etatMontee();
+    if (st.decalages && vidActive in st.decalages) return st.decalages[vidActive];
+    if (!st.decalages && st.decalage != null) return st.decalage; // ancien format
+    return null;
+  }
+  function majDecalage(x) { majEtat({ decalages: { ...(etatMontee().decalages || {}), [vidActive]: x } }); }
+  const memeVideo = (st, n) => !st.vid?.[n] || st.vid[n] === vidActive;
 
   // --- état par montée ---
   const cle = () => `video.${id}.${es}`;
@@ -372,13 +384,14 @@ async function vueVideo(annee, id, esDemande) {
     if (mode() === "bouton") {
       // Chaque arrivée garde son moment dans la vidéo : revenir en arrière masque les suivantes.
       const st = etatMontee(), v = st.v || {}, t = joueur ? tempsVideo() / 1000 + 0.5 : Infinity;
-      const r = (st.reveles || []).filter((n) => v[n] == null || v[n] <= t);
+      // arrivées touchées dans une autre partie de la vidéo : toujours affichées
+      const r = (st.reveles || []).filter((n) => v[n] == null || !memeVideo(st, n) || v[n] <= t);
       return { nums: r, dernier: r.at(-1) ?? null };
     }
     let vt;
     if (mode() === "direct") vt = Date.now() - (etatMontee().retard ?? 20000) - decalUtil();
     else {
-      const dec = etatMontee().decalage;
+      const dec = decalageVideo();
       if (dec == null) return { nums: [], dernier: null };
       vt = dec + tempsVideo() - decalUtil();
     }
@@ -409,7 +422,7 @@ async function vueVideo(annee, id, esDemande) {
   function instantCourant() {
     const st = etatMontee();
     if (mode() === "direct") return Date.now() - (st.retard ?? 20000) - decalUtil();
-    if (mode() === "auto") return st.decalage == null ? null : st.decalage + tempsVideo() - decalUtil();
+    if (mode() === "auto") { const dec = decalageVideo(); return dec == null ? null : dec + tempsVideo() - decalUtil(); }
     if (mode() === "bouton") return joueur ? (tempsVideo() - decalUtil()) / 1000 : null;
     return null;
   }
@@ -456,7 +469,7 @@ async function vueVideo(annee, id, esDemande) {
   let progSig = "";
   function majProgression() {
     const el = $("#prog"); if (!el) return;
-    if (mode() === "tout" || (mode() === "auto" && etatMontee().decalage == null)) { el.hidden = true; progSig = ""; return; }
+    if (mode() === "tout" || (mode() === "auto" && decalageVideo() == null)) { el.hidden = true; progSig = ""; return; }
     const total = ordreDepart().length || montee().lignes.length;
     const st = etatMontee();
     const faits = devoiles().nums.length + (mode() === "bouton" ? (st.passes || []).length : 0);
@@ -666,7 +679,7 @@ async function vueVideo(annee, id, esDemande) {
     } else if (mode() === "tout") {
       z.innerHTML = enCours ? `<p class="discret">Classement complet, mis à jour toutes les minutes pendant la course.</p>` : `<p class="discret">Tous les temps de la montée sont affichés.</p>`;
     } else if (mode() === "auto") {
-      const dec = etatMontee().decalage;
+      const dec = decalageVideo();
       if (dec == null) {
         z.innerHTML = `<div class="aide"><p><b>Calage de la vidéo</b></p><p>Mets la vidéo en pause dès qu'un nouveau temps apparaît dans « Derniers chronos » de FFSA TV, puis choisis ce pilote ci-dessous.</p></div>
           ${horloge}
@@ -721,7 +734,7 @@ async function vueVideo(annee, id, esDemande) {
     const st = etatMontee(), v = st.v || {}, m = st.m || {};
     const ordre = ordreDepart();
     // ancres : arrivées touchées à la main, avec un temps connu
-    const ancres = (st.reveles || []).filter((n) => m[n] && v[n] != null && tempsMontee(n) != null)
+    const ancres = (st.reveles || []).filter((n) => m[n] && v[n] != null && memeVideo(st, n) && tempsMontee(n) != null)
       .map((n) => ({ n, k: ordre.indexOf(n), depart: v[n] - tempsMontee(n) / 1000 }))
       .filter((a) => a.k >= 0);
     if (ancres.length < 2) return null;
@@ -750,7 +763,7 @@ async function vueVideo(annee, id, esDemande) {
     const candidats = enPiste().map((n) => ({ n, a: mod.arrivee(n) })).filter((c) => c.a != null && c.a <= maintenant).sort((x, y) => x.a - y.a);
     if (!candidats.length) return;
     const c = candidats[0];
-    memoriser({ reveles: [...(st.reveles || []), c.n], v: { ...(st.v || {}), [c.n]: c.a } });
+    memoriser({ reveles: [...(st.reveles || []), c.n], v: { ...(st.v || {}), [c.n]: c.a }, vid: { ...(st.vid || {}), [c.n]: vidActive } });
     afficher(true);
   }
 
@@ -788,23 +801,24 @@ async function vueVideo(annee, id, esDemande) {
     if (t.dataset.mode) { majEtat({ mode: t.dataset.mode }); rendreMode(); afficher(true); }
     else if (t.dataset.caler) {
       const p = passagesDates().find((x) => x.num === +t.dataset.caler);
-      majEtat({ decalage: p.heure - tempsVideo() }); rendreMode(); afficher(true);
+      majDecalage(p.heure - tempsVideo()); rendreMode(); afficher(true);
     } else if (t.dataset.calerDirect) {
       const p = passagesDirect().find((x) => x.num === +t.dataset.calerDirect);
       majEtat({ retard: Date.now() - p.heure, caler: false }); rendreMode(); afficher(true);
     } else if (t.dataset.regler) {
       if (mode() === "direct") majEtat({ retard: (etatMontee().retard ?? 20000) + +t.dataset.regler });
-      else majEtat({ decalage: etatMontee().decalage - +t.dataset.regler });
+      else majDecalage(decalageVideo() - +t.dataset.regler);
       rendreMode(); afficher(true);
-    } else if (t.hasAttribute("data-recaler")) { majEtat(mode() === "direct" ? { caler: true } : { decalage: null }); rendreMode(); afficher(true); }
+    } else if (t.hasAttribute("data-recaler")) { if (mode() === "direct") majEtat({ caler: true }); else majDecalage(null); rendreMode(); afficher(true); }
     else if (t.id === "plein") pleinEcran();
+    else if (t.dataset.partie) { const url = `https://youtu.be/${t.dataset.partie}`; $("#lien").value = url; chargerVideo(url); afficher(true); rendreMode(); }
     else if (t.id === "zone-clt") { ongletClt = "scratch"; $("#panneau-clt").hidden = false; $("#voile-clt").hidden = false; rendrePanneauClt(); }
     else if (t.dataset.onglet) { ongletClt = t.dataset.onglet; rendrePanneauClt(); }
     else if (t.id === "fermer-clt") fermerClt();
     else if (t.dataset.arrive) {
       const st = etatMontee(), n = +t.dataset.arrive;
       const ch = { reveles: [...(st.reveles || []), n], suspendu: false };
-      if (joueur) { ch.v = { ...(st.v || {}), [n]: tempsVideo() / 1000 }; ch.m = { ...(st.m || {}), [n]: true }; }
+      if (joueur) { ch.v = { ...(st.v || {}), [n]: tempsVideo() / 1000 }; ch.m = { ...(st.m || {}), [n]: true }; ch.vid = { ...(st.vid || {}), [n]: vidActive }; }
       memoriser(ch); afficher(true);
     }
     else if (t.dataset.act === "reset") { memoriser({ i: 0, reveles: [], passes: [], v: {}, m: {}, suspendu: false }); afficher(true); }
@@ -830,6 +844,8 @@ async function vueVideo(annee, id, esDemande) {
   async function chargerVideo(url) {
     const vid = idYoutube(url);
     if (!vid) return;
+    vidActive = vid;
+    rendreParties();
     memo.ecrire(`video.${id}.lien`, url);
     majEtat({ lien: url });
     const YT = await chargerApiYoutube();
@@ -841,11 +857,23 @@ async function vueVideo(annee, id, esDemande) {
   }
   $("#form-lien").addEventListener("submit", (ev) => { ev.preventDefault(); chargerVideo($("#lien").value.trim()); });
 
+  // Vidéos FFSA TV trouvées pour cette montée (plusieurs si le direct a été relancé)
+  function videosAuto() {
+    const e = Object.entries(videosFFSA?.epreuves?.[id] || {}).find(([k, v]) => +k === es || v.nom === montee()?.nom)?.[1];
+    return e ? (e.videos || (e.id ? [e] : [])) : [];
+  }
+  function rendreParties() {
+    const z = $("#parties"); if (!z) return;
+    const vs = videosAuto();
+    z.innerHTML = vs.length > 1 ? `<span class="discret">Direct en ${vs.length} parties :</span>${vs.map((v, i) => `<button class="${v.id === vidActive ? "on" : ""}" data-partie="${v.id}">Partie ${i + 1}</button>`).join("")}` : "";
+  }
   function choisirMontee() {
     vue.querySelectorAll(".puces button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.es === es)));
     // Vidéo : lien collé pour cette montée, sinon vidéo FFSA TV trouvée automatiquement, sinon dernier lien de l'épreuve.
-    const auto = Object.entries(videosFFSA?.epreuves?.[id] || {}).find(([k, v]) => +k === es || v.nom === montee()?.nom)?.[1];
-    const lien = etatMontee().lien || (auto ? `https://youtu.be/${auto.id}` : "") || memo.lire(`video.${id}.lien`, "");
+    const auto = videosAuto();
+    const lien = etatMontee().lien || (auto[0] ? `https://youtu.be/${auto[0].id}` : "") || memo.lire(`video.${id}.lien`, "");
+    vidActive = idYoutube(lien);
+    rendreParties();
     $("#lien").value = lien;
     if (lien) chargerVideo(lien);
     $("#zone-filtres").innerHTML = "";
@@ -878,7 +906,7 @@ async function vueVideo(annee, id, esDemande) {
       const instant = heureVersInstant($("#horloge").value);
       if (instant == null) return;
       if (mode() === "direct") majEtat({ retard: Date.now() - instant, caler: false });
-      else majEtat({ decalage: instant - tempsVideo() });
+      else majDecalage(instant - tempsVideo());
       rendreMode(); afficher(true);
       return;
     }

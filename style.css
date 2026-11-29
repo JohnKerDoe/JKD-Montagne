@@ -299,3 +299,9 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 .panneau-clt li.vide { display: block; color: #c7ced4; padding: 12px 4px; border: 0; }
 .pc-pied { font-size: max(11px, calc(1.1 * var(--u))); color: #c7ced4; padding: 4px 10px 8px; }
 @container (max-width: 599px) { .panneau-clt { width: 100%; } }
+
+/* Parties d'un direct relancé */
+.parties { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.parties:empty { display: none; }
+.parties button { border: 2px solid var(--bitume); background: transparent; border-radius: 999px; padding: 5px 12px; font: 600 15px/1 var(--titre); cursor: pointer; }
+.parties button.on { background: var(--bitume); color: var(--jaune); }

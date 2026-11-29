@@ -1,6 +1,7 @@
 // Associe les vidéos de la chaîne YouTube « FFSA MONTAGNE OFFICIEL » aux montées PatrickSoft.
 // Titre type : « #Direct : 1ère Montée de course de la 66ème Course de Côte du Mont-Dore / Chambon-sur-Lac »
-// Résultat : data/videos.json  { "<id épreuve>": { "<es>": { id, titre, date } } }
+// Résultat : data/videos.json  { epreuves: { "<id épreuve>": { "<es>": { nom, videos: [{ id, titre, date }] } } } }
+// (plusieurs vidéos pour une montée = direct relancé après une interruption, dans l'ordre chronologique)
 import fs from "node:fs";
 import path from "node:path";
 
@@ -63,8 +64,12 @@ for (const v of videos) {
   const a = associer(v, eps);
   if (!a) continue;
   const parEp = (base.epreuves[a.ep.id] ||= {});
-  if (parEp[a.montee.es]?.id === v.id) continue;
-  parEp[a.montee.es] = { id: v.id, nom: a.montee.nom, titre: v.titre, date: v.date };
+  // Une montée peut avoir plusieurs vidéos (direct relancé après une longue interruption) : on les garde toutes.
+  const entree = (parEp[a.montee.es] ||= { nom: a.montee.nom, videos: [] });
+  if (entree.id) { entree.videos = [{ id: entree.id, titre: entree.titre, date: entree.date }]; delete entree.id; delete entree.titre; delete entree.date; }
+  if (entree.videos.some((x) => x.id === v.id)) continue;
+  entree.videos.push({ id: v.id, titre: v.titre, date: v.date });
+  entree.videos.sort((x, y) => (x.date || "").localeCompare(y.date || ""));
   ajouts++;
   console.log(`  ✓ ${a.ep.titre} · ${a.montee.court} → ${v.id}`);
 }
