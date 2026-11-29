@@ -6,7 +6,6 @@ import path from "node:path";
 
 const DATA = path.resolve("data");
 const FICHIER = path.join(DATA, "videos.json");
-const POIGNEE = "ffsamontagne2025";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36";
 
 const lireJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
@@ -19,35 +18,19 @@ async function texte(url) {
   return r.text();
 }
 
-// Vidéos récentes : flux RSS (15 dernières) + onglets Directs et Vidéos de la chaîne (~30 chacun)
-async function videosRecentes(base) {
+// Vidéos récentes : flux RSS public de la chaîne (les 15 dernières vidéos et directs).
+// Lancé chaque nuit et toutes les 10 min pendant les courses, il suffit à suivre la saison au fil de l'eau.
+const ID_CHAINE = "UC3RJmzn1phGiO3hNsYNvpvQ"; // FFSA MONTAGNE OFFICIEL (@ffsamontagne2025)
+async function videosRecentes() {
   const vues = new Map();
-  let idChaine = base.chaine;
-  if (!idChaine) {
-    const page = await texte(`https://www.youtube.com/@${POIGNEE}`);
-    idChaine = (page.match(/"externalId":"(UC[\w-]{22})"/) || page.match(/channel\/(UC[\w-]{22})/) || [])[1];
+  const rss = await texte(`https://www.youtube.com/feeds/videos.xml?channel_id=${ID_CHAINE}`);
+  for (const e of rss.split("<entry>").slice(1)) {
+    const id = (e.match(/<yt:videoId>([\w-]{11})</) || [])[1];
+    const titre = decoder((e.match(/<title>([^<]*)</) || [])[1] || "");
+    const date = (e.match(/<published>([^<]*)</) || [])[1] || null;
+    if (id) vues.set(id, { id, titre, date });
   }
-  if (idChaine) {
-    try {
-      const rss = await texte(`https://www.youtube.com/feeds/videos.xml?channel_id=${idChaine}`);
-      for (const e of rss.split("<entry>").slice(1)) {
-        const id = (e.match(/<yt:videoId>([\w-]{11})</) || [])[1];
-        const titre = decoder((e.match(/<title>([^<]*)</) || [])[1] || "");
-        const date = (e.match(/<published>([^<]*)</) || [])[1] || null;
-        if (id) vues.set(id, { id, titre, date });
-      }
-    } catch (e) { console.log("RSS :", e.message); }
-  }
-  for (const onglet of ["streams", "videos"]) {
-    try {
-      const page = await texte(`https://www.youtube.com/@${POIGNEE}/${onglet}`);
-      // dans ytInitialData : "videoId":"xxx" … "title":{"runs":[{"text":"…"}]
-      for (const m of page.matchAll(/"videoId":"([\w-]{11})"[^{}]{0,400}?"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/g)) {
-        if (!vues.has(m[1])) vues.set(m[1], { id: m[1], titre: JSON.parse(`"${m[2]}"`), date: null });
-      }
-    } catch (e) { console.log(onglet, ":", e.message); }
-  }
-  return { idChaine, videos: [...vues.values()] };
+  return { idChaine: ID_CHAINE, videos: [...vues.values()] };
 }
 
 // Toutes les épreuves connues (calendriers + épreuves suivies hors championnat)
@@ -72,7 +55,7 @@ function associer(video, eps) {
 }
 
 const base = lireJson(FICHIER, { chaine: null, epreuves: {} });
-const { idChaine, videos } = await videosRecentes(base);
+const { idChaine, videos } = await videosRecentes();
 console.log(`Chaîne ${idChaine || "?"} : ${videos.length} vidéos lues`);
 const eps = epreuves();
 let ajouts = 0;
