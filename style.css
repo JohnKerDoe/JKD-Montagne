@@ -192,7 +192,7 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
   background: rgba(38, 43, 49, .7); color: #fff; font-size: 20px; cursor: pointer;
 }
 .cadre:fullscreen, .cadre.fs {
-  aspect-ratio: auto; width: 100vw; height: 100vh; background: #000; container-type: size;
+  aspect-ratio: auto; width: 100vw; height: 100vh; height: 100dvh; background: #000; container-type: size;
   /* l'image 16:9 est centrée : on place l'incrustation sur l'image, pas sur les bandes noires */
   --u: min(1cqw, 1.7778cqh); --bx: calc((100cqw - 100 * var(--u)) / 2); --by: calc((100cqh - 56.25 * var(--u)) / 2);
 }
@@ -310,3 +310,9 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 .reprendre { display: flex; gap: 14px; align-items: center; background: var(--papier); border-radius: var(--rayon); padding: 12px 14px; margin-top: 16px; text-decoration: none; border-left: 6px solid var(--jaune); }
 .reprendre .rp-icone { width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--bitume); color: var(--jaune); display: grid; place-items: center; font-size: 18px; }
 .reprendre b { font: 600 20px/1.1 var(--titre); }
+
+/* Plein écran « maison » */
+.cadre.fs { position: fixed; inset: 0; z-index: 50; }
+body.plein { overflow: hidden; }
+body.plein .entete, body.plein .barre { display: none; }
+body.plein .video { position: static; }
