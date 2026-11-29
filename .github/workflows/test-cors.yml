@@ -2,11 +2,22 @@ name: Test CORS
 on:
   push:
     paths: ['.github/workflows/test-cors.yml']
+permissions:
+  contents: write
 jobs:
   t:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          curl -sI -H "Origin: https://johnkerdoe.github.io" "https://5.pksoft.fr/direct/1/2312?f=1" | head -30
-          echo ----
-          curl -sI -X OPTIONS -H "Origin: https://johnkerdoe.github.io" -H "Access-Control-Request-Method: GET" -H "Access-Control-Request-Headers: x-pks-auto" "https://5.pksoft.fr/direct/1/2312?f=1" | head -20
+          git config user.name bot; git config user.email actions@github.com
+          mkdir /tmp/d && cd /tmp/d && git init -q -b direct && git remote add origin "$(git -C $GITHUB_WORKSPACE config --get remote.origin.url)"
+          cp $GITHUB_WORKSPACE/.git/config .git/config 2>/dev/null; git config --unset-all core.bare || true
+          for v in 1 2 3; do
+            echo "{\"v\":$v,\"t\":$(date +%s)}" > live.json
+            git add live.json; git commit -q -m live --amend 2>/dev/null || git commit -q -m live
+            git push -q -f origin direct
+            sleep 4
+            for k in 1 2; do curl -s -D - "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/direct/live.json?t=$(date +%s%N)" | grep -iE "^(\{|cache-control|access-control-allow-origin|x-cache:|age)"; sleep 2; done
+            echo ===
+          done
