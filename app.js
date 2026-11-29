@@ -375,6 +375,14 @@ async function vueVideo(annee, id, esDemande) {
     return ordre.concat(montee().lignes.map((l) => l.num).filter((n) => !vus.has(n)));
   };
   const mode = () => etatMontee().mode || (enCours ? "direct" : autoPossible() ? "auto" : "bouton");
+  let lisse = { brut: null, a: 0 };
+  function tempsVideoLisse() {
+    const brut = tempsVideo(), maintenant = performance.now();
+    if (brut !== lisse.brut) lisse = { brut, a: maintenant };
+    const enLecture = joueur?.getPlayerState?.() === 1;
+    const vitesse = joueur?.getPlaybackRate?.() || 1;
+    return enLecture ? brut + Math.min(1000, (maintenant - lisse.a) * vitesse) : brut;
+  }
   const tempsVideo = () => (joueur?.getCurrentTime ? joueur.getCurrentTime() * 1000 : 0);
 
   // --- numéros dévoilés selon le mode ---
@@ -415,15 +423,15 @@ async function vueVideo(annee, id, esDemande) {
   }
 
   // Incrustation sur la vidéo : temps, place dans le groupe et au scratch, pendant 12 s.
-  let minuteurIncrust = null, resultatJusqua = 0, pisteNum = null;
+  let minuteurIncrust = null, resultatJusqua = 0, pisteNum = null, pisteRef = null, imageChrono = null;
 
   // ----- Pilote en piste : prochain à arriver, avec son chrono qui tourne -----
   // Instant courant dans l'échelle des heures d'arrivée (ms) ou de la vidéo (s, mode bouton).
-  function instantCourant() {
+  function instantCourant(tv = tempsVideo()) {
     const st = etatMontee();
     if (mode() === "direct") return Date.now() - (st.retard ?? 20000) - decalUtil();
-    if (mode() === "auto") { const dec = decalageVideo(); return dec == null ? null : dec + tempsVideo() - decalUtil(); }
-    if (mode() === "bouton") return joueur ? (tempsVideo() - decalUtil()) / 1000 : null;
+    if (mode() === "auto") { const dec = decalageVideo(); return dec == null ? null : dec + tv - decalUtil(); }
+    if (mode() === "bouton") return joueur ? (tv - decalUtil()) / 1000 : null;
     return null;
   }
   function prochainEnPiste() {
@@ -435,12 +443,12 @@ async function vueVideo(annee, id, esDemande) {
       const c = enPiste().map((n) => ({ n, a: mod.arrivee(n), t: tempsMontee(n) })).filter((x) => x.a != null && x.a > vt).sort((x, y) => x.a - y.a)[0];
       if (!c) return null;
       const depart = c.a - c.t / 1000;
-      return depart <= vt ? { num: c.n, ecoule: (vt - depart) * 1000 } : null;
+      return depart <= vt ? { num: c.n, ecoule: (vt - depart) * 1000, depart, unite: "s", t: c.t } : null;
     }
     const ps = passages().filter((p) => p.heure && p.t);
     // 1) connu exactement : arrivée enregistrée mais pas encore affichée
     const ex = ps.filter((p) => p.heure > vt).sort((a, b) => a.heure - b.heure)[0];
-    if (ex) { const depart = ex.depart ?? ex.heure - ex.t; return depart <= vt ? { num: ex.num, ecoule: vt - depart } : null; }
+    if (ex) { const depart = ex.depart ?? ex.heure - ex.t; return depart <= vt ? { num: ex.num, ecoule: vt - depart, depart, unite: "ms", t: ex.t } : null; }
     // 2) sinon (direct) : départ estimé = départs connus + intervalle moyen entre deux départs
     const deps = ps.map((p) => ({ k: ordre.indexOf(p.num), d: p.heure - p.t })).filter((x) => x.k >= 0).sort((a, b) => a.k - b.k);
     if (deps.length < 2) return null;
@@ -453,7 +461,7 @@ async function vueVideo(annee, id, esDemande) {
     const n = ordre.slice(der.k + 1).find((x) => !vus.has(x));
     if (n == null) return null;
     const depart = der.d + (ordre.indexOf(n) - der.k) * D;
-    return depart <= vt ? { num: n, ecoule: vt - depart } : null;
+    return depart <= vt ? { num: n, ecoule: vt - depart, depart, unite: "ms", t: null } : null;
   }
   // ----- Avancement de la montée (coin bas gauche) -----
   function intervalleDeparts() {
@@ -508,7 +516,7 @@ async function vueVideo(annee, id, esDemande) {
       box.hidden = false;
       void box.offsetWidth; box.classList.add("entre");
     }
-    box.querySelector(".inc-course .ch").textContent = chronoCourt(Math.max(0, p.ecoule));
+    pisteRef = p; // le chrono lui-même est rafraîchi à chaque image (voir tourner())
   }
   // Montée de référence : Course N → Course N-1 ; Course 1 → meilleur essai ; Essai 2 → Essai 1.
   const typeMontee = (m) => (/course/i.test(m.court) ? "C" : /essai/i.test(m.court) ? "E" : "?");
@@ -942,6 +950,19 @@ async function vueVideo(annee, id, esDemande) {
   let sondeDirect = null;
   if (enCours) { lireLeDirect(); sondeDirect = setInterval(() => { if (mode() === "direct" && !document.hidden) lireLeDirect(); }, 5000); }
 
+  // Chrono « En piste » fluide, au millième : recalculé à chaque image de l'écran.
+  function tourner() {
+    imageChrono = requestAnimationFrame(tourner);
+    const el = pisteNum != null && pisteRef && pisteRef.num === pisteNum ? document.querySelector("#incrust .inc-course .ch") : null;
+    if (!el) return;
+    // YouTube ne donne sa position que ~4 fois par seconde : on interpole entre deux valeurs pour un chrono fluide.
+    const vt = instantCourant(tempsVideoLisse()); if (vt == null) return;
+    let ec = pisteRef.unite === "s" ? (vt - pisteRef.depart) * 1000 : vt - pisteRef.depart;
+    if (pisteRef.t) ec = Math.min(ec, pisteRef.t);
+    el.textContent = chrono(Math.max(0, Math.floor(ec)));
+  }
+  imageChrono = requestAnimationFrame(tourner);
+
   minuteur = setInterval(() => {
     if (mode() === "auto" || mode() === "direct") afficher();
     try { majEnPiste(); } catch { }
@@ -953,7 +974,7 @@ async function vueVideo(annee, id, esDemande) {
     [ep, chronoData] = await Promise.all([charger(`${annee}/${id}.json`, { frais: true }), charger(`${annee}/${id}-chrono.json`, { frais: true })]);
     afficher(true);
   }, 60000);
-  nettoyage.push(() => { clearInterval(minuteur); clearInterval(rechargement); clearInterval(sondeDirect); clearTimeout(minuteurIncrust); try { joueur?.destroy(); } catch { } joueur = null; });
+  nettoyage.push(() => { cancelAnimationFrame(imageChrono); clearInterval(minuteur); clearInterval(rechargement); clearInterval(sondeDirect); clearTimeout(minuteurIncrust); try { joueur?.destroy(); } catch { } joueur = null; });
 }
 
 // ---------- Mes pilotes ----------
