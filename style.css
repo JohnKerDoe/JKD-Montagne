@@ -212,3 +212,4 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 .suivi .bouton { padding: 8px 12px; font-size: 16px; }
 .suivi.actif { border-left-color: var(--sapin); }
 .suivi.pause { border-left-color: var(--rouge); }
+.saison.programme a { grid-template-columns: 82px 1fr auto; }

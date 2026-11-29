@@ -18,6 +18,12 @@ function basculerFavori(nom) {
   memo.ecrire("favoris", [...favoris]);
 }
 
+// ---------- Anti-spoil ----------
+const resultatsVus = new Set(memo.lire("resultatsVus", []));
+const resultatsVisibles = (id) => resultatsVus.has(+id);
+function montrerResultats(id) { resultatsVus.add(+id); memo.ecrire("resultatsVus", [...resultatsVus]); }
+function masquerResultats(id) { resultatsVus.delete(+id); memo.ecrire("resultatsVus", [...resultatsVus]); }
+
 // ---------- Données ----------
 const cache = new Map();
 async function charger(chemin, { frais = false } = {}) {
@@ -186,6 +192,20 @@ async function vueEpreuve(annee, id, esDemande) {
   if (!ep) { vue.innerHTML = `<p class="vide-msg">Cette épreuve n'est pas encore disponible.</p>`; return; }
   entete(esc(nomCourt(ep.titre)), "#/s/" + annee);
 
+  // Anti-spoil : les résultats d'une course restent masqués tant qu'on ne demande pas à les voir.
+  if (!resultatsVisibles(id) && etatEpreuve(ep) !== "avenir" && ep.montees.some((m) => m.lignes.length)) {
+    vue.innerHTML = `
+      <h2>${esc(ep.titre)}</h2>
+      <p class="discret">${esc(ep.sousTitre)}</p>
+      <div class="commandes"><a class="bouton fort" href="#/v/${annee}/${id}/${ep.montees[0]?.es ?? ""}">▶ Regarder avec la vidéo</a></div>
+      <h3>Programme</h3>
+      <ul class="saison programme">${ep.montees.map((m) => `<li><a href="#/v/${annee}/${id}/${m.es}"><span class="date"><span style="font-size:20px">${esc(m.heure || "")}</span>${esc((m.jour || "").split(" ")[0] || "")}</span><span><span class="titre">${esc(m.nom || m.court)}</span><br><span class="club">${m.km ? m.km + " km" : ""}</span></span><span class="etiquette avenir">▶</span></a></li>`).join("")}</ul>
+      <div class="aide" style="margin-top:16px"><p><b>Résultats masqués</b></p><p>Pour ne rien te gâcher si tu regardes la course en différé.</p>
+        <button class="bouton" id="voir-resultats">Voir les résultats</button></div>`;
+    $("#voir-resultats").onclick = () => { montrerResultats(id); vueEpreuve(annee, id, esDemande); };
+    return;
+  }
+
   const onglets = [...ep.montees, ...(ep.final ? [{ ...ep.final, es: "final", court: "Final" }] : [])];
   const avecTemps = onglets.filter((o) => o.lignes?.length && o.es !== "final");
   let choix = esDemande ? (esDemande === "final" ? "final" : +esDemande) : (ep.final?.lignes?.length ? "final" : (avecTemps.at(-1) || onglets[0] || {}).es);
@@ -194,7 +214,7 @@ async function vueEpreuve(annee, id, esDemande) {
   vue.innerHTML = `
     <h2>${esc(ep.titre)}</h2>
     <p class="discret">${esc(ep.sousTitre)} · ${esc(ep.statut || "")}</p>
-    <div class="commandes"><a class="bouton fort" id="regarder">▶ Regarder avec la vidéo</a></div>
+    <div class="commandes"><a class="bouton fort" id="regarder">▶ Regarder avec la vidéo</a><button class="bouton" id="masquer">Masquer les résultats</button></div>
     <div class="puces" role="group" aria-label="Montées">${onglets.map((o) => `<button data-es="${o.es}" class="${o.lignes?.length ? "" : "vide"}">${esc(o.court)}</button>`).join("")}</div>
     <div id="infos" class="discret"></div>
     <div id="zone-filtres"></div>
@@ -218,6 +238,7 @@ async function vueEpreuve(annee, id, esDemande) {
   });
   brancherFiltres($("#zone-filtres"), filtre, afficher);
   brancherEtoiles($("#zone-clt"), () => afficher(false));
+  $("#masquer").onclick = () => { masquerResultats(id); vueEpreuve(annee, id); };
   afficher();
 }
 
@@ -253,7 +274,7 @@ async function vueVideo(annee, id, esDemande) {
   entete(esc(nomCourt(ep.titre)), `#/e/${annee}/${id}`);
   const enCours = etatEpreuve(ep) === "encours";
 
-  let es = +esDemande || (ep.montees.filter((m) => m.lignes.length).at(-1) || ep.montees[0])?.es;
+  let es = +esDemande || (resultatsVisibles(id) ? (ep.montees.filter((m) => m.lignes.length).at(-1) || ep.montees[0]) : ep.montees[0])?.es;
   const filtre = { ...memo.lire("filtre", {}), q: "" };
   let joueur = null, minuteur = null, dernierNeuf, direct = null, erreurDirect = null, esDirect;
 
@@ -446,10 +467,12 @@ async function vueVideo(annee, id, esDemande) {
   const EN_PISTE = 4;
   function enPiste() {
     const st = etatMontee(), pris = new Set([...(st.reveles || []), ...(st.passes || [])]);
-    // Les pilotes sans temps sur cette montée (abandon, non-partant) n'arriveront jamais : on les saute.
+    // Un pilote sans temps (abandon, non-partant) reste affiché pour ne rien dévoiler à l'avance,
+    // puis disparaît une fois que 4 voitures parties après lui sont arrivées.
+    const ordre = ordreDepart();
     const avecTemps = new Set(montee().lignes.filter((l) => l.t).map((l) => l.num));
-    const filtrer = avecTemps.size > 0;
-    return ordreDepart().slice(st.i || 0).filter((n) => !pris.has(n) && (!filtrer || avecTemps.has(n))).slice(0, EN_PISTE);
+    const kMax = Math.max(-1, ...(st.reveles || []).map((n) => ordre.indexOf(n)));
+    return ordre.slice(st.i || 0).filter((n) => !pris.has(n) && (avecTemps.has(n) || !avecTemps.size || ordre.indexOf(n) > kMax - EN_PISTE)).slice(0, EN_PISTE);
   }
   function memoriser(changement) {
     const st = etatMontee();
@@ -524,6 +547,7 @@ async function vueVideo(annee, id, esDemande) {
       <div class="commandes">
         <select id="sauter" class="bouton" aria-label="Reprendre à un groupe"><option value="">Reprendre à…</option>${groupesDepart().map((g) => `<option value="${g.i}">${esc(g.nom)}</option>`).join("")}</select>
         <button class="bouton" data-act="annuler" ${!(st.hist || []).length ? "disabled" : ""}>Annuler</button>
+        <button class="bouton" data-act="reset" ${!faits && !(st.i) ? "disabled" : ""}>Recommencer</button>
       </div>`;
   }
 
@@ -548,6 +572,7 @@ async function vueVideo(annee, id, esDemande) {
       if (joueur) { ch.v = { ...(st.v || {}), [n]: tempsVideo() / 1000 }; ch.m = { ...(st.m || {}), [n]: true }; }
       memoriser(ch); afficher(true);
     }
+    else if (t.dataset.act === "reset") { memoriser({ i: 0, reveles: [], passes: [], v: {}, m: {}, suspendu: false }); afficher(true); }
     else if (t.dataset.act === "pause-auto") { majEtat({ suspendu: !etatMontee().suspendu }); afficher(true); }
     else if (t.dataset.act === "semi") { majEtat({ semi: etatMontee().semi === false }); afficher(true); }
     else if (t.dataset.passe) { const st = etatMontee(); memoriser({ passes: [...(st.passes || []), +t.dataset.passe] }); afficher(true); }
@@ -670,7 +695,7 @@ async function vueFavoris() {
     const voiture = res.at(-1)?.vu.voiture || "";
     return `<div class="pilote"><header><b>${esc(nom)}</b><button class="etoile" data-fav="${esc(nom)}" aria-pressed="true" aria-label="Ne plus suivre">★</button></header>
       <span class="discret">${esc(voiture)}</span>
-      ${res.length ? `<table>${res.map((r) => `<tr><td><a href="#/e/${r.ep.debut.slice(0, 4)}/${r.ep.id}">${esc(nomCourt(r.ep.titre))}</a></td><td>${r.f ? `${r.f.pos}<sup>e</sup> · ${chrono(r.f.t)}` : "Non classé"}</td></tr>`).join("")}</table>` : `<p class="discret">Pas encore de résultat cette saison.</p>`}</div>`;
+      ${res.length ? `<table>${res.map((r) => `<tr><td><a href="#/e/${r.ep.debut.slice(0, 4)}/${r.ep.id}">${esc(nomCourt(r.ep.titre))}</a></td><td>${!resultatsVisibles(r.ep.id) ? `<span class="discret">Masqué</span>` : r.f ? `${r.f.pos}<sup>e</sup> · ${chrono(r.f.t)}` : "Non classé"}</td></tr>`).join("")}</table>` : `<p class="discret">Pas encore de résultat cette saison.</p>`}</div>`;
   });
   vue.innerHTML = `<h2>Mes pilotes</h2><p class="discret">Classement final de chaque manche de la saison.</p><div class="favoris-liste">${blocs.join("")}</div>`;
   brancherEtoiles($(".favoris-liste"), vueFavoris);
