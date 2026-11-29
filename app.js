@@ -440,7 +440,7 @@ async function vueVideo(annee, id, esDemande) {
     const ps = passages().filter((p) => p.heure && p.t);
     // 1) connu exactement : arrivée enregistrée mais pas encore affichée
     const ex = ps.filter((p) => p.heure > vt).sort((a, b) => a.heure - b.heure)[0];
-    if (ex) { const depart = ex.heure - ex.t; return depart <= vt ? { num: ex.num, ecoule: vt - depart } : null; }
+    if (ex) { const depart = ex.depart ?? ex.heure - ex.t; return depart <= vt ? { num: ex.num, ecoule: vt - depart } : null; }
     // 2) sinon (direct) : départ estimé = départs connus + intervalle moyen entre deux départs
     const deps = ps.map((p) => ({ k: ordre.indexOf(p.num), d: p.heure - p.t })).filter((x) => x.k >= 0).sort((a, b) => a.k - b.k);
     if (deps.length < 2) return null;
@@ -458,7 +458,7 @@ async function vueVideo(annee, id, esDemande) {
   // ----- Avancement de la montée (coin bas gauche) -----
   function intervalleDeparts() {
     const ordre = ordreDepart();
-    const deps = passages().filter((p) => p.heure && p.t).map((p) => ({ k: ordre.indexOf(p.num), d: p.heure - p.t })).filter((x) => x.k >= 0).sort((a, b) => a.k - b.k);
+    const deps = passages().filter((p) => p.heure && p.t).map((p) => ({ k: ordre.indexOf(p.num), d: p.depart ?? p.heure - p.t })).filter((x) => x.k >= 0).sort((a, b) => a.k - b.k);
     const iv = [];
     for (let i = 1; i < deps.length; i++) { const dk = deps[i].k - deps[i - 1].k; if (dk > 0) { const v = (deps[i].d - deps[i - 1].d) / dk; if (v >= 5000 && v <= 240000) iv.push(v); } }
     if (!iv.length) return null;

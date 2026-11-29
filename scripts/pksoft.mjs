@@ -186,3 +186,35 @@ export function lireDirect(html) {
   }
   return { heure, montee, activite, dernier: +attr(tables[1], "data-dernier") || null, lignes };
 }
+
+// ---------- Fiche pilote : heures exactes de départ et d'arrivée de chaque montée ----------
+// /meeting/<base>/<id>/pilote/<num>  →  [{ nom, depart: "13:13:34,084", arrivee: "13:15:51,559", t }]
+export function lirePilote(html) {
+  const lignes = [];
+  for (const m of html.matchAll(/<div class="pil-ligne " role="row">([\s\S]*?)<\/div>/g)) {
+    const b = m[1];
+    const val = (c) => texte((b.match(new RegExp(`<span class="${c}">([\\s\\S]*?)</span>`)) || [])[1]);
+    const depart = val("p-dep"), arrivee = val("p-arr");
+    lignes.push({
+      nom: val("p-nom"),
+      depart: /\d{1,2}:\d{2}:\d{2}/.test(depart) ? depart : null,
+      arrivee: /\d{1,2}:\d{2}:\d{2}/.test(arrivee) ? arrivee : null,
+      t: tempsMs(texte((b.match(/<span class="p-te">[\s\S]*?<b>([\s\S]*?)<\/b>/) || [])[1])),
+    });
+  }
+  return lignes;
+}
+// "13:15:51,559" → secondes depuis minuit (avec les millièmes)
+export function secondesDuJour(hms) {
+  const m = (hms || "").replace(",", ".").match(/(\d{1,2}):(\d{2}):(\d{2}(?:\.\d+)?)/);
+  return m ? +m[1] * 3600 + +m[2] * 60 + +m[3] : null;
+}
+// Date + heure de Paris → instant (ms)
+export function parisVersInstant(dateIso, secondes) {
+  const [a, mo, j] = dateIso.split("-").map(Number);
+  const naif = Date.UTC(a, mo - 1, j) + Math.round(secondes * 1000);
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })
+    .formatToParts(new Date(naif)).map((x) => [x.type, +x.value]));
+  const vuParis = Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second) + (naif % 1000);
+  return naif - (vuParis - naif);
+}

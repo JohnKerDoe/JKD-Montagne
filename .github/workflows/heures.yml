@@ -1,0 +1,40 @@
+name: Heures exactes (fiches pilotes)
+# Lit l'heure de départ et d'arrivée de chaque pilote sur sa fiche PatrickSoft, pour les épreuves terminées.
+on:
+  schedule:
+    - cron: "47 5 * * *"     # chaque matin, après la synchro de la nuit
+  workflow_dispatch:
+    inputs:
+      annees:
+        description: "Années à traiter (ex : 2024 2025 2026), vide = toutes"
+        required: false
+      max:
+        description: "Nombre maximum d'épreuves"
+        required: false
+        default: "6"
+permissions:
+  contents: write
+concurrency:
+  group: donnees
+  cancel-in-progress: false
+jobs:
+  heures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lire les fiches pilotes
+        env:
+          JKD_MAX_EPREUVES: ${{ inputs.max || '6' }}
+        run: node scripts/heures.mjs ${{ inputs.annees }}
+      - name: Enregistrer
+        run: |
+          git config user.name "jkd-montagne-bot"
+          git config user.email "actions@github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Heures exactes de départ et d'arrivée"
+          git push -q || (git pull -q --rebase -X theirs && git push -q)
