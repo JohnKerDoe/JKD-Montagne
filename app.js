@@ -1,6 +1,10 @@
 // JKD Montagne — Championnat de France de la Montagne
 "use strict";
 
+// Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
+const VERSION_APP = "1.23";
+const DATE_VERSION = "30 novembre 2026";
+
 const $ = (s, r = document) => r.querySelector(s);
 const vue = $("#vue");
 const titre = $("#titre");
@@ -71,6 +75,7 @@ async function router() {
   if (page === "e") return vueEpreuve(a, b, c);
   if (page === "v") return vueVideo(a, b, c);
   if (page === "f") return vueFavoris();
+  if (page === "r") return vueReglages();
   return vueAccueil(page === "s" ? a : null);
 }
 window.addEventListener("hashchange", router);
@@ -1026,6 +1031,62 @@ async function vueFavoris() {
   });
   vue.innerHTML = `<h2>Mes pilotes</h2><p class="discret">Classement final de chaque manche de la saison.</p><div class="favoris-liste">${blocs.join("")}</div>`;
   brancherEtoiles($(".favoris-liste"), vueFavoris);
+}
+
+// ---------- Réglages et infos ----------
+async function vueReglages() {
+  marquerBarre("");
+  entete("Réglages", "#/");
+  const index = await charger("index.json");
+  const videos = await charger("videos.json", { frais: true });
+  // courses avec heures exactes : on compte les fichiers chrono connus via les calendriers
+  let exactes = 0, total = 0;
+  for (const a of index?.annees || []) {
+    const cal = await charger(`${a}/calendrier.json`);
+    for (const e of cal?.epreuves || []) if (e.etat === 2 || e.statut === "Terminé") { total++; const c = await charger(`${a}/${e.id}-chrono.json`); if (c?.source === "pksoft") exactes++; }
+  }
+  const nbVideos = Object.values(videos?.epreuves || {}).reduce((n, ep) => n + Object.values(ep).reduce((k, m) => k + (m.videos?.length || 1), 0), 0);
+  const jeton = memo.lire("jeton", "");
+  vue.innerHTML = `
+    <h2>Réglages</h2>
+    <h3>Incrustation sur la vidéo</h3>
+    <div class="reglages">
+      <label>Décalage de l'affichage <span><input type="number" id="r-decal" step="0.5" inputmode="decimal" value="${memo.lire("decalageAffichage", 0)}"> s</span></label>
+      <label>Durée du bandeau d'arrivée <span><input type="number" id="r-duree" min="1" step="1" inputmode="numeric" value="${memo.lire("dureeResultat", 12)}"> s</span></label>
+      <p class="discret">Décalage positif : les temps s'affichent plus tard ; négatif : plus tôt. Valable pour toutes les courses.</p>
+    </div>
+    <h3>Direct</h3>
+    <div class="reglages">
+      <label>Jeton GitHub (lecture seule) <span><input type="password" id="r-jeton" value="${esc(jeton)}" placeholder="facultatif" style="width:150px;text-align:left"></span></label>
+      <p class="discret">Seulement utile si l'appli signale que GitHub limite les lectures pendant un direct.</p>
+    </div>
+    <h3>Mes données</h3>
+    <div class="reglages">
+      <label>Pilotes suivis <span>${favoris.size}</span></label>
+      <label>Courses aux résultats affichés <span>${resultatsVus.size} <button class="bouton" id="r-masquer" ${resultatsVus.size ? "" : "disabled"}>Tout masquer</button></span></label>
+      <label>Reprise de la dernière vidéo <span><button class="bouton" id="r-reprise" ${memo.lire("reprise", null) ? "" : "disabled"}>Oublier</button></span></label>
+    </div>
+    <h3>Infos</h3>
+    <div class="reglages infos">
+      <label>Version de l'appli <span><b>${VERSION_APP}</b> · ${DATE_VERSION}</span></label>
+      <label>Saisons disponibles <span>${(index?.annees || []).slice().sort().join(", ")}</span></label>
+      <label>Courses avec heures exactes <span>${exactes} / ${total}</span></label>
+      <label>Vidéos FFSA TV trouvées <span>${nbVideos}</span></label>
+      <label>Sources <span>PatrickSoft · FFSA MONTAGNE OFFICIEL</span></label>
+      <button class="bouton fort" id="r-maj">Forcer la mise à jour de l'appli</button>
+      <p class="discret">Recharge la dernière version publiée sur GitHub, sans toucher à tes réglages.</p>
+    </div>`;
+  $("#r-decal").oninput = (e) => memo.ecrire("decalageAffichage", parseFloat(e.target.value.replace(",", ".")) || 0);
+  $("#r-duree").oninput = (e) => memo.ecrire("dureeResultat", Math.max(1, parseFloat(e.target.value) || 12));
+  $("#r-jeton").onchange = (e) => memo.ecrire("jeton", e.target.value.trim());
+  $("#r-masquer").onclick = () => { resultatsVus.clear(); memo.ecrire("resultatsVus", []); vueReglages(); };
+  $("#r-reprise").onclick = () => { try { localStorage.removeItem("jkdm.reprise"); } catch { } vueReglages(); };
+  $("#r-maj").onclick = async () => {
+    $("#r-maj").textContent = "Mise à jour…";
+    try { for (const r of (await navigator.serviceWorker?.getRegistrations?.()) || []) await r.unregister(); } catch { }
+    try { for (const k of await caches.keys()) await caches.delete(k); } catch { }
+    location.reload();
+  };
 }
 
 // ---------- Démarrage ----------

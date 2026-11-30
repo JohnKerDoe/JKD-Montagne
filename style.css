@@ -33,6 +33,8 @@ button, select, input { font: inherit; color: inherit; }
 .entete h1 b { color: var(--jaune); font-weight: 700; }
 .entete .retour { background: none; border: 0; color: #fff; font-size: 22px; padding: 4px 8px 4px 0; cursor: pointer; }
 .entete .droite { margin-left: auto; }
+.entete .roue { color: #c7ced4; display: grid; place-items: center; padding: 6px; margin-left: 4px; }
+.entete #choix-annee[hidden] + .roue { margin-left: auto; }
 .entete select { background: #3a4048; border: 0; border-radius: var(--rayon); padding: 6px 8px; color: #fff; }
 
 main { max-width: 980px; margin: 0 auto; padding: 16px; }
@@ -310,3 +312,5 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 .reprendre { display: flex; gap: 14px; align-items: center; background: var(--papier); border-radius: var(--rayon); padding: 12px 14px; margin-top: 16px; text-decoration: none; border-left: 6px solid var(--jaune); }
 .reprendre .rp-icone { width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--bitume); color: var(--jaune); display: grid; place-items: center; font-size: 18px; }
 .reprendre b { font: 600 20px/1.1 var(--titre); }
+.reglages.infos label span { text-align: right; }
+.reglages label .bouton { padding: 6px 10px; font-size: 15px; margin-left: 6px; }
