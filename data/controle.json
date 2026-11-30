@@ -1,0 +1,41 @@
+{
+ "quand": "2026-11-30T09:34:08.194Z",
+ "ok": true,
+ "verifs": [
+  {
+   "nom": "Liste des courses du championnat",
+   "ok": true,
+   "detail": "12 courses"
+  },
+  {
+   "nom": "En-tête et programme d'une course",
+   "ok": true,
+   "detail": "5 montées"
+  },
+  {
+   "nom": "Classement d'une montée",
+   "ok": true,
+   "detail": "160 pilotes"
+  },
+  {
+   "nom": "Liste de départ",
+   "ok": true,
+   "detail": "3 listes"
+  },
+  {
+   "nom": "Fiche pilote (heures de départ et d'arrivée)",
+   "ok": true,
+   "detail": "5 montées"
+  },
+  {
+   "nom": "Page Direct",
+   "ok": true,
+   "detail": "170 passages"
+  },
+  {
+   "nom": "Vidéos FFSA TV (flux RSS)",
+   "ok": true,
+   "detail": "15 vidéos"
+  }
+ ]
+}
