@@ -1,9 +1,9 @@
 {
- "version": "1.30",
+ "version": "1.31",
  "date": "30 novembre 2026",
  "nouveautes": [
-  "Icône : JKD MONTAGNE en plus grand, lisible sur l'écran d'accueil",
-  "Autocalage : la vidéo se cale toute seule grâce à l'heure de début du direct YouTube (clé à saisir dans les Réglages)",
-  "L'appli apprend le petit retard de démarrage à chaque correction"
+  "Autocalage : détecte les vidéos raccourcies par FFSA TV (début coupé) et se cale alors sur la fin du direct",
+  "Recaler garde le calage existant : après une coupure dans la vidéo, un 2e point de calage s'ajoute sans effacer le 1er",
+  "Bouton « Tout recommencer » pour repartir de zéro"
  ]
 }

@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.30";
+const VERSION_APP = "1.31";
 const DATE_VERSION = "30 novembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -341,27 +341,53 @@ async function vueVideo(annee, id, esDemande) {
 
   // --- vidéo active : une montée peut être en plusieurs parties (direct relancé), chacune a son propre calage ---
   let vidActive = null;
-  function decalageVideo() {
+  // Une vidéo peut avoir plusieurs points de calage (coupures dans la vidéo) : on prend le dernier
+  // point situé avant la position courante, sinon le premier.
+  function pointActif(tv = tempsVideo()) {
+    const pts = etatMontee().points?.[vidActive];
+    if (!pts?.length) return null;
+    let p = pts[0];
+    for (const x of pts) if (x.v <= tv) p = x;
+    return p;
+  }
+  function decalageVideo(tv = tempsVideo()) {
     const st = etatMontee();
+    const p = pointActif(tv); if (p) return p.d;
     if (st.decalages && vidActive in st.decalages) return st.decalages[vidActive];
     if (!st.decalages && st.decalage != null) return st.decalage; // ancien format
     return null;
   }
   // Calage manuel (horloge, pilote, ±) : s'il existe une heure de début YouTube, on apprend l'écart.
+  // Nouveau point de calage à la position courante. Les points manuels déjà posés ailleurs sont gardés
+  // (avant/après une coupure) ; un calage automatique est remplacé.
   function majDecalage(x) {
-    const st = etatMontee();
-    majEtat({ decalages: { ...(st.decalages || {}), [vidActive]: x }, autos: { ...(st.autos || {}), [vidActive]: false } });
-    const debut = memo.lire("ytDebut." + vidActive, null);
-    if (x != null && debut) apprendreBiais(x - debut);
+    const st = etatMontee(), tv = tempsVideo();
+    const anciens = st.autos?.[vidActive] ? [] : (st.points?.[vidActive] || (st.decalages?.[vidActive] != null ? [{ v: 0, d: st.decalages[vidActive] }] : []));
+    const pts = x == null ? [] : [...anciens.filter((p) => Math.abs(p.v - tv) > 120000), { v: tv, d: x }].sort((a, b) => a.v - b.v);
+    majEtat({ points: { ...(st.points || {}), [vidActive]: pts }, decalages: { ...(st.decalages || {}), [vidActive]: pts.length ? pts[0].d : null }, autos: { ...(st.autos || {}), [vidActive]: false } });
+    const yt = infoYouTube(vidActive);
+    if (x != null && yt?.fiable && pts.length === 1) apprendreBiais(x - yt.debut);
+  }
+  // Réglage fin (±) : corrige le point de calage en vigueur à cet endroit de la vidéo.
+  function ajusterDecalage(delta) {
+    const st = etatMontee(), p = pointActif();
+    if (!p) return majDecalage(decalageVideo() + delta);
+    const pts = (st.points[vidActive]).map((x) => (x === p || (x.v === p.v && x.d === p.d) ? { ...x, d: x.d + delta } : x));
+    majEtat({ points: { ...st.points, [vidActive]: pts }, autos: { ...(st.autos || {}), [vidActive]: false } });
   }
   // Autocalage dès que la vidéo est chargée, si elle n'a pas encore de calage
   async function autoCalage() {
     const vid = vidActive;
+    // Calage automatique fait avec l'ancienne version (sans contrôle de coupure) : on le refait.
+    const st0 = etatMontee();
+    if (vid && st0.autos?.[vid] && memo.lire("ytInfo." + vid, undefined) === undefined) majEtat({ points: { ...(st0.points || {}), [vid]: [] }, decalages: { ...(st0.decalages || {}), [vid]: null }, confirmes: { ...(st0.confirmes || {}), [vid]: false } });
     if (!vid || decalageVideo() != null || !passagesDates().length) return;
-    const debut = await debutDirectYouTube(vid);
-    if (!debut || vid !== vidActive || decalageVideo() != null) return;
+    const yt = await debutDirectYouTube(vid);
+    if (!yt || vid !== vidActive || decalageVideo() != null) return;
+    // Vidéo coupée par FFSA TV (début retiré) : on se cale sur la fin du direct plutôt que sur son début.
+    const d = yt.fiable ? yt.debut + biaisYouTube() : yt.fin - yt.duree;
     const st = etatMontee();
-    majEtat({ decalages: { ...(st.decalages || {}), [vid]: debut + biaisYouTube() }, autos: { ...(st.autos || {}), [vid]: true } });
+    majEtat({ points: { ...(st.points || {}), [vid]: [{ v: 0, d }] }, decalages: { ...(st.decalages || {}), [vid]: d }, autos: { ...(st.autos || {}), [vid]: true } });
     rendreMode(); afficher(true);
   }
   const memeVideo = (st, n) => !st.vid?.[n] || st.vid[n] === vidActive;
@@ -459,7 +485,7 @@ async function vueVideo(annee, id, esDemande) {
   function instantCourant(tv = tempsVideo()) {
     const st = etatMontee();
     if (mode() === "direct") return Date.now() - (st.retard ?? 20000) - decalUtil();
-    if (mode() === "auto") { const dec = decalageVideo(); return dec == null ? null : dec + tv - decalUtil(); }
+    if (mode() === "auto") { const dec = decalageVideo(tv); return dec == null ? null : dec + tv - decalUtil(); }
     if (mode() === "bouton") return joueur ? (tv - decalUtil()) / 1000 : null;
     return null;
   }
@@ -700,10 +726,10 @@ async function vueVideo(annee, id, esDemande) {
     const z = $("#zone-mode");
     const horloge = `<form class="lien-video" id="form-horloge"><input id="horloge" type="time" step="1" required aria-label="Heure affichée sur la vidéo"><button class="bouton">Caler sur l'horloge</button></form>
       <p class="discret">Ou recopie l'heure affichée au-dessus de « Derniers chronos »${mode() === "direct" ? "" : " (vidéo en pause)"}.</p>`;
-    const reglage = (cal) => `<div class="commandes"><span class="discret">Incrustation :</span>
+    const reglage = (cal, attr = "data-recaler") => `<div class="commandes"><span class="discret">Incrustation :</span>
           <button class="bouton" data-regler="-5000">−5 s</button><button class="bouton" data-regler="-1000">−1 s</button>
           <button class="bouton" data-regler="1000">+1 s</button><button class="bouton" data-regler="5000">+5 s</button>
-          <button class="bouton" data-recaler>${cal}</button></div>`;
+          <button class="bouton" ${attr}>${cal}</button></div>`;
     if (mode() === "direct") {
       const recents = [...(passagesDirect() || [])].filter((p) => p.heure).sort((a, b) => b.heure - a.heure).slice(0, 8);
       const jeton = memo.lire("jeton", "");
@@ -722,13 +748,17 @@ async function vueVideo(annee, id, esDemande) {
           ${horloge}
           <div class="calage">${passagesDates().map((p) => { const l = montee().lignes.find((x) => x.num === p.num); return `<button data-caler="${p.num}"><b>${p.num}</b> · ${esc(l?.pilote || "")} <span class="discret">${esc(l?.voiture || "")}</span></button>`; }).join("")}</div>`;
       } else if (etatMontee().autos?.[vidActive] && !etatMontee().confirmes?.[vidActive]) {
-        z.innerHTML = `<div class="aide suggestion"><p><b>Calage automatique</b> (heure de début du direct YouTube)</p>
+        const yt = infoYouTube(vidActive);
+        z.innerHTML = `<div class="aide suggestion"><p><b>Calage automatique</b> ${yt && !yt.fiable ? "(vidéo raccourcie par FFSA TV : calage estimé sur la fin du direct)" : "(heure de début du direct YouTube)"}</p>
           <p>Vérifie : là où en est la vidéo, l'horloge FFSA TV devrait afficher <b class="attendue" id="horloge-attendue">—</b></p>
           <div class="commandes"><button class="bouton fort" data-confirmer>C'est bon</button><button class="bouton" data-corriger>Corriger</button></div></div>`;
       } else if (etatMontee().corriger) {
-        z.innerHTML = `<div class="aide"><p><b>Corriger le calage</b></p><p>Mets la vidéo en pause, recopie l'heure affichée au-dessus de « Derniers chronos », ou ajuste avec les boutons.</p></div>${horloge}` + reglage("Recaler");
+        z.innerHTML = `<div class="aide"><p><b>Corriger le calage</b></p><p>Mets la vidéo en pause, recopie l'heure affichée au-dessus de « Derniers chronos », ou ajuste avec les boutons.</p>
+          <p>Si la vidéo a une coupure, recale-toi juste après : le calage d'avant la coupure est gardé.</p></div>${horloge}` + reglage("Fermer", "data-fermer-calage")
+          + `<p class="discret" style="margin:0">Horloge attendue à l'image : <b id="horloge-attendue">—</b> · <button class="lien" data-reinit>Tout recommencer</button></p>`;
       } else {
-        z.innerHTML = reglage("Recaler") + `<p class="discret" style="margin:0">Horloge attendue à l'image : <b id="horloge-attendue">—</b></p>`;
+        const n = etatMontee().points?.[vidActive]?.length || 0;
+        z.innerHTML = reglage("Recaler") + `<p class="discret" style="margin:0">Horloge attendue à l'image : <b id="horloge-attendue">—</b>${n > 1 ? ` · ${n} points de calage` : ""}</p>`;
       }
     } else {
       z.innerHTML = `<div id="zone-bouton"></div>`;
@@ -850,15 +880,17 @@ async function vueVideo(annee, id, esDemande) {
       majEtat({ retard: Date.now() - p.heure, caler: false }); rendreMode(); afficher(true);
     } else if (t.dataset.regler) {
       if (mode() === "direct") majEtat({ retard: (etatMontee().retard ?? 20000) + +t.dataset.regler });
-      else majDecalage(decalageVideo() - +t.dataset.regler);
+      else ajusterDecalage(-t.dataset.regler);
       rendreMode(); afficher(true);
     } else if (t.hasAttribute("data-confirmer")) {
-      const debut = memo.lire("ytDebut." + vidActive, null);
-      if (debut) apprendreBiais(decalageVideo() - debut);
+      const yt = infoYouTube(vidActive);
+      if (yt?.fiable) apprendreBiais(decalageVideo() - yt.debut);
       majEtat({ confirmes: { ...(etatMontee().confirmes || {}), [vidActive]: true } }); rendreMode();
     } else if (t.hasAttribute("data-corriger")) {
       majEtat({ confirmes: { ...(etatMontee().confirmes || {}), [vidActive]: true }, corriger: true }); rendreMode();
-    } else if (t.hasAttribute("data-recaler")) { if (mode() === "direct") majEtat({ caler: true }); else majDecalage(null); rendreMode(); afficher(true); }
+    } else if (t.hasAttribute("data-recaler")) { if (mode() === "direct") majEtat({ caler: true }); else majEtat({ corriger: true }); rendreMode(); afficher(true); }
+    else if (t.hasAttribute("data-fermer-calage")) { majEtat({ corriger: false }); rendreMode(); }
+    else if (t.hasAttribute("data-reinit")) { majEtat({ corriger: false }); majDecalage(null); rendreMode(); afficher(true); }
     else if (t.id === "plein") pleinEcran();
     else if (t.dataset.partie) { const url = `https://youtu.be/${t.dataset.partie}`; $("#lien").value = url; chargerVideo(url); afficher(true); rendreMode(); }
     else if (t.id === "toucher-clt") { ongletClt = "scratch"; $("#panneau-clt").hidden = false; $("#voile-clt").hidden = false; rendrePanneauClt(); }
@@ -1160,19 +1192,26 @@ async function vueReglages() {
 // ---------- Autocalage : heure de début officielle des directs YouTube ----------
 // L'API YouTube (clé gratuite, saisie dans les Réglages) donne l'heure exacte de démarrage d'un direct :
 // le 0:00 de la vidéo correspond à cette heure, à un petit retard de démarrage près (appris au fil des calages).
+// Si FFSA TV a raccourci la vidéo après le direct (attente du début coupée), sa durée est plus courte
+// que fin − début du direct : le début n'est alors plus fiable, la fin l'est en général.
+const infoYouTube = (vid) => memo.lire("ytInfo." + vid, null);
+const dureeIso = (x) => { const m = (x || "").match(/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/); return m ? (((+m[1] || 0) * 24 + (+m[2] || 0)) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0)) * 1000 : null; };
 async function debutDirectYouTube(vid) {
   if (!vid) return null;
-  const cache = memo.lire("ytDebut." + vid, undefined);
+  const cache = memo.lire("ytInfo." + vid, undefined);
   if (cache !== undefined) return cache;
   const cle = memo.lire("cleYouTube", "");
   if (!cle) return null;
   try {
-    const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails&id=${vid}&key=${encodeURIComponent(cle)}`);
+    const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails,contentDetails&id=${vid}&key=${encodeURIComponent(cle)}`);
     if (!r.ok) return null;
-    const d = await r.json();
-    const debut = Date.parse(d.items?.[0]?.liveStreamingDetails?.actualStartTime || "") || null;
-    memo.ecrire("ytDebut." + vid, debut); // null = pas un direct : inutile de redemander
-    return debut;
+    const it = (await r.json()).items?.[0];
+    const debut = Date.parse(it?.liveStreamingDetails?.actualStartTime || "") || null;
+    const fin = Date.parse(it?.liveStreamingDetails?.actualEndTime || "") || null;
+    const duree = dureeIso(it?.contentDetails?.duration);
+    const info = debut ? { debut, fin, duree, fiable: !fin || !duree || Math.abs(fin - debut - duree) < 90000 } : null;
+    memo.ecrire("ytInfo." + vid, info); // null = pas un direct : inutile de redemander
+    return info;
   } catch { return null; }
 }
 // Retard de démarrage appris : médiane des écarts constatés lors des calages (10 derniers)

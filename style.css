@@ -330,3 +330,5 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 #r-version ul { margin: 6px 0 0; padding-left: 18px; }
 .aide.suggestion { background: #e3f1ea; border-left: 6px solid var(--sapin); }
 .aide .attendue { font: 700 20px/1 var(--titre); font-variant-numeric: tabular-nums; }
+
+button.lien { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; font: inherit; cursor: pointer; }
