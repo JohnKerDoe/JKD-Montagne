@@ -903,21 +903,11 @@ async function vueVideo(annee, id, esDemande) {
   choisirMontee();
 
   // Plein écran sur le cadre (vidéo + incrustation), en paysage si possible.
-  // Plein écran « maison » : la vidéo occupe toute la fenêtre, sans l'API plein écran du navigateur
-  // (qui fait apparaître le message d'Android « Faites glisser votre doigt… » à chaque fois).
-  // Dans l'appli installée (affichage plein écran), le résultat est identique à un vrai plein écran.
-  function pleinEcran(forcer) {
+  function pleinEcran() {
     const c = $("#cadre");
-    const actif = forcer ?? !c.classList.contains("fs");
-    c.classList.toggle("fs", actif);
-    document.body.classList.toggle("plein", actif);
-    if (actif) { history.pushState({ plein: true }, ""); screen.orientation?.lock?.("landscape").catch(() => { }); }
-    else { screen.orientation?.unlock?.(); if (history.state?.plein) history.back(); }
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    (c.requestFullscreen?.() || Promise.reject()).then(() => screen.orientation?.lock?.("landscape").catch(() => { })).catch(() => { });
   }
-  // Le bouton « retour » d'Android quitte le plein écran au lieu de quitter la page
-  const quitterPlein = () => { if ($("#cadre")?.classList.contains("fs")) { $("#cadre").classList.remove("fs"); document.body.classList.remove("plein"); screen.orientation?.unlock?.(); } };
-  window.addEventListener("popstate", quitterPlein);
-  nettoyage.push(() => { window.removeEventListener("popstate", quitterPlein); document.body.classList.remove("plein"); });
   // Calage sur l'horloge FFSA TV : l'heure affichée à l'image donne la correspondance vidéo ↔ heure réelle.
   function heureVersInstant(hms) {
     const ref = passages().find((p) => p.heure)?.heure;
