@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.24";
+const VERSION_APP = "1.25";
 const DATE_VERSION = "30 novembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -1039,6 +1039,7 @@ async function vueReglages() {
   entete("Réglages", "#/");
   const index = await charger("index.json");
   const videos = await charger("videos.json", { frais: true });
+  const controle = await charger("controle.json", { frais: true });
   // courses avec heures exactes : on compte les fichiers chrono connus via les calendriers
   let exactes = 0, total = 0;
   for (const a of index?.annees || []) {
@@ -1057,8 +1058,16 @@ async function vueReglages() {
     </div>
     <h3>Direct</h3>
     <div class="reglages">
-      <label>Jeton GitHub (lecture seule) <span><input type="password" id="r-jeton" value="${esc(jeton)}" placeholder="facultatif" style="width:150px;text-align:left"></span></label>
-      <p class="discret">Seulement utile si l'appli signale que GitHub limite les lectures pendant un direct.</p>
+      <label>Jeton GitHub (lecture seule) <span><input type="password" id="r-jeton" value="${esc(jeton)}" placeholder="à coller ici" style="width:150px;text-align:left"></span></label>
+      <label>Lectures autorisées par heure <span id="r-limite">—</span> <button class="bouton" id="r-tester">Tester</button></label>
+      <p class="discret">Sans jeton, GitHub n'accepte que 60 lectures par heure : le mode Direct s'arrêterait au bout de quelques minutes. Avec un jeton : 5 000.</p>
+    </div>
+    <h3>Surveillance</h3>
+    <div class="reglages">
+      ${controle ? `<label>Dernier contrôle <span>${new Date(controle.quand).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })} · <b class="${controle.ok ? "ok" : "ko"}">${controle.ok ? "tout fonctionne" : "problème"}</b></span></label>
+      ${controle.verifs.map((v) => `<label class="verif"><span class="${v.ok ? "ok" : "ko"}">${v.ok ? "✓" : "✗"}</span> ${esc(v.nom)} <span>${esc(v.detail)}</span></label>`).join("")}` : `<p class="discret">Premier contrôle demain matin.</p>`}
+      <p class="discret">Chaque matin, GitHub vérifie que PatrickSoft et FFSA TV se lisent toujours. En cas de panne, une alerte est envoyée sur l'appli <b>ntfy</b>, sujet <b>jkd-montagne-97dbe30be7</b>.</p>
+      <a class="bouton" href="https://ntfy.sh/jkd-montagne-97dbe30be7" target="_blank" rel="noopener">S'abonner aux alertes</a>
     </div>
     <h3>Mes données</h3>
     <div class="reglages">
@@ -1079,6 +1088,17 @@ async function vueReglages() {
   $("#r-decal").oninput = (e) => memo.ecrire("decalageAffichage", parseFloat(e.target.value.replace(",", ".")) || 0);
   $("#r-duree").oninput = (e) => memo.ecrire("dureeResultat", Math.max(1, parseFloat(e.target.value) || 12));
   $("#r-jeton").onchange = (e) => memo.ecrire("jeton", e.target.value.trim());
+  // Teste le jeton : GitHub renvoie le nombre de lectures autorisées par heure (60 sans jeton, 5 000 avec)
+  $("#r-tester").onclick = async () => {
+    const j = $("#r-jeton").value.trim(); memo.ecrire("jeton", j);
+    const out = $("#r-limite"); out.textContent = "…";
+    try {
+      const r = await fetch("https://api.github.com/rate_limit", { cache: "no-store", headers: j ? { Authorization: "Bearer " + j } : {} });
+      if (r.status === 401) { out.innerHTML = `<b class="ko">jeton refusé</b>`; return; }
+      const d = await r.json();
+      out.innerHTML = `<b class="${d.rate.limit >= 5000 ? "ok" : "ko"}">${d.rate.limit.toLocaleString("fr-FR")}</b> (reste ${d.rate.remaining.toLocaleString("fr-FR")})`;
+    } catch { out.innerHTML = `<b class="ko">pas de réseau</b>`; }
+  };
   $("#r-masquer").onclick = () => { resultatsVus.clear(); memo.ecrire("resultatsVus", []); vueReglages(); };
   $("#r-reprise").onclick = () => { try { localStorage.removeItem("jkdm.reprise"); } catch { } vueReglages(); };
   $("#r-maj").onclick = async () => {

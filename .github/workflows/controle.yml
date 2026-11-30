@@ -1,0 +1,37 @@
+name: Contrôle et maintien
+# Chaque jour : vérifie que PatrickSoft et FFSA TV se lisent toujours (alerte sur le téléphone sinon).
+# Chaque lundi : enregistre un « signe de vie » dans le dépôt, pour que GitHub ne désactive pas
+# les tâches programmées (désactivation automatique après 60 jours sans activité sur un dépôt public).
+on:
+  schedule:
+    - cron: "13 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: donnees
+  cancel-in-progress: false
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Contrôle des lectures
+        run: node scripts/controle.mjs
+      - name: Signe de vie hebdomadaire
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "{\"derniere_activite\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > data/vie.json
+          fi
+      - name: Enregistrer
+        run: |
+          git config user.name "jkd-montagne-bot"
+          git config user.email "actions@github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Contrôle quotidien"
+          git push -q || (git pull -q --rebase -X theirs && git push -q)

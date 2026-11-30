@@ -314,3 +314,8 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 .reprendre b { font: 600 20px/1.1 var(--titre); }
 .reglages.infos label span { text-align: right; }
 .reglages label .bouton { padding: 6px 10px; font-size: 15px; margin-left: 6px; }
+.reglages .ok { color: var(--sapin); }
+.reglages .ko { color: var(--rouge); }
+.reglages label.verif { font-weight: 400; font-size: 14px; justify-content: flex-start; }
+.reglages label.verif span:last-child { margin-left: auto; }
+.reglages a.bouton { justify-self: start; }
