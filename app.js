@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.31";
+const VERSION_APP = "1.32";
 const DATE_VERSION = "30 novembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -1117,13 +1117,13 @@ async function vueReglages() {
     </div>
     <h3>Direct</h3>
     <div class="reglages">
-      <label>Jeton GitHub (lecture seule) <span><input type="password" id="r-jeton" value="${esc(jeton)}" placeholder="à coller ici" style="width:150px;text-align:left"></span></label>
+      <label>Jeton GitHub (lecture seule) <span><input type="password" id="r-jeton" value="${esc(jeton)}" placeholder="à coller ici" style="width:110px;text-align:left"><button class="bouton oeil" data-voir="r-jeton" type="button" aria-label="Afficher">👁</button><button class="bouton oeil" data-copier="r-jeton" type="button">Copier</button></span></label>
       <label>Lectures autorisées par heure <span id="r-limite">—</span> <button class="bouton" id="r-tester">Tester</button></label>
       <p class="discret">Sans jeton, GitHub n'accepte que 60 lectures par heure : le mode Direct s'arrêterait au bout de quelques minutes. Avec un jeton : 5 000.</p>
     </div>
     <h3>Autocalage des vidéos</h3>
     <div class="reglages">
-      <label>Clé YouTube (API) <span><input type="password" id="r-cleyt" value="${esc(memo.lire("cleYouTube", ""))}" placeholder="à coller ici" style="width:150px;text-align:left"></span></label>
+      <label>Clé YouTube (API) <span><input type="password" id="r-cleyt" value="${esc(memo.lire("cleYouTube", ""))}" placeholder="à coller ici" style="width:110px;text-align:left"><button class="bouton oeil" data-voir="r-cleyt" type="button" aria-label="Afficher">👁</button><button class="bouton oeil" data-copier="r-cleyt" type="button">Copier</button></span></label>
       <label>Test <span id="r-cleyt-res">—</span> <button class="bouton" id="r-cleyt-test">Tester</button></label>
       <label>Retard de démarrage appris <span>${memo.lire("biaisYT", []).length ? `${(biaisYouTube() / 1000).toFixed(1).replace(".", ",")} s (sur ${memo.lire("biaisYT", []).length} calage${memo.lire("biaisYT", []).length > 1 ? "s" : ""})` : "pas encore"}</span></label>
       <p class="discret">Avec cette clé, l'appli lit l'heure de début officielle de chaque direct FFSA TV et se cale toute seule. Elle affine ensuite le petit retard de démarrage à chaque correction.</p>
@@ -1168,6 +1168,9 @@ async function vueReglages() {
     } catch { out.innerHTML = `<b class="ko">pas de réseau</b>`; }
   };
   // Teste le jeton : GitHub renvoie le nombre de lectures autorisées par heure (60 sans jeton, 5 000 avec)
+  // Afficher / copier le jeton et la clé (pour les recopier sur un autre appareil)
+  vue.querySelectorAll("[data-voir]").forEach((b) => b.onclick = () => { const i = $("#" + b.dataset.voir); i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "👁" : "🙈"; });
+  vue.querySelectorAll("[data-copier]").forEach((b) => b.onclick = async () => { const v = $("#" + b.dataset.copier).value.trim(); if (!v) return; try { await navigator.clipboard.writeText(v); b.textContent = "Copié ✓"; } catch { const i = $("#" + b.dataset.copier); i.type = "text"; i.select(); b.textContent = "Sélectionné"; } setTimeout(() => (b.textContent = "Copier"), 2000); });
   $("#r-tester").onclick = async () => {
     const j = $("#r-jeton").value.trim(); memo.ecrire("jeton", j);
     const out = $("#r-limite"); out.textContent = "…";

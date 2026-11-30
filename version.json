@@ -1,7 +1,8 @@
 {
- "version": "1.31",
+ "version": "1.32",
  "date": "30 novembre 2026",
  "nouveautes": [
+  "Réglages : boutons 👁 et Copier pour afficher et recopier le jeton GitHub et la clé YouTube sur un autre appareil",
   "Autocalage : détecte les vidéos raccourcies par FFSA TV (début coupé) et se cale alors sur la fin du direct",
   "Recaler garde le calage existant : après une coupure dans la vidéo, un 2e point de calage s'ajoute sans effacer le 1er",
   "Bouton « Tout recommencer » pour repartir de zéro"
