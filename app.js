@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.25";
+const VERSION_APP = "1.26";
 const DATE_VERSION = "30 novembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -1082,7 +1082,8 @@ async function vueReglages() {
       <label>Courses avec heures exactes <span>${exactes} / ${total}</span></label>
       <label>Vidéos FFSA TV trouvées <span>${nbVideos}</span></label>
       <label>Sources <span>PatrickSoft · FFSA MONTAGNE OFFICIEL</span></label>
-      <button class="bouton fort" id="r-maj">Forcer la mise à jour de l'appli</button>
+      <div id="r-version" class="discret">Vérification des mises à jour…</div>
+      <button class="bouton fort" id="r-maj">Mettre à jour l'appli</button>
       <p class="discret">Recharge la dernière version publiée sur GitHub, sans toucher à tes réglages.</p>
     </div>`;
   $("#r-decal").oninput = (e) => memo.ecrire("decalageAffichage", parseFloat(e.target.value.replace(",", ".")) || 0);
@@ -1101,14 +1102,40 @@ async function vueReglages() {
   };
   $("#r-masquer").onclick = () => { resultatsVus.clear(); memo.ecrire("resultatsVus", []); vueReglages(); };
   $("#r-reprise").onclick = () => { try { localStorage.removeItem("jkdm.reprise"); } catch { } vueReglages(); };
-  $("#r-maj").onclick = async () => {
-    $("#r-maj").textContent = "Mise à jour…";
-    try { for (const r of (await navigator.serviceWorker?.getRegistrations?.()) || []) await r.unregister(); } catch { }
-    try { for (const k of await caches.keys()) await caches.delete(k); } catch { }
-    location.reload();
-  };
+  $("#r-maj").onclick = () => { $("#r-maj").textContent = "Mise à jour…"; mettreAJour(); };
+  const zone = $("#r-version");
+  const v = await versionPubliee();
+  if (zone && v) zone.innerHTML = plusRecente(v.version, VERSION_APP)
+    ? `<b class="ko">Version ${esc(v.version)} disponible</b><ul>${(v.nouveautes || []).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
+    : `<span class="ok">Tu as la dernière version.</span>`;
+}
+
+// ---------- Mise à jour dans l'appli ----------
+// version.json est publié avec chaque nouvelle version ; l'appli le compare à sa propre version.
+const plusRecente = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+async function versionPubliee() {
+  try { const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" }); return r.ok ? await r.json() : null; } catch { return null; }
+}
+async function mettreAJour() {
+  try { for (const r of (await navigator.serviceWorker?.getRegistrations?.()) || []) await r.unregister(); } catch { }
+  try { for (const k of await caches.keys()) await caches.delete(k); } catch { }
+  location.reload();
+}
+async function verifierMiseAJour() {
+  const v = await versionPubliee();
+  if (!v || !plusRecente(v.version, VERSION_APP) || memo.lire("majIgnoree", "") === v.version) return;
+  const b = document.createElement("div");
+  b.className = "bandeau-maj";
+  b.innerHTML = `<span><b>Version ${esc(v.version)} disponible</b>${v.nouveautes?.[0] ? `<br><small>${esc(v.nouveautes[0])}</small>` : ""}</span>
+    <button class="bouton fort" id="maj-ok">Mettre à jour</button><button class="maj-x" id="maj-x" aria-label="Plus tard">✕</button>`;
+  document.body.appendChild(b);
+  $("#maj-ok").onclick = () => { $("#maj-ok").textContent = "…"; mettreAJour(); };
+  $("#maj-x").onclick = () => { memo.ecrire("majIgnoree", v.version); b.remove(); };
 }
 
 // ---------- Démarrage ----------
 router();
+verifierMiseAJour();
+// et de nouveau quand l'appli revient au premier plan (après être restée ouverte en arrière-plan)
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !document.querySelector(".bandeau-maj")) verifierMiseAJour(); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });

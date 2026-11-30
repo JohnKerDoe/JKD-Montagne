@@ -319,3 +319,12 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 .reglages label.verif { font-weight: 400; font-size: 14px; justify-content: flex-start; }
 .reglages label.verif span:last-child { margin-left: auto; }
 .reglages a.bouton { justify-self: start; }
+
+/* Bandeau « nouvelle version » */
+.bandeau-maj { position: fixed; left: 10px; right: 10px; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 10px; align-items: center;
+  background: var(--bitume); color: #fff; border-radius: var(--rayon); padding: 10px 12px; border-left: 6px solid var(--jaune); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.bandeau-maj span { flex: 1; font-size: 15px; }
+.bandeau-maj small { color: #c7ced4; }
+.bandeau-maj .bouton { padding: 10px 12px; font-size: 16px; }
+.maj-x { background: none; border: 0; color: #c7ced4; font-size: 20px; cursor: pointer; }
+#r-version ul { margin: 6px 0 0; padding-left: 18px; }

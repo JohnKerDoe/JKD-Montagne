@@ -1,0 +1,9 @@
+{
+ "version": "1.26",
+ "date": "30 novembre 2026",
+ "nouveautes": [
+  "Mise à jour directement dans l'appli : un bandeau prévient quand une nouvelle version est disponible",
+  "Réglages : vérification des mises à jour et liste des nouveautés",
+  "Surveillance quotidienne de PatrickSoft et FFSA TV, avec alertes ntfy"
+ ]
+}
