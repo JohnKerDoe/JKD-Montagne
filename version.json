@@ -1,9 +1,9 @@
 {
- "version": "1.29",
+ "version": "1.30",
  "date": "30 novembre 2026",
  "nouveautes": [
+  "Icône : JKD MONTAGNE en plus grand, lisible sur l'écran d'accueil",
   "Autocalage : la vidéo se cale toute seule grâce à l'heure de début du direct YouTube (clé à saisir dans les Réglages)",
-  "L'appli apprend le petit retard de démarrage à chaque correction",
-  "Vérification en un appui : l'heure attendue à l'image s'affiche"
+  "L'appli apprend le petit retard de démarrage à chaque correction"
  ]
 }
