@@ -62,8 +62,20 @@ await verifier("Vidéos FFSA TV (flux RSS)", async () => {
   return `${n} vidéos`;
 });
 
+// Chiffres affichés dans les Réglages (calculés ici pour que l'appli n'ait rien à télécharger)
+const lire = (f, d = null) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
+const annees = fs.readdirSync("data").filter((d) => /^\d{4}$/.test(d)).sort();
+let terminees = 0, exactes = 0;
+for (const a of annees) for (const e of lire(`data/${a}/calendrier.json`, { epreuves: [] }).epreuves) {
+  if (e.etat !== 2 && e.statut !== "Terminé") continue;
+  terminees++;
+  if (lire(`data/${a}/${e.id}-chrono.json`)?.source === "pksoft") exactes++;
+}
+const videos = Object.values(lire("data/videos.json", { epreuves: {} }).epreuves).reduce((n, ep) => n + Object.values(ep).reduce((k, m) => k + (m.videos?.length || 1), 0), 0);
+const stats = { annees, terminees, exactes, videos };
+
 const ko = verifs.filter((v) => !v.ok);
-const resultat = { quand: new Date().toISOString(), ok: !ko.length, verifs };
+const resultat = { quand: new Date().toISOString(), ok: !ko.length, verifs, stats };
 fs.writeFileSync("data/controle.json", JSON.stringify(resultat, null, 1));
 for (const v of verifs) console.log(`${v.ok ? "✓" : "✗"} ${v.nom} : ${v.detail}`);
 

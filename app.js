@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.26";
+const VERSION_APP = "1.27";
 const DATE_VERSION = "30 novembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -1037,16 +1037,12 @@ async function vueFavoris() {
 async function vueReglages() {
   marquerBarre("");
   entete("Réglages", "#/");
-  const index = await charger("index.json");
-  const videos = await charger("videos.json", { frais: true });
+  vue.innerHTML = `<p class="vide-msg">Chargement…</p>`;
+  // Un seul petit fichier : les chiffres sont calculés chaque matin par GitHub (scripts/controle.mjs)
   const controle = await charger("controle.json", { frais: true });
-  // courses avec heures exactes : on compte les fichiers chrono connus via les calendriers
-  let exactes = 0, total = 0;
-  for (const a of index?.annees || []) {
-    const cal = await charger(`${a}/calendrier.json`);
-    for (const e of cal?.epreuves || []) if (e.etat === 2 || e.statut === "Terminé") { total++; const c = await charger(`${a}/${e.id}-chrono.json`); if (c?.source === "pksoft") exactes++; }
-  }
-  const nbVideos = Object.values(videos?.epreuves || {}).reduce((n, ep) => n + Object.values(ep).reduce((k, m) => k + (m.videos?.length || 1), 0), 0);
+  const st = controle?.stats || {};
+  const index = st.annees ? null : await charger("index.json");
+  const annees = st.annees || (index?.annees || []).map(String);
   const jeton = memo.lire("jeton", "");
   vue.innerHTML = `
     <h2>Réglages</h2>
@@ -1078,9 +1074,9 @@ async function vueReglages() {
     <h3>Infos</h3>
     <div class="reglages infos">
       <label>Version de l'appli <span><b>${VERSION_APP}</b> · ${DATE_VERSION}</span></label>
-      <label>Saisons disponibles <span>${(index?.annees || []).slice().sort().join(", ")}</span></label>
-      <label>Courses avec heures exactes <span>${exactes} / ${total}</span></label>
-      <label>Vidéos FFSA TV trouvées <span>${nbVideos}</span></label>
+      <label>Saisons disponibles <span>${annees.slice().sort().join(", ")}</span></label>
+      <label>Courses avec heures exactes <span>${st.terminees != null ? `${st.exactes} / ${st.terminees}` : "—"}</span></label>
+      <label>Vidéos FFSA TV trouvées <span>${st.videos ?? "—"}</span></label>
       <label>Sources <span>PatrickSoft · FFSA MONTAGNE OFFICIEL</span></label>
       <div id="r-version" class="discret">Vérification des mises à jour…</div>
       <button class="bouton fort" id="r-maj">Mettre à jour l'appli</button>
@@ -1103,11 +1099,12 @@ async function vueReglages() {
   $("#r-masquer").onclick = () => { resultatsVus.clear(); memo.ecrire("resultatsVus", []); vueReglages(); };
   $("#r-reprise").onclick = () => { try { localStorage.removeItem("jkdm.reprise"); } catch { } vueReglages(); };
   $("#r-maj").onclick = () => { $("#r-maj").textContent = "Mise à jour…"; mettreAJour(); };
+  versionPubliee().then((v) => {
   const zone = $("#r-version");
-  const v = await versionPubliee();
   if (zone && v) zone.innerHTML = plusRecente(v.version, VERSION_APP)
     ? `<b class="ko">Version ${esc(v.version)} disponible</b><ul>${(v.nouveautes || []).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`
     : `<span class="ok">Tu as la dernière version.</span>`;
+  });
 }
 
 // ---------- Mise à jour dans l'appli ----------
