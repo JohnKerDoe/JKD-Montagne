@@ -8409,6 +8409,16 @@
      "annexes": []
     }
    ]
+  },
+  {
+   "es": 905,
+   "court": "Course 4",
+   "nom": "4ème Montée de course (optionnelle)",
+   "statut": "avenir",
+   "km": 3.1,
+   "heure": "15:00",
+   "jour": "Dimanche 6 Avril",
+   "lignes": []
   }
  ],
  "final": {
@@ -12287,5 +12297,5 @@
    ]
   }
  ],
- "maj": "2026-11-29T13:37:33.974Z"
+ "maj": "2026-11-30T01:38:29.293Z"
 }
