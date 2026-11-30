@@ -1,9 +1,8 @@
 {
- "version": "1.27",
+ "version": "1.28",
  "date": "30 novembre 2026",
  "nouveautes": [
-  "Page Réglages instantanée (elle ne télécharge plus toutes les courses)",
-  "Mise à jour directement dans l'appli : un bandeau prévient quand une nouvelle version est disponible",
-  "Réglages : vérification des mises à jour et liste des nouveautés"
+  "Le bouton Mettre à jour installe vraiment la nouvelle version (il rechargeait l'ancienne)",
+  "Page Réglages instantanée"
  ]
 }

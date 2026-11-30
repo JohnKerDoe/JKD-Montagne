@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.27";
+const VERSION_APP = "1.28";
 const DATE_VERSION = "30 novembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -1114,6 +1114,9 @@ async function versionPubliee() {
   try { const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" }); return r.ok ? await r.json() : null; } catch { return null; }
 }
 async function mettreAJour() {
+  // Le navigateur garde une copie des fichiers jusqu'à 10 min (GitHub Pages) : on la remplace d'abord
+  // par la dernière version, sinon le rechargement réafficherait l'ancienne.
+  try { await Promise.all(["./", "index.html", "app.js", "style.css", "sw.js", "manifest.webmanifest"].map((u) => fetch(u, { cache: "reload" }))); } catch { }
   try { for (const r of (await navigator.serviceWorker?.getRegistrations?.()) || []) await r.unregister(); } catch { }
   try { for (const k of await caches.keys()) await caches.delete(k); } catch { }
   location.reload();
