@@ -328,3 +328,5 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 .bandeau-maj .bouton { padding: 10px 12px; font-size: 16px; }
 .maj-x { background: none; border: 0; color: #c7ced4; font-size: 20px; cursor: pointer; }
 #r-version ul { margin: 6px 0 0; padding-left: 18px; }
+.aide.suggestion { background: #e3f1ea; border-left: 6px solid var(--sapin); }
+.aide .attendue { font: 700 20px/1 var(--titre); font-variant-numeric: tabular-nums; }

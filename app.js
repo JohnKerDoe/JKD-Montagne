@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.28";
+const VERSION_APP = "1.29";
 const DATE_VERSION = "30 novembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -347,7 +347,23 @@ async function vueVideo(annee, id, esDemande) {
     if (!st.decalages && st.decalage != null) return st.decalage; // ancien format
     return null;
   }
-  function majDecalage(x) { majEtat({ decalages: { ...(etatMontee().decalages || {}), [vidActive]: x } }); }
+  // Calage manuel (horloge, pilote, ±) : s'il existe une heure de début YouTube, on apprend l'écart.
+  function majDecalage(x) {
+    const st = etatMontee();
+    majEtat({ decalages: { ...(st.decalages || {}), [vidActive]: x }, autos: { ...(st.autos || {}), [vidActive]: false } });
+    const debut = memo.lire("ytDebut." + vidActive, null);
+    if (x != null && debut) apprendreBiais(x - debut);
+  }
+  // Autocalage dès que la vidéo est chargée, si elle n'a pas encore de calage
+  async function autoCalage() {
+    const vid = vidActive;
+    if (!vid || decalageVideo() != null || !passagesDates().length) return;
+    const debut = await debutDirectYouTube(vid);
+    if (!debut || vid !== vidActive || decalageVideo() != null) return;
+    const st = etatMontee();
+    majEtat({ decalages: { ...(st.decalages || {}), [vid]: debut + biaisYouTube() }, autos: { ...(st.autos || {}), [vid]: true } });
+    rendreMode(); afficher(true);
+  }
   const memeVideo = (st, n) => !st.vid?.[n] || st.vid[n] === vidActive;
 
   // --- état par montée ---
@@ -705,8 +721,14 @@ async function vueVideo(annee, id, esDemande) {
         z.innerHTML = `<div class="aide"><p><b>Calage de la vidéo</b></p><p>Mets la vidéo en pause dès qu'un nouveau temps apparaît dans « Derniers chronos » de FFSA TV, puis choisis ce pilote ci-dessous.</p></div>
           ${horloge}
           <div class="calage">${passagesDates().map((p) => { const l = montee().lignes.find((x) => x.num === p.num); return `<button data-caler="${p.num}"><b>${p.num}</b> · ${esc(l?.pilote || "")} <span class="discret">${esc(l?.voiture || "")}</span></button>`; }).join("")}</div>`;
+      } else if (etatMontee().autos?.[vidActive] && !etatMontee().confirmes?.[vidActive]) {
+        z.innerHTML = `<div class="aide suggestion"><p><b>Calage automatique</b> (heure de début du direct YouTube)</p>
+          <p>Vérifie : là où en est la vidéo, l'horloge FFSA TV devrait afficher <b class="attendue" id="horloge-attendue">—</b></p>
+          <div class="commandes"><button class="bouton fort" data-confirmer>C'est bon</button><button class="bouton" data-corriger>Corriger</button></div></div>`;
+      } else if (etatMontee().corriger) {
+        z.innerHTML = `<div class="aide"><p><b>Corriger le calage</b></p><p>Mets la vidéo en pause, recopie l'heure affichée au-dessus de « Derniers chronos », ou ajuste avec les boutons.</p></div>${horloge}` + reglage("Recaler");
       } else {
-        z.innerHTML = reglage("Recaler");
+        z.innerHTML = reglage("Recaler") + `<p class="discret" style="margin:0">Horloge attendue à l'image : <b id="horloge-attendue">—</b></p>`;
       }
     } else {
       z.innerHTML = `<div id="zone-bouton"></div>`;
@@ -830,6 +852,12 @@ async function vueVideo(annee, id, esDemande) {
       if (mode() === "direct") majEtat({ retard: (etatMontee().retard ?? 20000) + +t.dataset.regler });
       else majDecalage(decalageVideo() - +t.dataset.regler);
       rendreMode(); afficher(true);
+    } else if (t.hasAttribute("data-confirmer")) {
+      const debut = memo.lire("ytDebut." + vidActive, null);
+      if (debut) apprendreBiais(decalageVideo() - debut);
+      majEtat({ confirmes: { ...(etatMontee().confirmes || {}), [vidActive]: true } }); rendreMode();
+    } else if (t.hasAttribute("data-corriger")) {
+      majEtat({ confirmes: { ...(etatMontee().confirmes || {}), [vidActive]: true }, corriger: true }); rendreMode();
     } else if (t.hasAttribute("data-recaler")) { if (mode() === "direct") majEtat({ caler: true }); else majDecalage(null); rendreMode(); afficher(true); }
     else if (t.id === "plein") pleinEcran();
     else if (t.dataset.partie) { const url = `https://youtu.be/${t.dataset.partie}`; $("#lien").value = url; chargerVideo(url); afficher(true); rendreMode(); }
@@ -867,6 +895,7 @@ async function vueVideo(annee, id, esDemande) {
     if (!vid) return;
     vidActive = vid;
     rendreParties();
+    autoCalage();
     memo.ecrire(`video.${id}.lien`, url);
     majEtat({ lien: url });
     // Reprise : on repart de la position enregistrée pour cette vidéo, sinon du début demandé dans le lien.
@@ -930,7 +959,7 @@ async function vueVideo(annee, id, esDemande) {
       const instant = heureVersInstant($("#horloge").value);
       if (instant == null) return;
       if (mode() === "direct") majEtat({ retard: Date.now() - instant, caler: false });
-      else majDecalage(instant - tempsVideo());
+      else { majDecalage(instant - tempsVideo()); majEtat({ corriger: false }); }
       rendreMode(); afficher(true);
       return;
     }
@@ -982,6 +1011,8 @@ async function vueVideo(annee, id, esDemande) {
   let derniereSauvegarde = 0;
   minuteur = setInterval(() => {
     if (mode() === "auto" || mode() === "direct") afficher();
+    const ha = $("#horloge-attendue"), dec = decalageVideo();
+    if (ha && mode() === "auto" && dec != null) ha.textContent = heureSec(dec + tempsVideo());
     // Enregistre la position toutes les 5 s pendant la lecture (pour « Reprendre »)
     if (joueur?.getPlayerState?.() === 1 && Date.now() - derniereSauvegarde > 5000) {
       derniereSauvegarde = Date.now();
@@ -1058,6 +1089,13 @@ async function vueReglages() {
       <label>Lectures autorisées par heure <span id="r-limite">—</span> <button class="bouton" id="r-tester">Tester</button></label>
       <p class="discret">Sans jeton, GitHub n'accepte que 60 lectures par heure : le mode Direct s'arrêterait au bout de quelques minutes. Avec un jeton : 5 000.</p>
     </div>
+    <h3>Autocalage des vidéos</h3>
+    <div class="reglages">
+      <label>Clé YouTube (API) <span><input type="password" id="r-cleyt" value="${esc(memo.lire("cleYouTube", ""))}" placeholder="à coller ici" style="width:150px;text-align:left"></span></label>
+      <label>Test <span id="r-cleyt-res">—</span> <button class="bouton" id="r-cleyt-test">Tester</button></label>
+      <label>Retard de démarrage appris <span>${memo.lire("biaisYT", []).length ? `${(biaisYouTube() / 1000).toFixed(1).replace(".", ",")} s (sur ${memo.lire("biaisYT", []).length} calage${memo.lire("biaisYT", []).length > 1 ? "s" : ""})` : "pas encore"}</span></label>
+      <p class="discret">Avec cette clé, l'appli lit l'heure de début officielle de chaque direct FFSA TV et se cale toute seule. Elle affine ensuite le petit retard de démarrage à chaque correction.</p>
+    </div>
     <h3>Surveillance</h3>
     <div class="reglages">
       ${controle ? `<label>Dernier contrôle <span>${new Date(controle.quand).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })} · <b class="${controle.ok ? "ok" : "ko"}">${controle.ok ? "tout fonctionne" : "problème"}</b></span></label>
@@ -1085,6 +1123,18 @@ async function vueReglages() {
   $("#r-decal").oninput = (e) => memo.ecrire("decalageAffichage", parseFloat(e.target.value.replace(",", ".")) || 0);
   $("#r-duree").oninput = (e) => memo.ecrire("dureeResultat", Math.max(1, parseFloat(e.target.value) || 12));
   $("#r-jeton").onchange = (e) => memo.ecrire("jeton", e.target.value.trim());
+  $("#r-cleyt").onchange = (e) => memo.ecrire("cleYouTube", e.target.value.trim());
+  // Teste la clé sur un direct FFSA TV connu (Limonest 2026, Course 1)
+  $("#r-cleyt-test").onclick = async () => {
+    const cle = $("#r-cleyt").value.trim(); memo.ecrire("cleYouTube", cle);
+    const out = $("#r-cleyt-res"); out.textContent = "…";
+    try {
+      const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails&id=tlT4HtuLu7Y&key=${encodeURIComponent(cle)}`);
+      const d = await r.json();
+      const deb = d.items?.[0]?.liveStreamingDetails?.actualStartTime;
+      out.innerHTML = r.ok && deb ? `<b class="ok">OK</b> · direct lancé à ${heureSec(Date.parse(deb))}` : `<b class="ko">${esc(d.error?.message?.slice(0, 60) || "clé refusée")}</b>`;
+    } catch { out.innerHTML = `<b class="ko">pas de réseau</b>`; }
+  };
   // Teste le jeton : GitHub renvoie le nombre de lectures autorisées par heure (60 sans jeton, 5 000 avec)
   $("#r-tester").onclick = async () => {
     const j = $("#r-jeton").value.trim(); memo.ecrire("jeton", j);
@@ -1106,6 +1156,32 @@ async function vueReglages() {
     : `<span class="ok">Tu as la dernière version.</span>`;
   });
 }
+
+// ---------- Autocalage : heure de début officielle des directs YouTube ----------
+// L'API YouTube (clé gratuite, saisie dans les Réglages) donne l'heure exacte de démarrage d'un direct :
+// le 0:00 de la vidéo correspond à cette heure, à un petit retard de démarrage près (appris au fil des calages).
+async function debutDirectYouTube(vid) {
+  if (!vid) return null;
+  const cache = memo.lire("ytDebut." + vid, undefined);
+  if (cache !== undefined) return cache;
+  const cle = memo.lire("cleYouTube", "");
+  if (!cle) return null;
+  try {
+    const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails&id=${vid}&key=${encodeURIComponent(cle)}`);
+    if (!r.ok) return null;
+    const d = await r.json();
+    const debut = Date.parse(d.items?.[0]?.liveStreamingDetails?.actualStartTime || "") || null;
+    memo.ecrire("ytDebut." + vid, debut); // null = pas un direct : inutile de redemander
+    return debut;
+  } catch { return null; }
+}
+// Retard de démarrage appris : médiane des écarts constatés lors des calages (10 derniers)
+const biaisYouTube = () => { const b = [...memo.lire("biaisYT", [])].sort((x, y) => x - y); return b.length ? b[Math.floor(b.length / 2)] : 0; };
+function apprendreBiais(ecart) {
+  if (!Number.isFinite(ecart) || Math.abs(ecart) > 10 * 60000) return; // on ignore les écarts aberrants (> 10 min)
+  memo.ecrire("biaisYT", [...memo.lire("biaisYT", []), Math.round(ecart)].slice(-10));
+}
+const heureSec = (ms) => new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date(ms));
 
 // ---------- Mise à jour dans l'appli ----------
 // version.json est publié avec chaque nouvelle version ; l'appli le compare à sa propre version.

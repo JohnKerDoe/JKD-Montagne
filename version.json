@@ -1,8 +1,9 @@
 {
- "version": "1.28",
+ "version": "1.29",
  "date": "30 novembre 2026",
  "nouveautes": [
-  "Le bouton Mettre à jour installe vraiment la nouvelle version (il rechargeait l'ancienne)",
-  "Page Réglages instantanée"
+  "Autocalage : la vidéo se cale toute seule grâce à l'heure de début du direct YouTube (clé à saisir dans les Réglages)",
+  "L'appli apprend le petit retard de démarrage à chaque correction",
+  "Vérification en un appui : l'heure attendue à l'image s'affiche"
  ]
 }
