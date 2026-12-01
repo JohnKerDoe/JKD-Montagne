@@ -1,6 +1,1008 @@
 {
  "chaine": "UC3RJmzn1phGiO3hNsYNvpvQ",
  "epreuves": {
+  "2312": {
+   "4": {
+    "nom": "1ère Montée de Course",
+    "videos": [
+     {
+      "id": "2zJCKrTjbBs",
+      "titre": "#Direct : Vivez la 64ème Course de côte du Mont Dore - Chambon sur Lac. Dimanche",
+      "date": "2024-08-11T05:55:30Z",
+      "debut": 1723355730000,
+      "fin": 1723392947000,
+      "duree": 37187000
+     }
+    ]
+   },
+   "5": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "2zJCKrTjbBs",
+      "titre": "#Direct : Vivez la 64ème Course de côte du Mont Dore - Chambon sur Lac. Dimanche",
+      "date": "2024-08-11T05:55:30Z",
+      "debut": 1723355730000,
+      "fin": 1723392947000,
+      "duree": 37187000
+     }
+    ]
+   },
+   "6": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "2zJCKrTjbBs",
+      "titre": "#Direct : Vivez la 64ème Course de côte du Mont Dore - Chambon sur Lac. Dimanche",
+      "date": "2024-08-11T05:55:30Z",
+      "debut": 1723355730000,
+      "fin": 1723392947000,
+      "duree": 37187000
+     }
+    ]
+   }
+  },
+  "2354": {
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "H0jTVT26aUU",
+      "titre": "#Direct : 2ème Montée de course de la 54ème Course de Côte de Bagnols-Sabran",
+      "date": "2025-04-06T06:25:27Z",
+      "debut": 1743920727000,
+      "fin": 1743937419000,
+      "duree": 16691000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "fpbUnpROm8Y",
+      "titre": "#Direct : 3ème Montée de course de la 54ème Course de Côte de Bagnols-Sabran",
+      "date": "2025-04-06T11:40:38Z",
+      "debut": 1743939638000,
+      "fin": 1743951890000,
+      "duree": 12249000
+     }
+    ]
+   }
+  },
+  "2378": {
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "2xi4xOxlVrc",
+      "titre": "#Direct : 2ème Montée de course de la 61ème Course de Côte de La Pommeraye 2025",
+      "date": "2025-05-25T07:32:29Z",
+      "debut": 1748158349000,
+      "fin": 1748165695000,
+      "duree": 7347000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "zYTRoi7XANc",
+      "titre": "#Direct : 3ème Montée de course de la 61ème Course de Côte de La Pommeraye 2025",
+      "date": "2025-05-25T11:16:45Z",
+      "debut": 1748171805000,
+      "fin": 1748179955000,
+      "duree": 8146000
+     }
+    ]
+   },
+   "6": {
+    "nom": "4ème Montée de Course",
+    "videos": [
+     {
+      "id": "gwqp5ZDEVUw",
+      "titre": "#Direct : 4ème Montée de course de la 61ème Course de Côte de La Pommeraye 2025",
+      "date": "2025-05-25T13:57:05Z",
+      "debut": 1748181425000,
+      "fin": 1748190151000,
+      "duree": 8716000
+     }
+    ]
+   }
+  },
+  "2380": {
+   "1": {
+    "nom": "1ère Montée d'Essai",
+    "videos": [
+     {
+      "id": "jQoop4Mi6Rc",
+      "titre": "#Direct : 1ère Montée d'essai de la 40ème Course de Côte Saint-Gouëno 2025",
+      "date": "2025-05-31T07:21:41Z",
+      "debut": 1748676101000,
+      "fin": 1748686350000,
+      "duree": 10247000
+     }
+    ]
+   },
+   "2": {
+    "nom": "2ème Montée d'Essai",
+    "videos": [
+     {
+      "id": "dNQ1Ke7GEvM",
+      "titre": "#Direct : 2ème Montée d'essai de la 40ème Course de Côte Saint-Gouëno 2025",
+      "date": "2025-05-31T10:57:41Z",
+      "debut": 1748689061000,
+      "fin": 1748700066000,
+      "duree": 11006000
+     }
+    ]
+   },
+   "3": {
+    "nom": "1ère Montée de Course",
+    "videos": [
+     {
+      "id": "fIMpE78pE3k",
+      "titre": "#Direct : 1ère Montée de course de la 40ème Course de Côte Saint-Gouëno 2025",
+      "date": "2025-05-31T14:25:24Z",
+      "debut": 1748701524000,
+      "fin": 1748710289000,
+      "duree": 8764000
+     }
+    ]
+   },
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "AK0KjR44Xos",
+      "titre": "#Direct : 2ème Montée de course de la 40ème Course de Côte Saint-Gouëno 2025",
+      "date": "2025-06-01T06:29:50Z",
+      "debut": 1748759390000,
+      "fin": 1748768951000,
+      "duree": 9551000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "2JnxKMtaok4",
+      "titre": "#Direct : 3ème Montée de course de la 40ème Course de Côte Saint-Gouëno 2025",
+      "date": "2025-06-01T11:01:05Z",
+      "debut": 1748775665000,
+      "fin": 1748783741000,
+      "duree": 8071000
+     }
+    ]
+   },
+   "6": {
+    "nom": "4ème Montée de Course",
+    "videos": [
+     {
+      "id": "gCWzwFdvllI",
+      "titre": "#Direct : 4ème Montée de course de la 40ème Course de Côte Saint-Gouëno 2025",
+      "date": "2025-06-01T13:37:30Z",
+      "debut": 1748785050000,
+      "fin": 1748791035000,
+      "duree": 5987000
+     }
+    ]
+   }
+  },
+  "2394": {
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "uxhEHw7LOY8",
+      "titre": "#Direct : 2ème Montée de course de la 61ème Course de Côte de Vuillafans Echevannes",
+      "date": "2025-06-29T06:01:38Z",
+      "debut": 1751176898000,
+      "fin": 1751192062000,
+      "duree": 15160000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "94_fFpuQ-zM",
+      "titre": "#Direct : 3ème Montée de course de la 61ème Course de Côte de Vuillafans Echevannes",
+      "date": "2025-06-29T10:40:50Z",
+      "debut": 1751193650000,
+      "fin": 1751203809000,
+      "duree": 10153000
+     }
+    ]
+   },
+   "6": {
+    "nom": "4ème Montée de Course",
+    "videos": [
+     {
+      "id": "Fka1OG2M4QY",
+      "titre": "#Direct : 4ème Montée de course de la 61ème Course de Côte de Vuillafans Echevannes",
+      "date": "2025-06-29T13:51:46Z",
+      "debut": 1751205106000,
+      "fin": 1751218790000,
+      "duree": 13681000
+     }
+    ]
+   }
+  },
+  "2398": {
+   "5": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "e9DxMwmfqxA",
+      "titre": "#Direct : 2ème Montée de course de la 55ème Course de Côte de Dunières Auvergne",
+      "date": "2025-07-20T06:33:45Z",
+      "debut": 1752993225000,
+      "fin": 1753002400000,
+      "duree": 9113000
+     }
+    ]
+   },
+   "6": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "MvSXnsMn39I",
+      "titre": "#Direct : 3ème Montée de course de la 55ème Course de Côte de Dunières Auvergne",
+      "date": "2025-07-20T09:07:40Z",
+      "debut": 1753002460000,
+      "fin": 1753008703000,
+      "duree": 6181000
+     }
+    ]
+   },
+   "7": {
+    "nom": "4ème Montée de Course",
+    "videos": [
+     {
+      "id": "nc5hkdJPIJY",
+      "titre": "#Direct : 4ème Montée de course de la 55ème Course de Côte de Dunières Auvergne",
+      "date": "2025-07-20T12:02:43Z",
+      "debut": 1753012963000,
+      "fin": 1753018651000,
+      "duree": 5690000
+     }
+    ]
+   }
+  },
+  "2405": {
+   "1": {
+    "nom": "1ère Montée d'Essai",
+    "videos": [
+     {
+      "id": "j7NC5viu4Nw",
+      "titre": "#Direct : 1ère Montée d'essai de la 65ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2025-08-09T06:30:40Z",
+      "debut": 1754721040000,
+      "fin": 1754735158000,
+      "duree": 14119000
+     }
+    ]
+   },
+   "2": {
+    "nom": "2ème Montée d'Essai",
+    "videos": [
+     {
+      "id": "z-WxJQweEXQ",
+      "titre": "#Direct : 2ème Montée d'essai de la 65ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2025-08-09T10:59:59Z",
+      "debut": 1754737199000,
+      "fin": 1754751551000,
+      "duree": 14349000
+     }
+    ]
+   },
+   "3": {
+    "nom": "1ère Montée de Course",
+    "videos": [
+     {
+      "id": "9ZmdtPAINxM",
+      "titre": "#Direct : 1ère Montée de course de la 65ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2025-08-09T15:32:39Z",
+      "debut": 1754753559000,
+      "fin": 1754765500000,
+      "duree": 11934000
+     }
+    ]
+   },
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "FhcP9wNGvaw",
+      "titre": "#Direct : 2ème Montée de course de la 65ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2025-08-10T06:06:00Z",
+      "debut": 1754805960000,
+      "fin": 1754820012000,
+      "duree": 14052000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "eCkTjpe87EM",
+      "titre": "#Direct : 3ème Montée de course de la 65ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2025-08-10T10:35:51Z",
+      "debut": 1754822151000,
+      "fin": 1754834144000,
+      "duree": 11988000
+     }
+    ]
+   },
+   "6": {
+    "nom": "4ème Montée de Course",
+    "videos": [
+     {
+      "id": "eCkTjpe87EM",
+      "titre": "#Direct : 3ème Montée de course de la 65ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2025-08-10T10:35:51Z",
+      "debut": 1754822151000,
+      "fin": 1754834144000,
+      "duree": 11988000
+     },
+     {
+      "id": "cbJzBwvubmA",
+      "titre": "#Direct : 4ème Montée de course de la 65ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2025-08-10T14:26:34Z",
+      "debut": 1754835994000,
+      "fin": 1754843103000,
+      "duree": 6949000
+     }
+    ]
+   }
+  },
+  "2408": {
+   "1": {
+    "nom": "1ère Montée d'Essai",
+    "videos": [
+     {
+      "id": "JxWe-rPgrNQ",
+      "titre": "#Direct : 1ère Montée d'essai de la 69ème Course de Côte de Turckheim 3 Epis",
+      "date": "2025-08-30T06:37:03Z",
+      "debut": 1756535823000,
+      "fin": 1756548839000,
+      "duree": 13014000
+     }
+    ]
+   },
+   "2": {
+    "nom": "2ème Montée d'Essai",
+    "videos": [
+     {
+      "id": "qHj6aZ5HC3o",
+      "titre": "#Direct : 2ème Montée d'essai de la 69ème Course de Côte de Turckheim 3 Epis",
+      "date": "2025-08-30T11:25:55Z",
+      "debut": 1756553155000,
+      "fin": 1756564738000,
+      "duree": 11580000
+     }
+    ]
+   },
+   "3": {
+    "nom": "1ère Montée de Course",
+    "videos": [
+     {
+      "id": "LVwEu9qI1bY",
+      "titre": "#Direct : 1ère Montée de course de la 69ème Course de Côte de Turckheim 3 Epis",
+      "date": "2025-08-30T14:45:45Z",
+      "debut": 1756565145000,
+      "fin": 1756574820000,
+      "duree": 9671000
+     }
+    ]
+   },
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "vGjl5-CxAxE",
+      "titre": "#Direct : 2ème Montée de course de la 69ème Course de Côte de Turckheim 3 Epis",
+      "date": "2025-08-31T06:05:20Z",
+      "debut": 1756620320000,
+      "fin": 1756632087000,
+      "duree": 11766000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "ISudTJmwnBY",
+      "titre": "#Direct : 3ème Montée de course de la 69ème Course de Côte de Turckheim 3 Epis",
+      "date": "2025-08-31T11:16:19Z",
+      "debut": 1756638979000,
+      "fin": 1756647409000,
+      "duree": 8427000
+     }
+    ]
+   },
+   "6": {
+    "nom": "4ème Montée de Course",
+    "videos": [
+     {
+      "id": "FLZHQdHv57U",
+      "titre": "#Direct : 4ème Montée de course de la 69ème Course de Côte de Turckheim 3 Epis",
+      "date": "2025-08-31T13:44:13Z",
+      "debut": 1756647853000,
+      "fin": 1756657636000,
+      "duree": 9780000
+     }
+    ]
+   }
+  },
+  "2413": {
+   "1": {
+    "nom": "1ère Montée d'Essai",
+    "videos": [
+     {
+      "id": "sSglN-X2K-Y",
+      "titre": "#Direct : 1ère Montée d'essai de la 99ème Course de Côte Limonest Mont-Verdun",
+      "date": "2025-09-13T06:14:50Z",
+      "debut": 1757744090000,
+      "fin": 1757755702000,
+      "duree": 11607000
+     }
+    ]
+   },
+   "2": {
+    "nom": "2ème Montée d'Essai",
+    "videos": [
+     {
+      "id": "frHoZkeWQdc",
+      "titre": "#Direct : 2ème Montée d'essai de la 99ème Course de Côte Limonest Mont-Verdun",
+      "date": "2025-09-13T10:45:25Z",
+      "debut": 1757760325000,
+      "fin": 1757768652000,
+      "duree": 8322000
+     }
+    ]
+   },
+   "3": {
+    "nom": "1ère Montée de Course",
+    "videos": [
+     {
+      "id": "f-P8WUcXwV4",
+      "titre": "#Direct : 1ère Montée de course de la 99ème Course de Côte Limonest Mont-Verdun",
+      "date": "2025-09-13T13:26:20Z",
+      "debut": 1757769980000,
+      "fin": 1757778718000,
+      "duree": 8732000
+     }
+    ]
+   },
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "6OgEVkBYcqg",
+      "titre": "#Direct : 2ème Montée de course de la 99ème Course de Côte Limonest Mont-Verdun",
+      "date": "2025-09-14T06:22:18Z",
+      "debut": 1757830938000,
+      "fin": 1757840481000,
+      "duree": 9538000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "DIWuwbLtcxs",
+      "titre": "#Direct : 3ème Montée de course de la 99ème Course de Côte Limonest Mont-Verdun",
+      "date": "2025-09-14T09:19:35Z",
+      "debut": 1757841575000,
+      "fin": 1757849634000,
+      "duree": 8056000
+     }
+    ]
+   },
+   "6": {
+    "nom": "4ème Montée de Course",
+    "videos": [
+     {
+      "id": "huMsXu0lkpQ",
+      "titre": "#Direct : 4ème Montée de course de la 99ème Course de Côte Limonest Mont-Verdun",
+      "date": "2025-09-14T12:36:49Z",
+      "debut": 1757853409000,
+      "fin": 1757862867000,
+      "duree": 9449000
+     }
+    ]
+   }
+  },
+  "2442": {
+   "3": {
+    "nom": "1ère Montée de Course",
+    "videos": [
+     {
+      "id": "pJgmhH3Mpbw",
+      "titre": "#Direct : 1ère Montée de course de la 55ème Course de Côte de Bagnols Sabran",
+      "date": "2026-03-29T06:09:57Z",
+      "debut": 1774764597000,
+      "fin": 1774779700000,
+      "duree": 15099000
+     }
+    ]
+   },
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "ari77UI-YB0",
+      "titre": "#Direct : 2ème Montée de course de la 55ème Course de Côte de Bagnols Sabran",
+      "date": "2026-03-29T10:54:46Z",
+      "debut": 1774781686000,
+      "fin": 1774796733000,
+      "duree": 15046000
+     }
+    ]
+   }
+  },
+  "2446": {
+   "1": {
+    "nom": "1ère Montée d'Essai",
+    "videos": [
+     {
+      "id": "phJVfZjj6dI",
+      "titre": "#Direct : 1ère Montée d'essai de la 52ème Course de Côte Nationale St Jean du Gard - Col St Pierre",
+      "date": "2026-04-11T06:15:13Z",
+      "debut": 1775888113000,
+      "fin": 1775903163000,
+      "duree": 15043000
+     }
+    ]
+   },
+   "2": {
+    "nom": "2ème Montée d'Essai",
+    "videos": [
+     {
+      "id": "SY1bzjR88Kk",
+      "titre": "#Direct : 2ème Montée d'essai de la 52ème Course de Côte Nationale St Jean du Gard - Col St Pierre",
+      "date": "2026-04-11T10:50:56Z",
+      "debut": 1775904656000,
+      "fin": 1775917573000,
+      "duree": 12910000
+     }
+    ]
+   },
+   "3": {
+    "nom": "1ère Montée de Course",
+    "videos": [
+     {
+      "id": "lNV6848hT9E",
+      "titre": "#Direct : 1ère Montée de course de la 52ème Course de Côte Nationale St Jean du Gard - Col St Pierre",
+      "date": "2026-04-11T15:04:45Z",
+      "debut": 1775919885000,
+      "fin": 1775925972000,
+      "duree": 6081000
+     }
+    ]
+   },
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "-V792_3RxKU",
+      "titre": "#Direct : 2ème Montée de course de la 52ème Course de Côte Nationale St Jean du Gard - Col St Pierre",
+      "date": "2026-04-12T06:57:40Z",
+      "debut": 1775977060000,
+      "fin": 1775990750000,
+      "duree": 13687000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "oRtLRv7Xl9E",
+      "titre": "#Direct : 3ème Montée de course de la 52ème Course de Côte Nationale St Jean du Gard - Col St Pierre",
+      "date": "2026-04-12T11:53:27Z",
+      "debut": 1775994807000,
+      "fin": 1776003569000,
+      "duree": 8759000
+     }
+    ]
+   }
+  },
+  "2461": {
+   "3": {
+    "nom": "1ère Montée de Course",
+    "videos": [
+     {
+      "id": "8Gpw0Pap8T4",
+      "titre": "#Direct : 1ère Montée de course de la 54ème Course de Côte d'Abreschviller-St Quirin",
+      "date": "2026-04-26T06:03:50Z",
+      "debut": 1777183430000,
+      "fin": 1777188344000,
+      "duree": 4907000
+     },
+     {
+      "id": "q4i6b36jEqI",
+      "titre": "#Direct : 4ème Montée de course de la 54ème Course de Côte d'Abreschviller-St Quirin",
+      "date": "2026-04-26T13:39:47Z",
+      "debut": 1777210787000,
+      "fin": 1777219144000,
+      "duree": 8354000
+     }
+    ]
+   },
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "c9Wqw03qLJs",
+      "titre": "#Direct : 2ème Montée de course de la 54ème Course de Côte d'Abreschviller-St Quirin",
+      "date": "2026-04-26T07:45:39Z",
+      "debut": 1777189539000,
+      "fin": 1777197217000,
+      "duree": 7672000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "7NxuBaw4WMA",
+      "titre": "#Direct : 3ème Montée de course de la 54ème Course de Côte d'Abreschviller-St Quirin",
+      "date": "2026-04-26T11:27:59Z",
+      "debut": 1777202879000,
+      "fin": 1777210035000,
+      "duree": 7146000
+     }
+    ]
+   },
+   "6": {
+    "nom": "4ème Montée de Course",
+    "videos": [
+     {
+      "id": "q4i6b36jEqI",
+      "titre": "#Direct : 4ème Montée de course de la 54ème Course de Côte d'Abreschviller-St Quirin",
+      "date": "2026-04-26T13:39:47Z",
+      "debut": 1777210787000,
+      "fin": 1777219144000,
+      "duree": 8354000
+     }
+    ]
+   }
+  },
+  "2474": {
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "vWzki8AaK9M",
+      "titre": "#Direct : 2ème Montée de course de la 43ème Course de Côte des Teurses d'Hébécrevon/Agneaux",
+      "date": "2026-05-10T07:36:43Z",
+      "debut": 1778398603000,
+      "fin": 1778405154000,
+      "duree": 6547000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "tREmYJe240M",
+      "titre": "#Direct : 3ème Montée de course de la 43ème Course de Côte des Teurses d'Hébécrevon/Agneaux",
+      "date": "2026-05-10T11:30:24Z",
+      "debut": 1778412624000,
+      "fin": 1778418603000,
+      "duree": 5971000
+     }
+    ]
+   },
+   "6": {
+    "nom": "4ème Montée de Course",
+    "videos": [
+     {
+      "id": "9TlyLdWTsE0",
+      "titre": "#Direct : 4ème Montée de course de la 43ème Course de Côte des Teurses d'Hébécrevon/Agneaux",
+      "date": "2026-05-10T13:42:42Z",
+      "debut": 1778420562000,
+      "fin": 1778423315000,
+      "duree": 2750000
+     }
+    ]
+   }
+  },
+  "2477": {
+   "1": {
+    "nom": "1ère Montée d'Essai",
+    "videos": [
+     {
+      "id": "BjAEq_pHJuA",
+      "titre": "#Direct : 1ère Montée d'essai de la 41ème Course de Côte Saint-Gouëno",
+      "date": "2026-05-30T07:07:04Z",
+      "debut": 1780124824000,
+      "fin": 1780137298000,
+      "duree": 12468000
+     }
+    ]
+   },
+   "2": {
+    "nom": "2ème Montée d'Essai",
+    "videos": [
+     {
+      "id": "0Hce6ciHbW0",
+      "titre": "#Direct : 2ème Montée d'essai de la 41ème Course de Côte Saint-Gouëno",
+      "date": "2026-05-30T11:11:17Z",
+      "debut": 1780139477000,
+      "fin": 1780148591000,
+      "duree": 9109000
+     }
+    ]
+   },
+   "4": {
+    "nom": "1ère Montée de Course",
+    "videos": [
+     {
+      "id": "9KeGrvapZ6Q",
+      "titre": "#Direct : 1ère Montée de course de la 41ème Course de Côte Saint-Gouëno",
+      "date": "2026-05-30T13:57:03Z",
+      "debut": 1780149423000,
+      "fin": 1780159497000,
+      "duree": 10078000
+     }
+    ]
+   },
+   "5": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "kHP6R2NBoPM",
+      "titre": "#Direct : 2ème Montée de course de la 41ème Course de Côte Saint-Gouëno",
+      "date": "2026-05-31T06:35:05Z",
+      "debut": 1780209305000,
+      "fin": 1780217955000,
+      "duree": 8646000
+     }
+    ]
+   },
+   "6": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "LZH-F-l5dxs",
+      "titre": "#Direct : 3ème Montée de course de la 41ème Course de Côte Saint-Gouëno",
+      "date": "2026-05-31T09:13:53Z",
+      "debut": 1780218833000,
+      "fin": 1780219863000,
+      "duree": 1022000
+     },
+     {
+      "id": "oshEojZ8K44",
+      "titre": "#Direct : 3ème Montée de course de la 41ème Course de Côte Saint-Gouëno",
+      "date": "2026-05-31T10:49:27Z",
+      "debut": 1780224567000,
+      "fin": 1780237131000,
+      "duree": 12564000
+     }
+    ]
+   },
+   "7": {
+    "nom": "4ème Montée de Course",
+    "videos": [
+     {
+      "id": "WK0DwrLl7wI",
+      "titre": "#Direct : 4ème Montée de course de la 41ème Course de Côte Saint-Gouëno",
+      "date": "2026-05-31T14:30:04Z",
+      "debut": 1780237804000,
+      "fin": 1780246195000,
+      "duree": 8394000
+     }
+    ]
+   }
+  },
+  "2483": {
+   "1": {
+    "nom": "1ère montée d'essai : Mécano Services FC",
+    "videos": [
+     {
+      "id": "eYDvzOp2Td0",
+      "titre": "#Direct : 1ère Montée d'essai de la 62ème Course de Côte de Vuillafans Echevannes 2026",
+      "date": "2026-07-04T05:59:18Z",
+      "debut": 1783144758000,
+      "fin": 1783157876000,
+      "duree": 12963000
+     }
+    ]
+   },
+   "2": {
+    "nom": "2ème montée d'essai : AD Colard",
+    "videos": [
+     {
+      "id": "0c7O0nDRLLs",
+      "titre": "#Direct : 2ème Montée d'essai de la 62ème Course de Côte de Vuillafans Echevannes 2026",
+      "date": "2026-07-04T10:07:53Z",
+      "debut": 1783159673000,
+      "fin": 1783169709000,
+      "duree": 10033000
+     }
+    ]
+   },
+   "3": {
+    "nom": "1ère Montée de Course : Pernot Automobiles",
+    "videos": [
+     {
+      "id": "bfb24NrVM_Q",
+      "titre": "#Direct : 1ère Montée de course de la 62ème Course de Côte de Vuillafans Echevannes 2026",
+      "date": "2026-07-04T13:17:26Z",
+      "debut": 1783171046000,
+      "fin": 1783180671000,
+      "duree": 9632000
+     }
+    ]
+   },
+   "4": {
+    "nom": "2ème Montée de Course : Groupe Bertrand",
+    "videos": [
+     {
+      "id": "7omAPQW53Ew",
+      "titre": "#Direct : 2ème Montée de course de la 62ème Course de Côte de Vuillafans Echevannes 2026",
+      "date": "2026-07-05T05:57:18Z",
+      "debut": 1783231038000,
+      "fin": 1783243798000,
+      "duree": 12752000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course : Automobiles Mougin",
+    "videos": [
+     {
+      "id": "63WwnsjIsTI",
+      "titre": "#Direct : 3ème Montée de course de la 62ème Course de Côte de Vuillafans Echevannes 2026",
+      "date": "2026-07-05T09:54:24Z",
+      "debut": 1783245264000,
+      "fin": 1783256480000,
+      "duree": 11206000
+     }
+    ]
+   }
+  },
+  "2497": {
+   "1": {
+    "nom": "1ère Montée d'Essai",
+    "videos": [
+     {
+      "id": "_7-ZxcJEhVE",
+      "titre": "#Direct : 1ère Montée d'essai de la 66ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2026-08-08T06:19:24Z",
+      "debut": 1786169964000,
+      "fin": 1786184643000,
+      "duree": 14676000
+     }
+    ]
+   },
+   "2": {
+    "nom": "2ème Montée d'Essai",
+    "videos": [
+     {
+      "id": "usFRdtmqQko",
+      "titre": "#Direct : 2ème Montée d'essai de la 66ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2026-08-08T11:01:59Z",
+      "debut": 1786186919000,
+      "fin": 1786204074000,
+      "duree": 17151000
+     }
+    ]
+   },
+   "3": {
+    "nom": "1ère Montée de Course",
+    "videos": [
+     {
+      "id": "A2WeqdSDDTo",
+      "titre": "#Direct : 1ère Montée de course de la 66ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2026-08-08T16:10:59Z",
+      "debut": 1786205459000,
+      "fin": 1786214564000,
+      "duree": 9096000
+     },
+     {
+      "id": "3BOGeXGWbWY",
+      "titre": "#Direct : 1ère Montée de course de la 66ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2026-08-09T05:59:18Z",
+      "debut": 1786255158000,
+      "fin": 1786262039000,
+      "duree": 6877000
+     }
+    ]
+   },
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "Jk4lkABprEE",
+      "titre": "#Direct : 2ème Montée de course de la 66ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2026-08-09T08:14:19Z",
+      "debut": 1786263259000,
+      "fin": 1786276809000,
+      "duree": 13541000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "gY4eR5ZP2Rc",
+      "titre": "#Direct : 3ème Montée de course de la 66ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
+      "date": "2026-08-09T12:34:11Z",
+      "debut": 1786278851000,
+      "fin": 1786289148000,
+      "duree": 10289000
+     }
+    ]
+   }
+  },
+  "2499": {
+   "1": {
+    "nom": "1ère Montée d'Essai",
+    "videos": [
+     {
+      "id": "vnzdBavNDPc",
+      "titre": "#Direct : 1ère Montée d'essai de la 70ème Course de Côte de Turckheim 3 Epis",
+      "date": "2026-08-29T06:45:34Z",
+      "debut": 1787985934000,
+      "fin": 1788002933000,
+      "duree": 16997000
+     }
+    ]
+   },
+   "2": {
+    "nom": "2ème Montée d'Essai",
+    "videos": [
+     {
+      "id": "P2MQuy5qB0w",
+      "titre": "#Direct : 2ème Montée d'essai de la 70ème Course de Côte de Turckheim 3 Epis",
+      "date": "2026-08-29T11:35:47Z",
+      "debut": 1788003347000,
+      "fin": 1788015072000,
+      "duree": 11719000
+     }
+    ]
+   },
+   "3": {
+    "nom": "1ère Montée de Course",
+    "videos": [
+     {
+      "id": "4Pjwze-5e4w",
+      "titre": "#Direct : 1ère Montée de Course de la 70ème Course de Côte de Turckheim 3 Epis",
+      "date": "2026-08-30T06:33:17Z",
+      "debut": 1788071597000,
+      "fin": 1788086715000,
+      "duree": 15110000
+     }
+    ]
+   },
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "ybglrag_UfA",
+      "titre": "#Direct : 2ème Montée de Course de la 70ème Course de Côte de Turckheim 3 Epis",
+      "date": "2026-08-30T10:47:23Z",
+      "debut": 1788086843000,
+      "fin": 1788107448000,
+      "duree": 20604000
+     }
+    ]
+   }
+  },
   "2504": {
    "1": {
     "nom": "1ère Montée d'Essai",
@@ -8,7 +1010,10 @@
      {
       "id": "Xb_cPnrM7tI",
       "titre": "#Direct : 1ère Montée d'essai de la 100ème Course de Côte Limonest-Mont Verdun",
-      "date": "2026-09-12T11:10:30+00:00"
+      "date": "2026-09-12T06:57:27Z",
+      "debut": 1789196247000,
+      "fin": 1789208323000,
+      "duree": 12075000
      }
     ]
    },
@@ -18,7 +1023,10 @@
      {
       "id": "cIXnMOaLYbk",
       "titre": "#Direct : 2ème Montée d'essai de la 100ème Course de Côte Limonest-Mont Verdun",
-      "date": "2026-09-12T14:38:58+00:00"
+      "date": "2026-09-12T10:55:07Z",
+      "debut": 1789210507000,
+      "fin": 1789221249000,
+      "duree": 10740000
      }
     ]
    },
@@ -28,7 +1036,10 @@
      {
       "id": "tlT4HtuLu7Y",
       "titre": "#Direct : 1ère Montée de Course de la 100ème Course de Côte Limonest-Mont Verdun",
-      "date": "2026-09-12T19:21:56+00:00"
+      "date": "2026-09-12T14:10:43Z",
+      "debut": 1789222243000,
+      "fin": 1789232675000,
+      "duree": 10428000
      }
     ]
    },
@@ -38,7 +1049,10 @@
      {
       "id": "TmvDzk96yOQ",
       "titre": "#Direct : 2ème Montée de Course de la 100ème Course de Côte Limonest - Mont Verdun",
-      "date": "2026-09-13T10:18:44+00:00"
+      "date": "2026-09-13T06:59:13Z",
+      "debut": 1789282753000,
+      "fin": 1789290751000,
+      "duree": 7989000
      }
     ]
    },
@@ -48,7 +1062,10 @@
      {
       "id": "U_WTfPcBVtE",
       "titre": "#Direct : 3ème Montée de Course de la 100ème Course de Côte Limonest - Mont Verdun",
-      "date": "2026-09-13T12:51:45+00:00"
+      "date": "2026-09-13T09:29:18Z",
+      "debut": 1789291758000,
+      "fin": 1789302698000,
+      "duree": 10935000
      }
     ]
    },
@@ -58,7 +1075,10 @@
      {
       "id": "CXmGik1hMCg",
       "titre": "#Direct : 4ème Montée de Course de la 100ème Course de Côte Limonest - Mont Verdun",
-      "date": "2026-09-13T16:54:39+00:00"
+      "date": "2026-09-13T13:05:27Z",
+      "debut": 1789304727000,
+      "fin": 1789313826000,
+      "duree": 9096000
      }
     ]
    }
