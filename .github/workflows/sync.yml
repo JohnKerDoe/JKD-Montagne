@@ -30,6 +30,8 @@ jobs:
           if [ -n "${{ inputs.epreuve }}" ]; then node scripts/sync.mjs --epreuve ${{ inputs.epreuve }}
           else node scripts/sync.mjs ${{ inputs.annees }}; fi
       - name: Vidéos FFSA TV
+        env:
+          YT_CLE: ${{ secrets.YT_CLE }}
         run: node scripts/videos.mjs || true
       - name: Enregistrer
         run: |

@@ -34,45 +34,100 @@ async function videosRecentes() {
   return { idChaine: ID_CHAINE, videos: [...vues.values()] };
 }
 
-// Toutes les épreuves connues (calendriers + épreuves suivies hors championnat)
+// Toutes les vidéos de la chaîne : API YouTube Data v3 (clé dans le secret YT_CLE du dépôt).
+// Liste « uploads » de la chaîne (50 par page), puis détails par paquets de 50 : début/fin du direct et durée.
+const dureeIso = (x) => { const m = (x || "").match(/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/); return m ? (((+m[1] || 0) * 24 + (+m[2] || 0)) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0)) * 1000 : null; };
+async function api(chemin, params) {
+  const u = new URL("https://www.googleapis.com/youtube/v3/" + chemin);
+  for (const [k, v] of Object.entries({ ...params, key: process.env.YT_CLE })) u.searchParams.set(k, v);
+  const r = await fetch(u);
+  if (!r.ok) throw new Error(`API YouTube ${chemin} → HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
+  return r.json();
+}
+async function toutesLesVideos() {
+  const ids = [];
+  let page = "";
+  for (let i = 0; i < 60; i++) {
+    const d = await api("playlistItems", { part: "contentDetails", playlistId: "UU" + ID_CHAINE.slice(2), maxResults: 50, ...(page ? { pageToken: page } : {}) });
+    ids.push(...d.items.map((x) => x.contentDetails.videoId));
+    page = d.nextPageToken; if (!page) break;
+  }
+  const videos = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    const d = await api("videos", { part: "snippet,liveStreamingDetails,contentDetails", id: ids.slice(i, i + 50).join(",") });
+    for (const it of d.items) {
+      const l = it.liveStreamingDetails || {};
+      videos.push({ id: it.id, titre: it.snippet.title, date: l.actualStartTime || it.snippet.publishedAt,
+        debut: Date.parse(l.actualStartTime || "") || null, fin: Date.parse(l.actualEndTime || "") || null, duree: dureeIso(it.contentDetails?.duration) });
+    }
+  }
+  return { idChaine: ID_CHAINE, videos };
+}
+
+// Toutes les épreuves connues (calendriers + épreuves suivies hors championnat), avec leurs heures de passage
 function epreuves() {
   const liste = [];
   for (const an of fs.readdirSync(DATA).filter((d) => /^\d{4}$/.test(d))) {
     for (const f of fs.readdirSync(path.join(DATA, an)).filter((f) => /^\d+\.json$/.test(f))) {
       const ep = lireJson(path.join(DATA, an, f), null);
-      if (ep?.titre && ep.montees?.length) liste.push(ep);
+      if (!ep?.titre || !ep.montees?.length) continue;
+      const chrono = lireJson(path.join(DATA, an, f.replace(".json", "-chrono.json")), null);
+      // fenêtre de chaque montée : premier départ → dernière arrivée
+      ep.fenetres = Object.values(chrono?.montees || {}).map((m) => {
+        const ps = (m.passages || []).filter((p) => p.heure);
+        return ps.length ? { es: m.es, nom: m.nom, a: Math.min(...ps.map((p) => p.depart ?? p.heure - (p.t || 0))), b: Math.max(...ps.map((p) => p.heure)), heures: ps.map((p) => p.heure) } : null;
+      }).filter(Boolean);
+      liste.push(ep);
     }
   }
   return liste;
 }
 
+// 1) Par l'heure (le plus sûr) : un direct est rattaché à toute montée dont au moins 3 arrivées tombent
+//    pendant le direct. Un direct de toute la journée peut ainsi servir à plusieurs montées.
+// 2) Sinon par le titre : titre complet de l'épreuve (avec n° d'édition) + nom de la montée.
 function associer(video, eps) {
+  if (video.debut) {
+    const fin = video.fin || (video.duree ? video.debut + video.duree : null);
+    if (fin) {
+      const res = [];
+      for (const ep of eps) for (const f of ep.fenetres) {
+        if (f.heures.filter((h) => h >= video.debut && h <= fin).length < 3) continue;
+        const montee = ep.montees.find((m) => m.es === f.es) || ep.montees.find((m) => norm(m.nom) === norm(f.nom));
+        if (montee) res.push({ ep, montee });
+      }
+      if (res.length) return res;
+    }
+  }
   const t = norm(video.titre);
-  // l'épreuve dont le titre complet (avec le n° d'édition, propre à chaque année) est dans le titre de la vidéo
   const ep = eps.filter((e) => t.includes(norm(e.titre))).sort((a, b) => norm(b.titre).length - norm(a.titre).length)[0];
-  if (!ep) return null;
+  if (!ep) return [];
   const montee = ep.montees.find((m) => t.includes(norm(m.nom)));
-  return montee ? { ep, montee } : null;
+  return montee ? [{ ep, montee }] : [];
 }
 
 const base = lireJson(FICHIER, { chaine: null, epreuves: {} });
-const { idChaine, videos } = await videosRecentes();
-console.log(`Chaîne ${idChaine || "?"} : ${videos.length} vidéos lues`);
+const { idChaine, videos } = process.env.YT_CLE ? await toutesLesVideos() : await videosRecentes();
+console.log(`Chaîne ${idChaine || "?"} : ${videos.length} vidéos lues (${process.env.YT_CLE ? "API" : "RSS"})`);
 const eps = epreuves();
-let ajouts = 0;
+let ajouts = 0, sans = 0;
 for (const v of videos) {
-  const a = associer(v, eps);
-  if (!a) continue;
-  const parEp = (base.epreuves[a.ep.id] ||= {});
-  // Une montée peut avoir plusieurs vidéos (direct relancé après une longue interruption) : on les garde toutes.
-  const entree = (parEp[a.montee.es] ||= { nom: a.montee.nom, videos: [] });
-  if (entree.id) { entree.videos = [{ id: entree.id, titre: entree.titre, date: entree.date }]; delete entree.id; delete entree.titre; delete entree.date; }
-  if (entree.videos.some((x) => x.id === v.id)) continue;
-  entree.videos.push({ id: v.id, titre: v.titre, date: v.date });
-  entree.videos.sort((x, y) => (x.date || "").localeCompare(y.date || ""));
-  ajouts++;
-  console.log(`  ✓ ${a.ep.titre} · ${a.montee.court} → ${v.id}`);
+  const as = associer(v, eps);
+  if (!as.length) { sans++; continue; }
+  for (const a of as) {
+    const parEp = (base.epreuves[a.ep.id] ||= {});
+    // Une montée peut avoir plusieurs vidéos (direct relancé après une longue interruption) : on les garde toutes.
+    const entree = (parEp[a.montee.es] ||= { nom: a.montee.nom, videos: [] });
+    if (entree.id) { entree.videos = [{ id: entree.id, titre: entree.titre, date: entree.date }]; delete entree.id; delete entree.titre; delete entree.date; }
+    const fiche = { id: v.id, titre: v.titre, date: v.date, ...(v.debut ? { debut: v.debut, fin: v.fin, duree: v.duree } : {}) };
+    const k = entree.videos.findIndex((x) => x.id === v.id);
+    if (k >= 0) { entree.videos[k] = { ...entree.videos[k], ...fiche }; continue; }
+    entree.videos.push(fiche);
+    entree.videos.sort((x, y) => (x.date || "").localeCompare(y.date || ""));
+    ajouts++;
+    console.log(`  ✓ ${a.ep.titre} · ${a.montee.court} → ${v.id}  « ${v.titre} »`);
+  }
 }
 if (idChaine) base.chaine = idChaine;
 fs.writeFileSync(FICHIER, JSON.stringify(base, null, 1));
-console.log(`${ajouts} vidéo(s) associée(s)`);
+console.log(`${ajouts} vidéo(s) associée(s), ${sans} sans montée trouvée`);

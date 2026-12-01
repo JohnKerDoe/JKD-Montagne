@@ -1,0 +1,29 @@
+name: Vidéos FFSA TV
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: donnees
+  cancel-in-progress: false
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Toutes les vidéos de la chaîne
+        env:
+          YT_CLE: ${{ secrets.YT_CLE }}
+        run: node scripts/videos.mjs
+      - name: Enregistrer
+        run: |
+          git config user.name "jkd-montagne-bot"
+          git config user.email "actions@github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Vidéos FFSA TV"
+          git push -q || (git pull -q --rebase -X theirs && git push -q)

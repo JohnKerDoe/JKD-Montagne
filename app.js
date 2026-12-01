@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.33";
+const VERSION_APP = "1.34";
 const DATE_VERSION = "30 novembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -381,6 +381,9 @@ async function vueVideo(annee, id, esDemande) {
     // Calage automatique fait avec l'ancienne version (sans contrôle de coupure) : on le refait.
     const st0 = etatMontee();
     if (vid && st0.autos?.[vid] && memo.lire("ytInfo." + vid, undefined) === undefined) majEtat({ points: { ...(st0.points || {}), [vid]: [] }, decalages: { ...(st0.decalages || {}), [vid]: null }, confirmes: { ...(st0.confirmes || {}), [vid]: false } });
+    // Début/fin du direct déjà relevés par GitHub (videos.json) : pas besoin de clé YouTube.
+    const vf = videosAuto().find((v) => v.id === vid);
+    if (vf?.debut && !memo.lire("ytInfo." + vid, null)) memo.ecrire("ytInfo." + vid, { debut: vf.debut, fin: vf.fin ?? null, duree: vf.duree ?? null, fiable: !vf.fin || !vf.duree || Math.abs(vf.fin - vf.debut - vf.duree) < 90000 });
     if (!vid || decalageVideo() != null || !passagesDates().length) return;
     const yt = await debutDirectYouTube(vid);
     if (!yt || vid !== vidActive || decalageVideo() != null) return;
@@ -983,7 +986,12 @@ async function vueVideo(annee, id, esDemande) {
     majEtat({ lien: url });
     // Reprise : on repart de la position enregistrée pour cette vidéo, sinon du début demandé dans le lien.
     const st = etatMontee();
-    const depart = st.posVid === vid && st.pos > 5 ? Math.floor(st.pos) : debutYoutube(url);
+    // Long direct (toute la journée) : on démarre 1 min avant le premier départ de la montée.
+    const vf = videosAuto().find((v) => v.id === vid), ps = passagesDates();
+    const debutDirect = vf?.debut ? (vf.fin && vf.duree && Math.abs(vf.fin - vf.debut - vf.duree) >= 90000 ? vf.fin - vf.duree : vf.debut) : null;
+    const premier = ps.length ? Math.min(...ps.map((p) => p.depart ?? p.heure - (p.t || 0))) : null;
+    const auto = debutDirect && premier && premier - debutDirect > 180000 ? Math.floor((premier - debutDirect) / 1000 - 60) : 0;
+    const depart = st.posVid === vid && st.pos > 5 ? Math.floor(st.pos) : debutYoutube(url) || auto;
     const YT = await chargerApiYoutube();
     if (joueur && joueur.loadVideoById) {
       if (joueur.getVideoData?.().video_id !== vid) joueur.cueVideoById({ videoId: vid, startSeconds: depart });
