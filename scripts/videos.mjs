@@ -83,30 +83,62 @@ function epreuves() {
   return liste;
 }
 
-// 1) Par l'heure (le plus sûr) : un direct est rattaché à toute montée dont au moins 3 arrivées tombent
-//    pendant le direct. Un direct de toute la journée peut ainsi servir à plusieurs montées.
-// 2) Sinon par le titre : titre complet de l'épreuve (avec n° d'édition) + nom de la montée.
+// Titre de la vidéo ↔ épreuve : même n° d'édition et au moins un nom de lieu en commun
+// (« 51ème Course de Côte de St-Jean-du-Gard - Col St-Pierre » ↔ « 51èmeCourse de Côte Internationale St Jean du Gard… »).
+const VIDES = new Set("course courses cote cotes de la le les du des en et sur nationale internationale pea montagne direct vivez finale montee essai essais samedi dimanche".split(" "));
+const edition = (s) => +((norm(s).match(/(\d{1,3}) ?(?:eme|e) ?course/) || [])[1] || 0);
+const lieux = (s) => new Set(norm(s).replace(/\d+ ?(?:eme|ere|er|e)(?=\s|course|$)/g, " ").replace(/course/g, " course ").split(" ").filter((w) => w.length >= 4 && !VIDES.has(w) && !/^\d+$/.test(w)));
+const typeM = (m) => (/course/i.test(m.court) ? "C" : /essai/i.test(m.court) ? "E" : "?");
+const numM = (m) => +((m.court.match(/\d+/) || [0])[0]);
+function epreuveDuTitre(video, eps) {
+  const ed = edition(video.titre); if (!ed) return null;
+  const lv = lieux(video.titre), quand = Date.parse(video.date || "") || 0;
+  return eps.filter((e) => edition(e.titre) === ed && [...lieux(e.titre)].some((w) => lv.has(w)))
+    .sort((a, b) => Math.abs(Date.parse(a.debut) - quand) - Math.abs(Date.parse(b.debut) - quand))[0] || null;
+}
+function monteeDuTitre(video, ep) {
+  const m = norm(video.titre).match(/(\d) ?(?:ere|eme|er|e)? montee d(?:e)? ?(essai|course)/);
+  if (!m) return null;
+  return ep.montees.find((x) => typeM(x) === (m[2] === "course" ? "C" : "E") && numM(x) === +m[1]) || null;
+}
+const dansDirect = (f, video, decal = 0) => {
+  const fin = video.fin || (video.duree ? video.debut + video.duree : null);
+  return fin ? f.heures.filter((h) => h + decal >= video.debut && h + decal <= fin).length : 0;
+};
+
+// 1) Par le titre (épreuve + n° et type de montée).
+// 2) Sinon par l'heure : un direct sans montée dans le titre (« Vivez la … Dimanche ») est rattaché à toute
+//    montée dont au moins 3 arrivées tombent pendant le direct.
+// Si le titre désigne une montée dont les heures enregistrées tombent un jour à côté du direct, le programme
+// PatrickSoft s'était trompé de jour : on corrige les heures de la montée (voir corrections).
+const corrections = [], alignees = new Set(); // alignees : épreuves dont au moins une montée colle à son direct
 function associer(video, eps) {
-  if (video.debut) {
-    const fin = video.fin || (video.duree ? video.debut + video.duree : null);
-    if (fin) {
-      const res = [];
-      for (const ep of eps) for (const f of ep.fenetres) {
-        if (f.heures.filter((h) => h >= video.debut && h <= fin).length < 3) continue;
-        const montee = ep.montees.find((m) => m.es === f.es) || ep.montees.find((m) => norm(m.nom) === norm(f.nom));
-        if (montee) res.push({ ep, montee });
+  const ep = epreuveDuTitre(video, eps);
+  if (ep) {
+    const montee = monteeDuTitre(video, ep);
+    if (montee) {
+      const f = ep.fenetres.find((x) => x.es === montee.es);
+      if (f && video.debut && dansDirect(f, video) >= 3) alignees.add(ep.id);
+      if (f && video.debut && dansDirect(f, video) < 3) {
+        for (const d of [-864e5, 864e5]) if (dansDirect(f, video, d) >= Math.max(3, f.heures.length / 2)) { corrections.push({ ep, es: montee.es, decal: d }); break; }
       }
-      if (res.length) return res;
+      return [{ ep, montee }];
     }
   }
-  const t = norm(video.titre);
-  const ep = eps.filter((e) => t.includes(norm(e.titre))).sort((a, b) => norm(b.titre).length - norm(a.titre).length)[0];
-  if (!ep) return [];
-  const montee = ep.montees.find((m) => t.includes(norm(m.nom)));
-  return montee ? [{ ep, montee }] : [];
+  if (video.debut) {
+    const res = [];
+    for (const e of ep ? [ep] : eps) for (const f of e.fenetres) {
+      if (dansDirect(f, video) < 3) continue;
+      const montee = e.montees.find((m) => m.es === f.es) || e.montees.find((m) => norm(m.nom) === norm(f.nom));
+      if (montee) res.push({ ep: e, montee });
+    }
+    return res;
+  }
+  return [];
 }
 
-const base = lireJson(FICHIER, { chaine: null, epreuves: {} });
+// Avec l'API on relit toute la chaîne : on repart de zéro (corrige d'éventuels anciens rattachements).
+const base = process.env.YT_CLE ? { chaine: null, epreuves: {} } : lireJson(FICHIER, { chaine: null, epreuves: {} });
 const { idChaine, videos } = process.env.YT_CLE ? await toutesLesVideos() : await videosRecentes();
 console.log(`Chaîne ${idChaine || "?"} : ${videos.length} vidéos lues (${process.env.YT_CLE ? "API" : "RSS"})`);
 const eps = epreuves();
@@ -130,4 +162,22 @@ for (const v of videos) {
 }
 if (idChaine) base.chaine = idChaine;
 fs.writeFileSync(FICHIER, JSON.stringify(base, null, 1));
+// Corrections de jour : on décale les heures de la montée dans le fichier chrono.
+// Si aucune montée de l'épreuve ne colle à son direct, tout le programme est décalé : on décale toutes ses montées.
+const vues = new Set();
+for (const c of [...corrections]) {
+  if (alignees.has(c.ep.id)) continue;
+  for (const f of c.ep.fenetres) if (!corrections.some((x) => x.ep.id === c.ep.id && x.es === f.es)) corrections.push({ ep: c.ep, es: f.es, decal: c.decal });
+}
+for (const c of corrections) {
+  const k = c.ep.id + "/" + c.es; if (vues.has(k)) continue; vues.add(k);
+  const fichier = path.join(DATA, c.ep.debut.slice(0, 4), `${c.ep.id}-chrono.json`);
+  const ch = lireJson(fichier, null); if (!ch) continue;
+  const m = Object.values(ch.montees).find((x) => x.es === c.es); if (!m) continue;
+  for (const p of m.passages) { if (p.heure) p.heure += c.decal; if (p.depart) p.depart += c.decal; }
+  if (m.jour) m.jour = new Date(Date.parse(m.jour + "T12:00:00Z") + c.decal).toISOString().slice(0, 10);
+  m.corrige = (m.corrige || 0) + c.decal / 864e5;
+  fs.writeFileSync(fichier, JSON.stringify(ch, null, 1));
+  console.log(`  ↻ ${c.ep.titre} · es ${c.es} : heures décalées de ${c.decal > 0 ? "+" : "−"}1 jour (d'après le direct YouTube)`);
+}
 console.log(`${ajouts} vidéo(s) associée(s), ${sans} sans montée trouvée`);
