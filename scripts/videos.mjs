@@ -113,7 +113,7 @@ const eps = epreuves();
 let ajouts = 0, sans = 0;
 for (const v of videos) {
   const as = associer(v, eps);
-  if (!as.length) { sans++; continue; }
+  if (!as.length) { sans++; if (process.env.YT_CLE) console.log(`  · sans montée : ${v.id} ${v.date || ""} ${v.debut ? "direct" : ""} « ${v.titre} »`); continue; }
   for (const a of as) {
     const parEp = (base.epreuves[a.ep.id] ||= {});
     // Une montée peut avoir plusieurs vidéos (direct relancé après une longue interruption) : on les garde toutes.
