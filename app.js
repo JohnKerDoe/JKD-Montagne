@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.36";
+const VERSION_APP = "1.37";
 const DATE_VERSION = "30 novembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -324,9 +324,9 @@ async function vueVideo(annee, id, esDemande) {
         ${enCours ? `<button data-mode="direct">Direct</button>` : ""}<button data-mode="auto">Synchro vidéo</button><button data-mode="bouton">Bouton</button><button data-mode="tout">Tout voir</button>
       </div></div>
       <div class="reglages">
-        <label>Décalage de l'affichage <span><input type="number" id="reg-decal" step="0.5" inputmode="decimal" value="${memo.lire("decalageAffichage", 0)}"> s</span></label>
-        <label>Durée du bandeau d'arrivée <span><input type="number" id="reg-duree" min="1" step="1" inputmode="numeric" value="${memo.lire("dureeResultat", 12)}"> s</span></label>
-        <p class="discret">Décalage positif : les temps s'affichent plus tard ; négatif : plus tôt.</p>
+        <label>Décalage de l'affichage <span><input type="number" id="reg-decal" step="0.5" inputmode="decimal"> s</span></label>
+        <label>Durée du bandeau d'arrivée <span><input type="number" id="reg-duree" min="1" step="1" inputmode="numeric"> s</span></label>
+        <p class="discret">Propres à cette montée. Décalage positif : les temps s'affichent plus tard ; négatif : plus tôt.</p>
       </div>
       <div id="zone-mode"></div>
       <div id="zone-filtres"></div>
@@ -334,12 +334,17 @@ async function vueVideo(annee, id, esDemande) {
     </div></div>`;
   const ecran = $("#ecran");
 
-  // --- réglages de l'incrustation (communs à toutes les courses) ---
-  const decalUtil = () => (parseFloat(memo.lire("decalageAffichage", 0)) || 0) * 1000;
-  const dureeResultat = () => Math.max(1, parseFloat(memo.lire("dureeResultat", 12)) || 12) * 1000;
+  // --- réglages de l'incrustation : propres à chaque montée. Une montée jamais réglée reprend le dernier
+  // réglage fait sur cette épreuve, sinon les valeurs par défaut des Réglages.
+  const regEpreuve = () => memo.lire("regEp." + id, {});
+  const valDecal = () => etatMontee().decalAff ?? regEpreuve().decal ?? memo.lire("decalageAffichage", 0);
+  const valDuree = () => etatMontee().dureeRes ?? regEpreuve().duree ?? memo.lire("dureeResultat", 12);
+  const decalUtil = () => (parseFloat(valDecal()) || 0) * 1000;
+  const dureeResultat = () => Math.max(1, parseFloat(valDuree()) || 12) * 1000;
+  const majChampsReglages = () => { $("#reg-decal").value = valDecal(); $("#reg-duree").value = valDuree(); };
   ecran.addEventListener("input", (ev) => {
-    if (ev.target.id === "reg-decal") { memo.ecrire("decalageAffichage", parseFloat(ev.target.value.replace(",", ".")) || 0); afficher(true); }
-    if (ev.target.id === "reg-duree") memo.ecrire("dureeResultat", Math.max(1, parseFloat(ev.target.value) || 12));
+    if (ev.target.id === "reg-decal") { const v = parseFloat(ev.target.value.replace(",", ".")) || 0; majEtat({ decalAff: v }); memo.ecrire("regEp." + id, { ...regEpreuve(), decal: v }); afficher(true); }
+    if (ev.target.id === "reg-duree") { const v = Math.max(1, parseFloat(ev.target.value) || 12); majEtat({ dureeRes: v }); memo.ecrire("regEp." + id, { ...regEpreuve(), duree: v }); }
   });
 
   // --- vidéo active : une montée peut être en plusieurs parties (direct relancé), chacune a son propre calage ---
@@ -1015,6 +1020,7 @@ async function vueVideo(annee, id, esDemande) {
     z.innerHTML = vs.length > 1 ? `<span class="discret">Direct en ${vs.length} parties :</span>${vs.map((v, i) => `<button class="${v.id === vidActive ? "on" : ""}" data-partie="${v.id}">Partie ${i + 1}</button>`).join("")}` : "";
   }
   function choisirMontee() {
+    majChampsReglages();
     vue.querySelectorAll(".puces button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.es === es)));
     // Vidéo : lien collé pour cette montée, sinon vidéo FFSA TV trouvée automatiquement, sinon dernier lien de l'épreuve.
     const auto = videosAuto();
@@ -1175,11 +1181,11 @@ async function vueReglages() {
   const jeton = memo.lire("jeton", "");
   vue.innerHTML = `
     <h2>Réglages</h2>
-    <h3>Incrustation sur la vidéo</h3>
+    <h3>Incrustation sur la vidéo (par défaut)</h3>
     <div class="reglages">
       <label>Décalage de l'affichage <span><input type="number" id="r-decal" step="0.5" inputmode="decimal" value="${memo.lire("decalageAffichage", 0)}"> s</span></label>
       <label>Durée du bandeau d'arrivée <span><input type="number" id="r-duree" min="1" step="1" inputmode="numeric" value="${memo.lire("dureeResultat", 12)}"> s</span></label>
-      <p class="discret">Décalage positif : les temps s'affichent plus tard ; négatif : plus tôt. Valable pour toutes les courses.</p>
+      <p class="discret">Valeurs par défaut. Chaque montée garde ensuite son propre réglage, fait depuis l'écran vidéo. Décalage positif : les temps s'affichent plus tard ; négatif : plus tôt.</p>
     </div>
     <h3>Direct</h3>
     <div class="reglages">

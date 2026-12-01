@@ -1,10 +1,10 @@
 {
- "version": "1.36",
+ "version": "1.37",
  "date": "30 novembre 2026",
  "nouveautes": [
+  "Décalage de l'affichage et durée du bandeau propres à chaque montée (une nouvelle montée reprend le dernier réglage de l'épreuve)",
   "Vidéos 2025 et 2026 de FFSA TV rattachées aux montées (toute la chaîne)",
   "Heures de passage recalées sur les directs quand le programme se trompait de jour, ou quand une montée a été coupée sur deux jours",
-  "Recaler à l'horloge marche aussi sur une montée finie le lendemain",
-  "Vidéo disponible (vert) ou non (rouge) pour chaque montée : programme, page résultats et page vidéo"
+  "Recaler à l'horloge marche aussi sur une montée finie le lendemain"
  ]
 }
