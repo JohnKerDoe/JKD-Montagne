@@ -1,10 +1,10 @@
 {
- "version": "1.35",
+ "version": "1.36",
  "date": "30 novembre 2026",
  "nouveautes": [
-  "Vidéo disponible (vert) ou non (rouge) pour chaque montée : programme, page résultats et page vidéo",
-  "Vidéos FFSA TV : recherche dans toute la chaîne (et plus seulement les 15 dernières), rattachées aux montées par l'heure du direct",
-  "Long direct : la vidéo démarre 1 min avant le premier départ de la montée",
-  "Autocalage sans clé YouTube quand GitHub a déjà relevé l'heure du direct"
+  "Vidéos 2025 et 2026 de FFSA TV rattachées aux montées (toute la chaîne)",
+  "Heures de passage recalées sur les directs quand le programme se trompait de jour, ou quand une montée a été coupée sur deux jours",
+  "Recaler à l'horloge marche aussi sur une montée finie le lendemain",
+  "Vidéo disponible (vert) ou non (rouge) pour chaque montée : programme, page résultats et page vidéo"
  ]
 }

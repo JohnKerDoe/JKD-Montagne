@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.35";
+const VERSION_APP = "1.36";
 const DATE_VERSION = "30 novembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -1044,7 +1044,11 @@ async function vueVideo(annee, id, esDemande) {
     const parts = Object.fromEntries(new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).formatToParts(new Date(ref)).map((x) => [x.type, +x.value]));
     let diff = ((h * 3600 + mi * 60 + se) - (parts.hour * 3600 + parts.minute * 60 + parts.second)) * 1000;
     if (diff > 432e5) diff -= 864e5; else if (diff < -432e5) diff += 864e5;
-    return ref - (ref % 1000) + diff;
+    // Montée sur deux jours (reprise le lendemain) : on prend le jour où il y a des passages à cette heure-là.
+    const hs = passages().filter((p) => p.heure).map((p) => p.heure);
+    const base = ref - (ref % 1000) + diff;
+    const proche = (x) => Math.min(...hs.map((h) => Math.abs(h - x)));
+    return [-2, -1, 0, 1, 2].map((k) => base + k * 864e5).sort((a, b) => proche(a) - proche(b))[0];
   }
   $("#voile-clt").addEventListener("click", fermerClt);
   ecran.addEventListener("submit", (ev) => {

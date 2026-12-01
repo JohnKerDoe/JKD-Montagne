@@ -110,18 +110,14 @@ const dansDirect = (f, video, decal = 0) => {
 // 2) Sinon par l'heure : un direct sans montée dans le titre (« Vivez la … Dimanche ») est rattaché à toute
 //    montée dont au moins 3 arrivées tombent pendant le direct.
 // Si le titre désigne une montée dont les heures enregistrées tombent un jour à côté du direct, le programme
-// PatrickSoft s'était trompé de jour : on corrige les heures de la montée (voir corrections).
-const corrections = [], alignees = new Set(); // alignees : épreuves dont au moins une montée colle à son direct
+// PatrickSoft s'était trompé de jour : les heures sont recalées plus bas, passage par passage.
+
 function associer(video, eps) {
   const ep = epreuveDuTitre(video, eps);
   if (ep) {
     const montee = monteeDuTitre(video, ep);
     if (montee) {
       const f = ep.fenetres.find((x) => x.es === montee.es);
-      if (f && video.debut && dansDirect(f, video) >= 3) alignees.add(ep.id);
-      if (f && video.debut && dansDirect(f, video) < 3) {
-        for (const d of [-864e5, 864e5]) if (dansDirect(f, video, d) >= Math.max(3, f.heures.length / 2)) { corrections.push({ ep, es: montee.es, decal: d }); break; }
-      }
       return [{ ep, montee }];
     }
   }
@@ -163,21 +159,39 @@ for (const v of videos) {
 if (idChaine) base.chaine = idChaine;
 fs.writeFileSync(FICHIER, JSON.stringify(base, null, 1));
 // Corrections de jour : on décale les heures de la montée dans le fichier chrono.
-// Si aucune montée de l'épreuve ne colle à son direct, tout le programme est décalé : on décale toutes ses montées.
-const vues = new Set();
-for (const c of [...corrections]) {
-  if (alignees.has(c.ep.id)) continue;
-  for (const f of c.ep.fenetres) if (!corrections.some((x) => x.ep.id === c.ep.id && x.es === f.es)) corrections.push({ ep: c.ep, es: f.es, decal: c.decal });
+// Jours des heures de passage, vérifiés avec les directs. Le programme PatrickSoft se trompe parfois de jour,
+// et une montée peut être coupée en deux jours (Course 1 commencée le samedi soir, finie le dimanche matin).
+// Chaque passage qui tombe hors des directs de sa montée mais pile dedans un jour avant/après est décalé
+// d'un jour. Si toute l'épreuve est décalée, les montées sans vidéo le sont aussi.
+const UNJOUR = 864e5;
+for (const ep of eps) {
+  const vids = base.epreuves[ep.id]; if (!vids) continue;
+  const fichier = path.join(DATA, ep.debut.slice(0, 4), `${ep.id}-chrono.json`);
+  const ch = lireJson(fichier, null); if (!ch?.montees) continue;
+  let modif = false; const bilan = [];
+  for (const m of Object.values(ch.montees)) {
+    const fen = (vids[m.es]?.videos || []).filter((v) => v.debut && (v.fin || v.duree)).map((v) => [v.debut - 6e5, (v.fin || v.debut + v.duree) + 6e5]);
+    if (!fen.length) continue;
+    const dedans = (h) => fen.some(([a, b]) => h >= a && h <= b);
+    const n = { ok: 0, [-UNJOUR]: 0, [UNJOUR]: 0, total: 0 };
+    for (const p of m.passages) {
+      if (!p.heure) continue; n.total++;
+      if (dedans(p.heure)) { n.ok++; continue; }
+      for (const d of [-UNJOUR, UNJOUR]) if (dedans(p.heure + d)) { p.heure += d; if (p.depart) p.depart += d; n[d]++; modif = true; break; }
+    }
+    bilan.push(n);
+    if (n[-UNJOUR] || n[UNJOUR]) console.log(`  ↻ ${ep.titre} · ${m.nom} : ${n[-UNJOUR] + n[UNJOUR]} passage(s) sur ${n.total} recalé(s) d'un jour sur le direct`);
+  }
+  // toute l'épreuve décalée du même jour → montées sans vidéo aussi
+  for (const d of [-UNJOUR, UNJOUR]) {
+    if (!bilan.length || !bilan.every((n) => n.total && n[d] / n.total >= 0.9)) continue;
+    for (const m of Object.values(ch.montees)) {
+      if ((vids[m.es]?.videos || []).some((v) => v.debut)) continue;
+      for (const p of m.passages) { if (p.heure) p.heure += d; if (p.depart) p.depart += d; }
+      if (m.jour) m.jour = new Date(Date.parse(m.jour + "T12:00:00Z") + d).toISOString().slice(0, 10);
+      modif = true;
+      console.log(`  ↻ ${ep.titre} · ${m.nom} (sans vidéo) : décalée de ${d > 0 ? "+" : "−"}1 jour comme le reste de l'épreuve`);
+    }
+  }
+  if (modif) fs.writeFileSync(fichier, JSON.stringify(ch, null, 1));
 }
-for (const c of corrections) {
-  const k = c.ep.id + "/" + c.es; if (vues.has(k)) continue; vues.add(k);
-  const fichier = path.join(DATA, c.ep.debut.slice(0, 4), `${c.ep.id}-chrono.json`);
-  const ch = lireJson(fichier, null); if (!ch) continue;
-  const m = Object.values(ch.montees).find((x) => x.es === c.es); if (!m) continue;
-  for (const p of m.passages) { if (p.heure) p.heure += c.decal; if (p.depart) p.depart += c.decal; }
-  if (m.jour) m.jour = new Date(Date.parse(m.jour + "T12:00:00Z") + c.decal).toISOString().slice(0, 10);
-  m.corrige = (m.corrige || 0) + c.decal / 864e5;
-  fs.writeFileSync(fichier, JSON.stringify(ch, null, 1));
-  console.log(`  ↻ ${c.ep.titre} · es ${c.es} : heures décalées de ${c.decal > 0 ? "+" : "−"}1 jour (d'après le direct YouTube)`);
-}
-console.log(`${ajouts} vidéo(s) associée(s), ${sans} sans montée trouvée`);
