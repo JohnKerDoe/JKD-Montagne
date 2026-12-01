@@ -70,6 +70,114 @@
     ]
    }
   },
+  "2364": {
+   "1": {
+    "nom": "1ère Montée d'Essai",
+    "videos": [
+     {
+      "id": "peXMATqDgQE",
+      "titre": "#Direct : 1ère Montée d'essai de la 51ème Course de Côte de St-Jean-du-Gard - Col St-Pierre",
+      "date": "2025-04-12T06:05:53Z",
+      "debut": 1744437953000,
+      "fin": 1744448256000,
+      "duree": 10301000
+     }
+    ]
+   },
+   "2": {
+    "nom": "2ème Montée d'Essai",
+    "videos": [
+     {
+      "id": "McdkQUHO7yA",
+      "titre": "#Direct : 2ème Montée d'essai de la 51ème Course de Côte de St-Jean-du-Gard - Col St-Pierre",
+      "date": "2025-04-12T09:29:04Z",
+      "debut": 1744450144000,
+      "fin": 1744462552000,
+      "duree": 12405000
+     }
+    ]
+   },
+   "3": {
+    "nom": "1ère Montée de Course",
+    "videos": [
+     {
+      "id": "7u2vmrHN5yo",
+      "titre": "#Direct : 1ère Montée de course de la 51ème Course de Côte de St-Jean-du-Gard - Col St-Pierre",
+      "date": "2025-04-12T13:22:54Z",
+      "debut": 1744464174000,
+      "fin": 1744475831000,
+      "duree": 11652000
+     }
+    ]
+   },
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "LthY4w93Nnk",
+      "titre": "#Direct : 2ème Montée de course de la 51ème Course de Côte de St-Jean-du-Gard - Col St-Pierre",
+      "date": "2025-04-13T06:58:04Z",
+      "debut": 1744527484000,
+      "fin": 1744539052000,
+      "duree": 11568000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "2FOF4GMz66c",
+      "titre": "#Direct : 3ème Montée de course de la 51ème Course de Côte de St-Jean-du-Gard - Col St-Pierre",
+      "date": "2025-04-13T10:32:32Z",
+      "debut": 1744540352000,
+      "fin": 1744557056000,
+      "duree": 16700000
+     }
+    ]
+   }
+  },
+  "2373": {
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "Km1kAyoihO4",
+      "titre": "#Direct : 2ème Montée de course de la 42ème Course de Côte des Teurses d'Hébécrevon Agneaux",
+      "date": "2025-05-11T06:54:36Z",
+      "debut": 1746946476000,
+      "fin": 1746953381000,
+      "duree": 6907000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "s6-MkKEocq4",
+      "titre": "#Direct : 3ème Montée de course de la 42ème Course de Côte des Teurses d'Hébécrevon Agneaux",
+      "date": "2025-05-11T11:01:01Z",
+      "debut": 1746961261000,
+      "fin": 1746969827000,
+      "duree": 8556000
+     }
+    ]
+   },
+   "6": {
+    "nom": "4ème Montée de Course",
+    "videos": [
+     {
+      "id": "zwHgsj6_xFA",
+      "titre": "#Direct : 4ème Montée de course de la 42ème Course de Côte des Teurses d'Hébécrevon Agneaux",
+      "date": "2025-05-11T13:43:55Z",
+      "debut": 1746971035000,
+      "fin": 1746976223000,
+      "duree": 5189000
+     }
+    ]
+   }
+  },
   "2378": {
    "4": {
     "nom": "2ème Montée de Course",
@@ -167,6 +275,14 @@
    "5": {
     "nom": "3ème Montée de Course",
     "videos": [
+     {
+      "id": "oWAmXAy-mGw",
+      "titre": "#Direct : 3ème Montée de course de la 40ème Course de Côte Saint-Gouëno 2025",
+      "date": "2025-06-01T09:22:20Z",
+      "debut": 1748769740000,
+      "fin": 1748771279000,
+      "duree": 1537000
+     },
      {
       "id": "2JnxKMtaok4",
       "titre": "#Direct : 3ème Montée de course de la 40ème Course de Côte Saint-Gouëno 2025",
@@ -343,14 +459,6 @@
     "nom": "4ème Montée de Course",
     "videos": [
      {
-      "id": "eCkTjpe87EM",
-      "titre": "#Direct : 3ème Montée de course de la 65ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
-      "date": "2025-08-10T10:35:51Z",
-      "debut": 1754822151000,
-      "fin": 1754834144000,
-      "duree": 11988000
-     },
-     {
       "id": "cbJzBwvubmA",
       "titre": "#Direct : 4ème Montée de course de la 65ème Course de Côte du Mont-Dore / Chambon-sur-Lac",
       "date": "2025-08-10T14:26:34Z",
@@ -417,6 +525,14 @@
    "5": {
     "nom": "3ème Montée de Course",
     "videos": [
+     {
+      "id": "gcm3q4p_ZPs",
+      "titre": "#Direct : 3ème Montée de course de la 69ème Course de Côte de Turckheim 3 Epis",
+      "date": "2025-08-31T09:25:21Z",
+      "debut": 1756632321000,
+      "fin": 1756635642000,
+      "duree": 3316000
+     },
      {
       "id": "ISudTJmwnBY",
       "titre": "#Direct : 3ème Montée de course de la 69ème Course de Côte de Turckheim 3 Epis",
@@ -627,14 +743,6 @@
       "debut": 1777183430000,
       "fin": 1777188344000,
       "duree": 4907000
-     },
-     {
-      "id": "q4i6b36jEqI",
-      "titre": "#Direct : 4ème Montée de course de la 54ème Course de Côte d'Abreschviller-St Quirin",
-      "date": "2026-04-26T13:39:47Z",
-      "debut": 1777210787000,
-      "fin": 1777219144000,
-      "duree": 8354000
      }
     ]
    },
@@ -715,6 +823,47 @@
       "debut": 1778420562000,
       "fin": 1778423315000,
       "duree": 2750000
+     }
+    ]
+   }
+  },
+  "2475": {
+   "4": {
+    "nom": "2ème Montée de Course",
+    "videos": [
+     {
+      "id": "vK2Mc5PNE2M",
+      "titre": "#Direct : 2ème Montée de course de la 62ème Course de Côte de La Pommeraye",
+      "date": "2026-05-17T07:11:45Z",
+      "debut": 1779001905000,
+      "fin": 1779010792000,
+      "duree": 8888000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "xcpuZW4Rbms",
+      "titre": "#Direct : 3ème Montée de course de la 62ème Course de Côte de La Pommeraye",
+      "date": "2026-05-17T11:44:21Z",
+      "debut": 1779018261000,
+      "fin": 1779025298000,
+      "duree": 7030000
+     }
+    ]
+   },
+   "6": {
+    "nom": "4ème Montée de Course",
+    "videos": [
+     {
+      "id": "A-i4NtUOFLE",
+      "titre": "#Direct : 4ème Montée de course de la 62ème Course de Côte de La Pommeraye",
+      "date": "2026-05-17T13:59:13Z",
+      "debut": 1779026353000,
+      "fin": 1779032565000,
+      "duree": 6208000
      }
     ]
    }
@@ -980,6 +1129,14 @@
     "nom": "1ère Montée de Course",
     "videos": [
      {
+      "id": "aGoxZ6inz4w",
+      "titre": "#Direct : 1ère Montée de Course de la 70ème Course de Côte de Turckheim 3 Epis",
+      "date": "2026-08-29T15:01:23Z",
+      "debut": 1788015683000,
+      "fin": 1788025988000,
+      "duree": 10299000
+     },
+     {
       "id": "4Pjwze-5e4w",
       "titre": "#Direct : 1ère Montée de Course de la 70ème Course de Côte de Turckheim 3 Epis",
       "date": "2026-08-30T06:33:17Z",
@@ -1079,6 +1236,47 @@
       "debut": 1789304727000,
       "fin": 1789313826000,
       "duree": 9096000
+     }
+    ]
+   }
+  },
+  "10250504": {
+   "4": {
+    "nom": "2éme Montée de Course",
+    "videos": [
+     {
+      "id": "gpOgTDmq02c",
+      "titre": "#Direct : 2ème Montée de course de la 63ème Course de Côte de Marchampt en Beaujolais 2025",
+      "date": "2025-06-15T06:59:03Z",
+      "debut": 1749970743000,
+      "fin": 1749976768000,
+      "duree": 6019000
+     }
+    ]
+   },
+   "5": {
+    "nom": "3ème Montée de Course",
+    "videos": [
+     {
+      "id": "QG2onH1GSp0",
+      "titre": "#Direct : 3ème Montée de course de la 63ème Course de Côte de Marchampt en Beaujolais 2025",
+      "date": "2025-06-15T08:57:19Z",
+      "debut": 1749977839000,
+      "fin": 1749981860000,
+      "duree": 4019000
+     }
+    ]
+   },
+   "6": {
+    "nom": "4éme Montée de Course",
+    "videos": [
+     {
+      "id": "9OdBMIfk0E0",
+      "titre": "#Direct : 4ème Montée de course de la 63ème Course de Côte de Marchampt en Beaujolais 2025",
+      "date": "2025-06-15T12:12:23Z",
+      "debut": 1749989543000,
+      "fin": 1749996209000,
+      "duree": 6665000
      }
     ]
    }
