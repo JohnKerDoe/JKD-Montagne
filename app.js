@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.32";
+const VERSION_APP = "1.33";
 const DATE_VERSION = "30 novembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -561,13 +561,13 @@ async function vueVideo(annee, id, esDemande) {
     if (p.num !== pisteNum) {
       pisteNum = p.num;
       const f = infoPilote(p.num);
-      const { nums } = devoiles(), vus = new Set(nums);
-      const meilleur = montee().lignes.filter((l) => vus.has(l.num) && l.t && l.grp === f.grp).sort((a, b) => a.t - b.t)[0];
-      const ref = meilleur ? `Meilleur ${esc(f.grp)} : ${nomFamille(meilleur.pilote)} ${chrono(meilleur.t)}` : "";
+      // Place prévue dans le groupe : meilleur essai (Course 1), cumul (Course 2 et +), essai précédent (essais).
+      const pp = placePrevue(p.num);
       box.className = "incrust inc-piste";
-      const prec = reference(p.num);
       box.innerHTML = `<div class="inc-principal"><div class="inc-haut"><span class="inc-num">${p.num}</span><span class="inc-nom">${esc(f.pilote)} <small class="inline">${esc(f.voiture)}</small></span></div>
-        <div class="inc-bas"><span class="inc-temps inc-course"><span class="ch"></span>${prec ? `<small class="sous">${esc(prec.court.replace("essais", "Essais"))} : ${chrono(prec.t)}</small>` : ""}</span><span class="inc-place"><span><i class="point"></i> En piste</span>${ref ? `<small>${ref}</small>` : ""}</span></div></div>`;
+        <div class="inc-bas">${pp ? `<span class="inc-temps rg"><span>${pp.rg}<small class="tot">/${pp.tot}</small></span><small class="sous">groupe ${esc(f.grp)}</small></span>
+        <span class="inc-ref"><small class="lab"><i class="point"></i>${esc(pp.lab)}</small><b class="tps">${chrono(pp.v)}</b></span>`
+        : `<span class="inc-ref"><small class="lab"><i class="point"></i>En piste</small><b class="tps">${f.grp ? "Groupe " + esc(f.grp) : "&nbsp;"}</b></span>`}</div></div>`;
       box.hidden = false;
       void box.offsetWidth; box.classList.add("entre");
     }
@@ -592,6 +592,49 @@ async function vueVideo(annee, id, esDemande) {
       const t = p && tps(p); return t ? { t, court: "E" + (n - 1) } : null;
     }
     return null;
+  }
+  // Valeur de classement avant la montée : Course 1 → meilleur essai ; Course N → cumul des 2 meilleures
+  // montées de course déjà faites ; Essai N → meilleur des essais précédents. k = nb de montées comptées.
+  function valeurRef(num) {
+    const m = montee(), ty = typeMontee(m), n = numMontee(m);
+    const tps = (x) => x.lignes.find((l) => l.num === num)?.t ?? null;
+    if (ty === "C" && n > 1) {
+      const ts = ep.montees.filter((x) => typeMontee(x) === "C" && numMontee(x) < n).map(tps).filter(Boolean).sort((a, b) => a - b);
+      return ts.length ? { v: ts.length >= 2 ? ts[0] + ts[1] : ts[0], k: Math.min(2, ts.length), lab: "Cumul" } : null;
+    }
+    if (ty !== "C" && ty !== "E") return null;
+    const es = ep.montees.filter((x) => typeMontee(x) === "E" && (ty === "C" || numMontee(x) < n)).map(tps).filter(Boolean);
+    return es.length ? { v: Math.min(...es), k: 1, lab: ty === "E" && n === 2 ? "Essai 1" : "Meilleur essai" } : null;
+  }
+  // Pilotes du groupe dans cette montée : liste de départ en direct ; classement de la montée une fois
+  // l'épreuve terminée (les forfaits et non-partants n'y figurent pas).
+  const membresGroupe = (grp) => (enCours ? ordreDepart() : montee().lignes.map((l) => l.num)).filter((n) => infoPilote(n).grp === grp);
+  function placePrevue(num) {
+    const f = infoPilote(num), r = valeurRef(num);
+    if (!r || !f.grp) return null;
+    const pool = membresGroupe(f.grp).map((n) => ({ n, r: valeurRef(n) })).filter((x) => x.r && x.r.k === r.k).sort((a, b) => a.r.v - b.r.v);
+    const rg = pool.findIndex((x) => x.n === num) + 1;
+    return rg ? { rg, tot: pool.length, ...r } : null;
+  }
+  // Place réelle à l'arrivée parmi les pilotes du groupe déjà passés (temps de la montée, ou cumul à partir
+  // de la Course 2), et places gagnées par rapport à leur classement d'avant (même pilotes).
+  function placeArrivee(lignes, l) {
+    const m = montee(), cumul = typeMontee(m) === "C" && numMontee(m) >= 2;
+    const avant = ep.montees.filter((y) => typeMontee(y) === "C" && numMontee(y) < numMontee(m));
+    const apres = (x) => {
+      if (!cumul) return x.t;
+      const ts = [...avant.map((y) => y.lignes.find((z) => z.num === x.num)?.t).filter(Boolean), x.t].sort((a, b) => a - b);
+      return ts.length >= 2 ? ts[0] + ts[1] : null;
+    };
+    const arr = lignes.filter((x) => x.grp === l.grp && x.t);
+    const pool = arr.map((x) => ({ n: x.num, a: apres(x), b: valeurRef(x.num)?.v ?? null })).filter((x) => x.a != null);
+    const rang = (xs, k) => [...xs].sort((p, q) => p[k] - q[k]).findIndex((x) => x.n === l.num) + 1;
+    const rg = rang(pool, "a"); if (!rg) return null;
+    const avecRef = pool.filter((x) => x.b != null);
+    const gain = avecRef.some((x) => x.n === l.num) ? rang(avecRef, "b") - rang(avecRef, "a") : 0;
+    const vus = new Set(arr.map((x) => x.num));
+    // encore à passer : pilotes du groupe ayant une référence (comme le « /11 » en piste ; les forfaits ne comptent pas)
+    return { rg, gain, cumul, reste: membresGroupe(l.grp).filter((n) => !vus.has(n) && valeurRef(n)).length };
   }
   // Cumul provisoire (règlement : 2 meilleures montées de course), parmi les pilotes déjà passés de la série.
   function cumulProvisoire(lignes, l) {
@@ -649,11 +692,19 @@ async function vueVideo(annee, id, esDemande) {
     const km = montee().km;
     const vitesse = l.t && km ? (km / (l.t / 3600000)).toFixed(1).replace(".", ",") : null;
     const sousPlace = cum ? `${cum.rang}<sup>${cum.rang === 1 ? "er" : "e"}</sup> cumul${cum.gain ? ` <span class="${cum.gain > 0 ? "mieux" : "moins"}">${cum.gain > 0 ? "▲" : "▼"}${Math.abs(cum.gain)}</span>` : ""}` : e1 ? ecart(e1) : "";
+    // Place dans le groupe : réelle parmi les pilotes passés, en vert s'il gagne des places ; temps en vert s'il progresse.
+    const pa = l.t ? placeArrivee(lignes, l) : null;
+    const sup = (n) => `<sup>${n === 1 ? "er" : "e"}</sup>`;
+    const bloc = pa
+      ? `<span class="inc-temps rg ${pa.gain > 0 ? "vert" : ""}"><span>${pa.rg}${sup(pa.rg)}${pa.gain ? `<small class="gain ${pa.gain > 0 ? "vert" : "rouge"}">${pa.gain > 0 ? "▲" : "▼"}${Math.abs(pa.gain)}</small>` : ""}</span><small class="sous">${pa.cumul ? "cumul · " : ""}${pa.reste ? `${pa.reste} encore à passer` : "groupe " + esc(l.grp)}</small></span>
+        <span class="inc-ref"><small class="lab">${esc(montee().court)}</small><b class="tps ${dPrec != null && dPrec < 0 ? "vert" : ""}">${chrono(l.t)}</b>${dPrec != null ? `<small class="ec ${dPrec < 0 ? "vert" : "rouge"}">${dPrec < 0 ? "−" : "+"}${chrono(Math.abs(dPrec))} vs ${esc(prec.court)}</small>` : ""}</span>`
+      : `<span class="inc-temps">${l.t ? chrono(l.t) : "Pas de temps"}</span>
+        ${rg ? `<span class="inc-place"><span><b>${rg}${sup(rg)}</b> groupe ${esc(l.grp)}</span>${sousPlace ? `<small>${sousPlace}</small>` : ""}</span>` : ""}`;
     box.innerHTML = `${tables ? `<div class="inc-tables">${tables}</div>` : ""}<div class="inc-principal">
       <div class="inc-haut"><span class="inc-num">${l.num}</span><span class="inc-nom">${esc(l.pilote)} <small class="inline">${esc(l.voiture)}</small></span></div>
-      <div class="inc-bas"><span class="inc-temps">${l.t ? chrono(l.t) : "Pas de temps"}${dPrec != null ? `<small class="sous ${dPrec < 0 ? "mieux" : "moins"}">${dPrec < 0 ? "−" : "+"}${chrono(Math.abs(dPrec))} vs ${esc(prec.court)}</small>` : ""}</span>
-      ${rg ? `<span class="inc-place"><span><b>${rg}<sup>${rg === 1 ? "er" : "e"}</sup></b> groupe ${esc(l.grp)}</span>${sousPlace ? `<small>${sousPlace}</small>` : ""}</span>` : ""}
-      ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}<sup>${l.rang === 1 ? "er" : "e"}</sup></b> scratch</span>${vitesse ? `<small>${vitesse} km/h</small>` : ""}</span>` : ""}</div></div>`;
+      <div class="inc-bas">${bloc}
+      ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}${sup(l.rang)}</b> scratch</span>${vitesse ? `<small>${vitesse} km/h</small>` : ""}</span>` : ""}</div></div>`;
+    box.classList.toggle("arrive", !!pa);
     box.hidden = false;
     box.classList.remove("entre"); void box.offsetWidth; box.classList.add("entre");
     resultatJusqua = Date.now() + dureeResultat(); pisteNum = null;
