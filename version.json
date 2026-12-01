@@ -1,11 +1,10 @@
 {
- "version": "1.34",
+ "version": "1.35",
  "date": "30 novembre 2026",
  "nouveautes": [
+  "Vidéo disponible (vert) ou non (rouge) pour chaque montée : programme, page résultats et page vidéo",
   "Vidéos FFSA TV : recherche dans toute la chaîne (et plus seulement les 15 dernières), rattachées aux montées par l'heure du direct",
   "Long direct : la vidéo démarre 1 min avant le premier départ de la montée",
-  "Autocalage sans clé YouTube quand GitHub a déjà relevé l'heure du direct",
-  "Vignette « en piste » : place prévue dans le groupe (ex. 6/11) d'après le meilleur essai, puis le cumul à partir de la Course 2, avec le temps de référence",
-  "À l'arrivée : place réelle parmi les pilotes passés et « N encore à passer » ; temps et place en vert en cas de progrès"
+  "Autocalage sans clé YouTube quand GitHub a déjà relevé l'heure du direct"
  ]
 }

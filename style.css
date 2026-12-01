@@ -350,3 +350,10 @@ button.lien { background: none; border: 0; padding: 0; color: inherit; text-deco
 @keyframes flash-arrivee { 0% { transform: scale(1.35); filter: brightness(1.8); } 100% { transform: none; } }
 @keyframes monte-ec { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .incrust.arrive.entre .inc-ref .tps, .incrust.arrive.entre .inc-temps.rg > span, .incrust.arrive.entre .inc-ref .ec { animation: none; } }
+
+/* Vidéo disponible / pas de vidéo, par montée */
+.pv { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.pv.ok { background: #2e9e57; }
+.pv.non { background: var(--rouge); }
+.etiquette.dispo { background: #dcf1e3; color: #1f7a43; }
+.etiquette.indispo { background: #fbe0e0; color: #b3171c; }

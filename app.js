@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.34";
+const VERSION_APP = "1.35";
 const DATE_VERSION = "30 novembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -210,11 +210,14 @@ function brancherFiltres(zone, filtre, rafraichir) {
 }
 
 // ---------- Vue épreuve ----------
+// Vidéo FFSA TV trouvée pour une montée ?
+const videoDispo = (vj, id, m) => Object.entries(vj?.epreuves?.[id] || {}).some(([k, v]) => (+k === m.es || v.nom === m.nom) && (v.videos?.length || v.id));
+const pastilleVideo = (ok) => `<i class="pv ${ok ? "ok" : "non"}" title="${ok ? "Vidéo disponible" : "Pas de vidéo"}"></i>`;
 async function vueEpreuve(annee, id, esDemande) {
   marquerBarre("saison");
   entete("Épreuve", "#/s/" + annee);
   vue.innerHTML = `<p class="vide-msg">Chargement…</p>`;
-  const ep = await charger(`${annee}/${id}.json`);
+  const [ep, vj] = await Promise.all([charger(`${annee}/${id}.json`), charger("videos.json")]);
   if (!ep) { vue.innerHTML = `<p class="vide-msg">Cette épreuve n'est pas encore disponible.</p>`; return; }
   entete(esc(nomCourt(ep.titre)), "#/s/" + annee);
 
@@ -225,7 +228,7 @@ async function vueEpreuve(annee, id, esDemande) {
       <p class="discret">${esc(ep.sousTitre)}</p>
       <div class="commandes"><a class="bouton fort" href="#/v/${annee}/${id}/${ep.montees[0]?.es ?? ""}">▶ Regarder avec la vidéo</a></div>
       <h3>Programme</h3>
-      <ul class="saison programme">${ep.montees.map((m) => `<li><a href="#/v/${annee}/${id}/${m.es}"><span class="date"><span style="font-size:20px">${esc(m.heure || "")}</span>${esc((m.jour || "").split(" ")[0] || "")}</span><span><span class="titre">${esc(m.nom || m.court)}</span><br><span class="club">${m.km ? m.km + " km" : ""}</span></span><span class="etiquette avenir">▶</span></a></li>`).join("")}</ul>
+      <ul class="saison programme">${ep.montees.map((m) => `<li><a href="#/v/${annee}/${id}/${m.es}"><span class="date"><span style="font-size:20px">${esc(m.heure || "")}</span>${esc((m.jour || "").split(" ")[0] || "")}</span><span><span class="titre">${esc(m.nom || m.court)}</span><br><span class="club">${m.km ? m.km + " km" : ""}</span></span>${videoDispo(vj, id, m) ? `<span class="etiquette dispo">▶ Vidéo</span>` : `<span class="etiquette indispo">Pas de vidéo</span>`}</a></li>`).join("")}</ul>
       <div class="aide" style="margin-top:16px"><p><b>Résultats masqués</b></p><p>Pour ne rien te gâcher si tu regardes la course en différé.</p>
         <button class="bouton" id="voir-resultats">Voir les résultats</button></div>`;
     $("#voir-resultats").onclick = () => { montrerResultats(id); vueEpreuve(annee, id, esDemande); };
@@ -241,7 +244,7 @@ async function vueEpreuve(annee, id, esDemande) {
     <h2>${esc(ep.titre)}</h2>
     <p class="discret">${esc(ep.sousTitre)} · ${esc(ep.statut || "")}</p>
     <div class="commandes"><a class="bouton fort" id="regarder">▶ Regarder avec la vidéo</a><button class="bouton" id="masquer">Masquer les résultats</button></div>
-    <div class="puces" role="group" aria-label="Montées">${onglets.map((o) => `<button data-es="${o.es}" class="${o.lignes?.length ? "" : "vide"}">${esc(o.court)}</button>`).join("")}</div>
+    <div class="puces" role="group" aria-label="Montées">${onglets.map((o) => `<button data-es="${o.es}" class="${o.lignes?.length ? "" : "vide"}">${o.es !== "final" && etatEpreuve(ep) !== "avenir" ? pastilleVideo(videoDispo(vj, id, o)) : ""}${esc(o.court)}</button>`).join("")}</div>
     <div id="infos" class="discret"></div>
     <div id="zone-filtres"></div>
     <div id="zone-clt"></div>`;
@@ -314,7 +317,7 @@ async function vueVideo(annee, id, esDemande) {
       <button class="plein" id="plein" aria-label="Plein écran">⛶</button></div>
       <div class="panneau attente" id="panneau"></div></div>
     <div>
-      <div class="puces" role="group" aria-label="Montées" style="margin-top:12px">${ep.montees.map((m) => `<button data-es="${m.es}" class="${m.lignes.length ? "" : "vide"}">${esc(m.court)}</button>`).join("")}</div>
+      <div class="puces" role="group" aria-label="Montées" style="margin-top:12px">${ep.montees.map((m) => `<button data-es="${m.es}" class="${m.lignes.length ? "" : "vide"}">${enCours ? "" : pastilleVideo(videoDispo(videosFFSA, id, m))}${esc(m.court)}</button>`).join("")}</div>
       <div class="parties" id="parties"></div>
       <form class="lien-video" id="form-lien"><input id="lien" type="url" inputmode="url" placeholder="Colle le lien YouTube FFSA TV"><button class="bouton">Charger</button></form>
       <div class="commandes"><div class="mode" role="group" aria-label="Mode">
