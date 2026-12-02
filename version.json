@@ -1,11 +1,11 @@
 {
- "version": "1.38",
+ "version": "1.39",
  "date": "30 novembre 2026",
  "nouveautes": [
+  "Arrêt de course : petit bandeau en bas à gauche avec « Passer ⏭ », détecté dès 3 min sans arrivée",
   "▶ Revoir l'arrivée d'un pilote : touche ▶ dans le classement (ou un pilote dans le panneau plein écran), la vidéo saute 20 s avant",
   "⏭ Reprise de la course : pendant une interruption (sortie de route, drapeau rouge), un bouton saute au redémarrage",
   "Thème sombre (Réglages → Affichage : Auto, Clair, Sombre)",
-  "Synchro téléphone ↔ tablette : pilotes suivis, calages, réglages et reprise partagés via GitHub",
-  "Correction : la synchro vidéo pouvait rester figée à 0:00 (horloge attendue fausse) quand le lecteur était créé deux fois"
+  "Synchro téléphone ↔ tablette : pilotes suivis, calages, réglages et reprise partagés via GitHub"
  ]
 }

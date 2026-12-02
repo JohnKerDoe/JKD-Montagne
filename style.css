@@ -362,12 +362,13 @@ button.lien { background: none; border: 0; padding: 0; color: inherit; text-deco
 /* ▶ revoir l'arrivée d'un pilote */
 .ligne .saut { border: 0; background: var(--jaune); color: var(--bitume); width: 30px; height: 30px; border-radius: 50%; font-size: 12px; cursor: pointer; flex: none; margin-right: 4px; }
 .panneau-clt li[data-saut] { cursor: pointer; }
-/* ⏭ reprise après une interruption */
-.saut-coupure { position: absolute; z-index: 3; left: 50%; top: 42%; transform: translateX(-50%); border: 0; border-radius: 999px;
-  background: rgba(20, 24, 28, .84); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; border: 2px solid var(--jaune);
-  font: 600 16px/1 var(--titre); padding: 10px 16px; cursor: pointer; white-space: nowrap; }
-.saut-coupure small { font-weight: 500; color: #c7ced4; margin-left: 6px; }
-.saut-coupure[hidden] { display: none; }
+/* Arrêt de course : petit bandeau en bas à gauche, au-dessus de la progression */
+.arret { position: absolute; z-index: 3; left: var(--bx, 0); bottom: calc(var(--by, 0px) + max(30px, 4.6 * var(--u, 1vw))); display: flex; align-items: center; gap: .6em;
+  background: rgba(20, 24, 28, .78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; border-left: 4px solid var(--rouge);
+  padding: .35em .45em .35em .7em; font: 600 max(12px, calc(1.5 * var(--u, 1vw)))/1 var(--titre); }
+.arret[hidden] { display: none; }
+.arret small { color: #c7ced4; font-weight: 500; }
+.arret button { border: 0; background: var(--jaune); color: var(--bitume); font: 700 1em/1 var(--titre); padding: .45em .8em; border-radius: 3px; cursor: pointer; }
 .choix-theme .bouton { padding: 6px 10px; }
 
 /* ---------- Thème sombre ---------- */

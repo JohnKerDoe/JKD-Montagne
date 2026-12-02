@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.38";
+const VERSION_APP = "1.39";
 const DATE_VERSION = "2 décembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -316,7 +316,7 @@ async function vueVideo(annee, id, esDemande) {
     <div class="video"><div class="cadre" id="cadre"><div id="joueur"></div>
       <div class="incrust" id="incrust" aria-live="polite" hidden></div>
       <div class="prog-coin" id="prog" hidden></div>
-      <button class="saut-coupure" id="saut-coupure" hidden></button>
+      <div class="arret" id="saut-coupure" hidden><span>Arrêt de course <small id="arret-reste"></small></span><button id="arret-passer">Passer ⏭</button></div>
       <button class="zone-clt" id="toucher-clt" aria-label="Classement complet"></button>
       <div class="voile-clt" id="voile-clt" hidden></div>
       <div class="panneau-clt" id="panneau-clt" hidden></div>
@@ -586,7 +586,7 @@ async function vueVideo(annee, id, esDemande) {
     const h = heureArrivee(num); if (!h) return;
     if (allerA(h - 20000)) fermerClt();
   }
-  // --- interruptions : trou dans les arrivées (> 5 min et > 5 fois l'intervalle habituel) ---
+  // --- arrêts de course : trou dans les arrivées (> 3 min et > 5 fois l'intervalle habituel) ---
   let coupuresCache = null;
   function coupures() {
     const k = es + "|" + passagesDates().length;
@@ -596,7 +596,7 @@ async function vueVideo(annee, id, esDemande) {
     const med = [...iv].sort((a, b) => a - b)[Math.floor(iv.length / 2)] || 0;
     const res = [];
     if (ps.length >= 6) for (let i = 1; i < ps.length; i++) {
-      if (iv[i - 1] <= Math.max(300000, med * 5)) continue;
+      if (iv[i - 1] <= Math.max(180000, med * 5)) continue;
       const n = ps[i], reprise = n.depart ?? n.heure - (n.t || 0);
       if (reprise - ps[i - 1].heure > 120000) res.push({ debut: ps[i - 1].heure, reprise });
     }
@@ -608,8 +608,8 @@ async function vueVideo(annee, id, esDemande) {
     const inst = sautPossible() ? instantCourant(tempsVideo()) : null;
     const c = inst == null ? null : coupures().find((x) => inst > x.debut + 20000 && inst < x.reprise - 30000);
     if (!c) { b.hidden = true; return; }
-    b.innerHTML = `⏭ Reprise de la course <small>dans ${Math.max(1, Math.round((c.reprise - inst) / 60000))} min</small>`;
-    b.onclick = () => allerA(c.reprise - 15000);
+    $("#arret-reste").textContent = `· reprise dans ${Math.max(1, Math.round((c.reprise - inst) / 60000))} min`;
+    $("#arret-passer").onclick = () => allerA(c.reprise - 15000);
     b.hidden = false;
   }
   const chronoCourt = (ms) => { const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 100) / 10; return `${m}:${s.toFixed(1).padStart(4, "0")}`; };
