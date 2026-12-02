@@ -1,10 +1,11 @@
 {
- "version": "1.37",
+ "version": "1.38",
  "date": "30 novembre 2026",
  "nouveautes": [
-  "Décalage de l'affichage et durée du bandeau propres à chaque montée (une nouvelle montée reprend le dernier réglage de l'épreuve)",
-  "Vidéos 2025 et 2026 de FFSA TV rattachées aux montées (toute la chaîne)",
-  "Heures de passage recalées sur les directs quand le programme se trompait de jour, ou quand une montée a été coupée sur deux jours",
-  "Recaler à l'horloge marche aussi sur une montée finie le lendemain"
+  "▶ Revoir l'arrivée d'un pilote : touche ▶ dans le classement (ou un pilote dans le panneau plein écran), la vidéo saute 20 s avant",
+  "⏭ Reprise de la course : pendant une interruption (sortie de route, drapeau rouge), un bouton saute au redémarrage",
+  "Thème sombre (Réglages → Affichage : Auto, Clair, Sombre)",
+  "Synchro téléphone ↔ tablette : pilotes suivis, calages, réglages et reprise partagés via GitHub",
+  "Correction : la synchro vidéo pouvait rester figée à 0:00 (horloge attendue fausse) quand le lecteur était créé deux fois"
  ]
 }

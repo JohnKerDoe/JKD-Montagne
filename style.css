@@ -8,6 +8,7 @@
   --jaune: #f2c200;
   --rouge: #d7262b;
   --sapin: #2f5d50;
+  --encre: #262b31;
   --rayon: 6px;
   --titre: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
   --texte: "Barlow", system-ui, sans-serif;
@@ -16,7 +17,7 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--calcaire); color: var(--bitume);
+  margin: 0; background: var(--calcaire); color: var(--encre);
   font: 16px/1.45 var(--texte); padding-bottom: calc(64px + env(safe-area-inset-bottom));
 }
 a { color: inherit; }
@@ -72,7 +73,7 @@ h3 { font: 600 19px/1.2 var(--titre); margin: 18px 0 8px; }
 /* ---------- Puces des montées ---------- */
 .puces { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
 .puces button {
-  flex: none; border: 2px solid var(--bitume); background: transparent; border-radius: 999px;
+  flex: none; border: 2px solid var(--encre); background: transparent; border-radius: 999px; color: inherit;
   padding: 6px 14px; font: 600 16px/1 var(--titre); cursor: pointer;
 }
 .puces button[aria-pressed="true"] { background: var(--bitume); color: var(--jaune); }
@@ -147,7 +148,7 @@ h3 { font: 600 19px/1.2 var(--titre); margin: 18px 0 8px; }
 }
 .barre a { flex: 1; text-align: center; padding: 10px 0 12px; text-decoration: none; font: 600 16px/1 var(--titre); color: var(--gris); }
 .barre a svg { display: block; margin: 0 auto 4px; width: 22px; height: 22px; }
-.barre a[aria-current="page"] { color: var(--bitume); box-shadow: inset 0 3px 0 var(--jaune); }
+.barre a[aria-current="page"] { color: var(--encre); box-shadow: inset 0 3px 0 var(--jaune); }
 
 .favoris-liste .pilote { background: var(--papier); border-radius: var(--rayon); padding: 12px 14px; margin-bottom: 10px; }
 .favoris-liste .pilote header { display: flex; justify-content: space-between; align-items: center; }
@@ -305,7 +306,7 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 /* Parties d'un direct relancé */
 .parties { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
 .parties:empty { display: none; }
-.parties button { border: 2px solid var(--bitume); background: transparent; border-radius: 999px; padding: 5px 12px; font: 600 15px/1 var(--titre); cursor: pointer; }
+.parties button { border: 2px solid var(--encre); color: inherit; background: transparent; border-radius: 999px; padding: 5px 12px; font: 600 15px/1 var(--titre); cursor: pointer; }
 .parties button.on { background: var(--bitume); color: var(--jaune); }
 
 /* Carte « Reprendre » de l'accueil */
@@ -357,3 +358,36 @@ button.lien { background: none; border: 0; padding: 0; color: inherit; text-deco
 .pv.non { background: var(--rouge); }
 .etiquette.dispo { background: #dcf1e3; color: #1f7a43; }
 .etiquette.indispo { background: #fbe0e0; color: #b3171c; }
+
+/* ▶ revoir l'arrivée d'un pilote */
+.ligne .saut { border: 0; background: var(--jaune); color: var(--bitume); width: 30px; height: 30px; border-radius: 50%; font-size: 12px; cursor: pointer; flex: none; margin-right: 4px; }
+.panneau-clt li[data-saut] { cursor: pointer; }
+/* ⏭ reprise après une interruption */
+.saut-coupure { position: absolute; z-index: 3; left: 50%; top: 42%; transform: translateX(-50%); border: 0; border-radius: 999px;
+  background: rgba(20, 24, 28, .84); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; border: 2px solid var(--jaune);
+  font: 600 16px/1 var(--titre); padding: 10px 16px; cursor: pointer; white-space: nowrap; }
+.saut-coupure small { font-weight: 500; color: #c7ced4; margin-left: 6px; }
+.saut-coupure[hidden] { display: none; }
+.choix-theme .bouton { padding: 6px 10px; }
+
+/* ---------- Thème sombre ---------- */
+:root[data-theme="sombre"] {
+  --calcaire: #14181c; --papier: #1f252b; --trait: #39424a; --gris: #9aa6ae; --encre: #e6ebee;
+  color-scheme: dark;
+}
+[data-theme="sombre"] .entete, [data-theme="sombre"] .barre { background: #0e1114; }
+[data-theme="sombre"] .barre a { color: var(--gris); }
+[data-theme="sombre"] .barre a[aria-current="page"] { color: #fff; }
+[data-theme="sombre"] .bouton, [data-theme="sombre"] .mode button, [data-theme="sombre"] input, [data-theme="sombre"] select, [data-theme="sombre"] .lien-video input { color: var(--encre); }
+[data-theme="sombre"] .bouton.fort { color: var(--bitume); }
+[data-theme="sombre"] .reglages input { background: #14181c; }
+[data-theme="sombre"] .mode button[aria-pressed="true"], [data-theme="sombre"] .puces button[aria-pressed="true"], [data-theme="sombre"] .parties button.on { background: var(--jaune); color: var(--bitume); border-color: var(--jaune); }
+[data-theme="sombre"] .aide { background: #3a331a; color: #f1e6b8; }
+[data-theme="sombre"] .etiquette.avenir { background: #3a331a; color: #f2d66b; }
+[data-theme="sombre"] .etiquette.dispo { background: #1d3a28; color: #7fdc9c; }
+[data-theme="sombre"] .etiquette.indispo { background: #3d1f20; color: #ff9a96; }
+[data-theme="sombre"] .ligne .n { background: #2c343b; }
+[data-theme="sombre"] .prochain { border-left-color: var(--jaune); }
+[data-theme="sombre"] .etiquette.termine { background: #22352e; color: #8fcbb3; }
+[data-theme="sombre"] .aide.suggestion { background: #1c2e27; color: var(--encre); border-left-color: #5fae8d; }
+[data-theme="sombre"] .ok { color: #6fdc8c; }

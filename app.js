@@ -2,8 +2,8 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.37";
-const DATE_VERSION = "30 novembre 2026";
+const VERSION_APP = "1.38";
+const DATE_VERSION = "2 décembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
 const vue = $("#vue");
@@ -11,9 +11,14 @@ const titre = $("#titre");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // ---------- Stockage local ----------
+// Clés propres à l'appareil, jamais synchronisées (jetons, thème, caches, mécanique de synchro)
+const SYNC_LOCAL = /^(jeton|cleYouTube|theme|majIgnoree|maj|synchro\.|ytInfo\.)/;
 const memo = {
   lire(k, d) { try { const v = localStorage.getItem("jkdm." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-  ecrire(k, v) { try { localStorage.setItem("jkdm." + k, JSON.stringify(v)); } catch { } },
+  ecrire(k, v) {
+    try { localStorage.setItem("jkdm." + k, JSON.stringify(v)); } catch { }
+    if (!SYNC_LOCAL.test(k)) { try { const m = JSON.parse(localStorage.getItem("jkdm.maj") || "{}"); m[k] = Date.now(); localStorage.setItem("jkdm.maj", JSON.stringify(m)); } catch { } planifierSynchro(); }
+  },
 };
 const favoris = new Set(memo.lire("favoris", []));
 const estFavori = (nom) => favoris.has(nom);
@@ -162,7 +167,7 @@ function lignesClassees(lignes) {
   }
   return res;
 }
-function rendreClassement(lignes, { filtre = {}, neuf = null } = {}) {
+function rendreClassement(lignes, { filtre = {}, neuf = null, saut = null } = {}) {
   const q = (filtre.q || "").toLowerCase();
   const visibles = lignes.filter((l) =>
     (!filtre.serie || l.serie === filtre.serie) && (!filtre.grp || l.grp === filtre.grp) &&
@@ -176,7 +181,7 @@ function rendreClassement(lignes, { filtre = {}, neuf = null } = {}) {
       <span class="pos">${l.rang ?? "–"}</span><span class="n">${l.num}</span>
       <span class="qui"><b>${esc(l.pilote)}</b><small>${esc(l.voiture)} · ${esc(l.grp)} ${esc(l.cla)}</small></span>
       <span class="t">${l.t ? chrono(l.t) : "—"}<small>${l.rang > 1 ? ecart(l.ecart) : ""}</small></span>
-      <button class="etoile" data-fav="${esc(l.pilote)}" aria-pressed="${estFavori(l.pilote)}" aria-label="Suivre ${esc(l.pilote)}">★</button>
+      ${saut && saut(l) ? `<button class="saut" data-saut="${l.num}" aria-label="Revoir l'arrivée de ${esc(l.pilote)}">▶</button>` : ""}<button class="etoile" data-fav="${esc(l.pilote)}" aria-pressed="${estFavori(l.pilote)}" aria-label="Suivre ${esc(l.pilote)}">★</button>
     </div>`;
   }
   return `<div class="clt">${html}</div>`;
@@ -311,6 +316,7 @@ async function vueVideo(annee, id, esDemande) {
     <div class="video"><div class="cadre" id="cadre"><div id="joueur"></div>
       <div class="incrust" id="incrust" aria-live="polite" hidden></div>
       <div class="prog-coin" id="prog" hidden></div>
+      <button class="saut-coupure" id="saut-coupure" hidden></button>
       <button class="zone-clt" id="toucher-clt" aria-label="Classement complet"></button>
       <div class="voile-clt" id="voile-clt" hidden></div>
       <div class="panneau-clt" id="panneau-clt" hidden></div>
@@ -563,6 +569,49 @@ async function vueVideo(annee, id, esDemande) {
     el.innerHTML = `${esc(montee().court)} · <b>${Math.min(faits, total)}</b>/${total}${fin}<i style="width:${total ? Math.min(100, faits / total * 100) : 0}%"></i>`;
     el.hidden = !total;
   }
+  // --- aller à un instant de la course dans la vidéo (calage en vigueur à cet endroit) ---
+  function allerA(instant) {
+    if (!joueur?.seekTo || mode() !== "auto" || decalageVideo() == null) return false;
+    const pts = [...(etatMontee().points?.[vidActive] || [])].sort((a, b) => a.v - b.v);
+    const cand = pts.length ? pts : [{ v: 0, d: decalageVideo() }];
+    let tv = instant - cand[0].d + decalUtil();
+    for (const p of cand) { const x = instant - p.d + decalUtil(); if (x >= p.v - 1000) tv = x; }
+    joueur.seekTo(Math.max(0, tv / 1000), true); joueur.playVideo?.();
+    signature = ""; dernierNeuf = undefined; resultatJusqua = 0; pisteNum = null; $("#incrust").hidden = true;
+    return true;
+  }
+  const sautPossible = () => mode() === "auto" && decalageVideo() != null && !!joueur?.seekTo;
+  const heureArrivee = (num) => passagesDates().find((p) => p.num === num)?.heure ?? null;
+  function allerAuPilote(num) {
+    const h = heureArrivee(num); if (!h) return;
+    if (allerA(h - 20000)) fermerClt();
+  }
+  // --- interruptions : trou dans les arrivées (> 5 min et > 5 fois l'intervalle habituel) ---
+  let coupuresCache = null;
+  function coupures() {
+    const k = es + "|" + passagesDates().length;
+    if (coupuresCache?.k === k) return coupuresCache.v;
+    const ps = passagesDates(), iv = [];
+    for (let i = 1; i < ps.length; i++) iv.push(ps[i].heure - ps[i - 1].heure);
+    const med = [...iv].sort((a, b) => a - b)[Math.floor(iv.length / 2)] || 0;
+    const res = [];
+    if (ps.length >= 6) for (let i = 1; i < ps.length; i++) {
+      if (iv[i - 1] <= Math.max(300000, med * 5)) continue;
+      const n = ps[i], reprise = n.depart ?? n.heure - (n.t || 0);
+      if (reprise - ps[i - 1].heure > 120000) res.push({ debut: ps[i - 1].heure, reprise });
+    }
+    coupuresCache = { k, v: res };
+    return res;
+  }
+  function majCoupure() {
+    const b = $("#saut-coupure"); if (!b) return;
+    const inst = sautPossible() ? instantCourant(tempsVideo()) : null;
+    const c = inst == null ? null : coupures().find((x) => inst > x.debut + 20000 && inst < x.reprise - 30000);
+    if (!c) { b.hidden = true; return; }
+    b.innerHTML = `⏭ Reprise de la course <small>dans ${Math.max(1, Math.round((c.reprise - inst) / 60000))} min</small>`;
+    b.onclick = () => allerA(c.reprise - 15000);
+    b.hidden = false;
+  }
   const chronoCourt = (ms) => { const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 100) / 10; return `${m}:${s.toFixed(1).padStart(4, "0")}`; };
   function majEnPiste() {
     const box = $("#incrust");
@@ -751,8 +800,8 @@ async function vueVideo(annee, id, esDemande) {
     const court = (s) => (/sport/i.test(s) ? "Sport" : /prod/i.test(s) ? "Production" : s);
     p.innerHTML = `<div class="pc-tete"><b>${esc(m.court)} · ${esc(court(titreSerie))}${ongletClt === "cumul" ? " · cumul provisoire" : ""}</b><button class="pc-x" id="fermer-clt" aria-label="Fermer">✕</button></div>
       <div class="pc-onglets">${onglets.map(([k, l]) => `<button data-onglet="${k}" class="${k === ongletClt ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
-      <ol>${liste.map((x, i) => `<li class="${x.num === dernierNeuf ? "moi" : estFavori(x.pilote) ? "fav" : ""}"><span class="p">${i + 1}</span><span class="nn">${x.num}</span><span class="n">${esc(x.pilote)}</span><span class="g">${esc(x.grp)}</span><span class="e">${i === 0 ? chrono(x.t) : ecart(x.t - liste[0].t)}</span></li>`).join("") || `<li class="vide">Aucun pilote arrivé pour l'instant.</li>`}</ol>
-      <div class="pc-pied">${lignesVisibles.filter((x) => x.t).length} pilotes arrivés · touche l'image pour fermer</div>`;
+      <ol>${liste.map((x, i) => `<li class="${x.num === dernierNeuf ? "moi" : estFavori(x.pilote) ? "fav" : ""}" ${sautPossible() && heureArrivee(x.num) ? `data-saut="${x.num}"` : ""}><span class="p">${i + 1}</span><span class="nn">${x.num}</span><span class="n">${esc(x.pilote)}</span><span class="g">${esc(x.grp)}</span><span class="e">${i === 0 ? chrono(x.t) : ecart(x.t - liste[0].t)}</span></li>`).join("") || `<li class="vide">Aucun pilote arrivé pour l'instant.</li>`}</ol>
+      <div class="pc-pied">${lignesVisibles.filter((x) => x.t).length} pilotes arrivés · ${sautPossible() ? "touche un pilote pour revoir son arrivée" : "touche l'image pour fermer"}</div>`;
   }
 
   let signature = "";
@@ -777,7 +826,7 @@ async function vueVideo(annee, id, esDemande) {
     lignesVisibles = lignes;
     if (!$("#panneau-clt").hidden) rendrePanneauClt();
     if (forcer || !$("#zone-filtres").innerHTML) $("#zone-filtres").innerHTML = filtresHtml(m.lignes.length ? lignesClassees(m.lignes) : [], filtre);
-    $("#zone-clt").innerHTML = rendreClassement(lignes, { filtre, neuf: dernier });
+    $("#zone-clt").innerHTML = rendreClassement(lignes, { filtre, neuf: dernier, saut: sautPossible() ? (l) => !!heureArrivee(l.num) : null });
     if (mode() === "bouton") rendreBouton();
   }
 
@@ -984,6 +1033,7 @@ async function vueVideo(annee, id, esDemande) {
   brancherEtoiles($("#zone-clt"), () => afficher(true));
 
   // --- vidéo ---
+  let joueurPret = null;
   async function chargerVideo(url) {
     const vid = idYoutube(url);
     if (!vid) return;
@@ -1001,11 +1051,16 @@ async function vueVideo(annee, id, esDemande) {
     const auto = debutDirect && premier && premier - debutDirect > 180000 ? Math.floor((premier - debutDirect) / 1000 - 60) : 0;
     const depart = st.posVid === vid && st.pos > 5 ? Math.floor(st.pos) : debutYoutube(url) || auto;
     const YT = await chargerApiYoutube();
-    if (joueur && joueur.loadVideoById) {
-      if (joueur.getVideoData?.().video_id !== vid) joueur.cueVideoById({ videoId: vid, startSeconds: depart });
+    // Un seul lecteur : s'il est en cours de création, on attend qu'il soit prêt avant de changer de vidéo
+    // (deux lecteurs créés coup sur coup laissaient l'appli lire un lecteur mort, figé à 0:00).
+    if (!joueurPret) {
+      joueurPret = new Promise((ok) => {
+        joueur = new YT.Player("joueur", { videoId: vid, playerVars: { playsinline: 1, rel: 0, fs: 0, start: depart }, events: { onReady: () => ok(joueur) } });
+      });
       return;
     }
-    joueur = new YT.Player("joueur", { videoId: vid, playerVars: { playsinline: 1, rel: 0, fs: 0, start: depart } });
+    const j = await joueurPret;
+    if (vid === vidActive && j.getVideoData?.().video_id !== vid) j.cueVideoById({ videoId: vid, startSeconds: depart });
   }
   $("#form-lien").addEventListener("submit", (ev) => { ev.preventDefault(); chargerVideo($("#lien").value.trim()); });
 
@@ -1057,6 +1112,8 @@ async function vueVideo(annee, id, esDemande) {
     return [-2, -1, 0, 1, 2].map((k) => base + k * 864e5).sort((a, b) => proche(a) - proche(b))[0];
   }
   $("#voile-clt").addEventListener("click", fermerClt);
+  // ▶ revoir l'arrivée d'un pilote (classement sous la vidéo ou panneau plein écran)
+  ecran.addEventListener("click", (ev) => { const x = ev.target.closest("[data-saut]"); if (x) { ev.stopPropagation(); allerAuPilote(+x.dataset.saut); } }, true);
   ecran.addEventListener("submit", (ev) => {
     if (ev.target.id === "form-horloge") {
       ev.preventDefault();
@@ -1126,6 +1183,7 @@ async function vueVideo(annee, id, esDemande) {
     }
     try { majEnPiste(); } catch { }
     try { majProgression(); } catch { }
+    try { majCoupure(); } catch { }
     if (mode() === "bouton") { moteurAuto(); afficher(); }
   }, 400);
   let rechargement = null;
@@ -1200,6 +1258,17 @@ async function vueReglages() {
       <label>Retard de démarrage appris <span>${memo.lire("biaisYT", []).length ? `${(biaisYouTube() / 1000).toFixed(1).replace(".", ",")} s (sur ${memo.lire("biaisYT", []).length} calage${memo.lire("biaisYT", []).length > 1 ? "s" : ""})` : "pas encore"}</span></label>
       <p class="discret">Avec cette clé, l'appli lit l'heure de début officielle de chaque direct FFSA TV et se cale toute seule. Elle affine ensuite le petit retard de démarrage à chaque correction.</p>
     </div>
+    <h3>Affichage</h3>
+    <div class="reglages">
+      <label>Thème <span class="choix-theme">${[["auto", "Auto"], ["clair", "Clair"], ["sombre", "Sombre"]].map(([k, l]) => `<button class="bouton ${memo.lire("theme", "auto") === k ? "fort" : ""}" data-theme="${k}">${l}</button>`).join("")}</span></label>
+      <p class="discret">Auto suit le réglage du téléphone ou de la tablette.</p>
+    </div>
+    <h3>Synchro téléphone ↔ tablette</h3>
+    <div class="reglages">
+      <label>Synchroniser <span><button class="bouton ${memo.lire("synchro.active", false) ? "fort" : ""}" id="r-synchro">${memo.lire("synchro.active", false) ? "Activée" : "Activer"}</button> <button class="bouton" id="r-synchro-go" ${memo.lire("synchro.active", false) ? "" : "hidden"}>Maintenant</button></span></label>
+      <label>État <span id="r-synchro-etat">${memo.lire("synchro.erreur", null) ? `<b class="ko">${esc(memo.lire("synchro.erreur", ""))}</b>` : memo.lire("synchro.quand", null) ? `dernière synchro ${new Date(memo.lire("synchro.quand", 0)).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })}` : "jamais"}</span></label>
+      <p class="discret">Pilotes suivis, calages, réglages de chaque montée et reprise sont partagés entre tes appareils, via un Gist privé de ton compte GitHub. Le jeton GitHub de chaque appareil doit avoir l'autorisation « Gists : lecture et écriture ». Les jetons et la clé YouTube restent sur chaque appareil.</p>
+    </div>
     <h3>Surveillance</h3>
     <div class="reglages">
       ${controle ? `<label>Dernier contrôle <span>${new Date(controle.quand).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })} · <b class="${controle.ok ? "ok" : "ko"}">${controle.ok ? "tout fonctionne" : "problème"}</b></span></label>
@@ -1254,7 +1323,20 @@ async function vueReglages() {
     } catch { out.innerHTML = `<b class="ko">pas de réseau</b>`; }
   };
   $("#r-masquer").onclick = () => { resultatsVus.clear(); memo.ecrire("resultatsVus", []); vueReglages(); };
-  $("#r-reprise").onclick = () => { try { localStorage.removeItem("jkdm.reprise"); } catch { } vueReglages(); };
+  $("#r-reprise").onclick = () => { memo.ecrire("reprise", null); vueReglages(); };
+  vue.querySelectorAll("[data-theme]").forEach((b) => b.onclick = () => { memo.ecrire("theme", b.dataset.theme); appliquerTheme(); vueReglages(); });
+  const lancerSynchro = async () => {
+    $("#r-synchro-etat").textContent = "synchro…";
+    try { const n = await synchroniser(); $("#r-synchro-etat").innerHTML = `<span class="ok">OK${n ? ` · ${n} élément${n > 1 ? "s" : ""} reçu${n > 1 ? "s" : ""}` : ""}</span>`; }
+    catch (e) { $("#r-synchro-etat").innerHTML = `<b class="ko">${esc(e.message)}</b>`; }
+  };
+  $("#r-synchro").onclick = () => {
+    const actif = !memo.lire("synchro.active", false);
+    memo.ecrire("synchro.active", actif);
+    $("#r-synchro").textContent = actif ? "Activée" : "Activer"; $("#r-synchro").classList.toggle("fort", actif); $("#r-synchro-go").hidden = !actif;
+    if (actif) lancerSynchro();
+  };
+  $("#r-synchro-go").onclick = lancerSynchro;
   $("#r-maj").onclick = () => { $("#r-maj").textContent = "Mise à jour…"; mettreAJour(); };
   versionPubliee().then((v) => {
   const zone = $("#r-version");
@@ -1321,6 +1403,91 @@ async function verifierMiseAJour() {
   document.body.appendChild(b);
   $("#maj-ok").onclick = () => { $("#maj-ok").textContent = "…"; mettreAJour(); };
   $("#maj-x").onclick = () => { memo.ecrire("majIgnoree", v.version); b.remove(); };
+}
+
+// ---------- Thème clair / sombre ----------
+const sombreSysteme = matchMedia("(prefers-color-scheme: dark)");
+function appliquerTheme() {
+  const t = memo.lire("theme", "auto");
+  const sombre = t === "sombre" || (t === "auto" && sombreSysteme.matches);
+  document.documentElement.dataset.theme = sombre ? "sombre" : "clair";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", sombre ? "#14181c" : "#262b31");
+}
+appliquerTheme();
+sombreSysteme.addEventListener?.("change", appliquerTheme);
+
+// ---------- Synchro téléphone ↔ tablette ----------
+// Favoris, calages, réglages par montée, reprise… sont copiés dans un Gist privé de ton compte GitHub
+// (fichier jkd-montagne-synchro.json). Chaque appareil garde, clé par clé, la version la plus récente.
+// Le jeton GitHub doit avoir l'autorisation « Gists : lecture et écriture ».
+const SYNC_FICHIER = "jkd-montagne-synchro.json";
+let synchroMinuteur = null, synchroEnCours = null;
+function planifierSynchro() {
+  if (!memo.lire("synchro.active", false)) return;
+  clearTimeout(synchroMinuteur);
+  synchroMinuteur = setTimeout(() => synchroniser().catch(() => { }), 20000);
+}
+const brut = (k) => { try { return JSON.parse(localStorage.getItem("jkdm." + k)); } catch { return null; } };
+const ecrireBrut = (k, v) => { try { localStorage.setItem("jkdm." + k, JSON.stringify(v)); } catch { } };
+function synchroniser() {
+  if (synchroEnCours) return synchroEnCours;
+  synchroEnCours = (async () => {
+    const jeton = memo.lire("jeton", "");
+    if (!jeton) throw new Error("Pas de jeton GitHub (section Direct).");
+    const h = { Authorization: "Bearer " + jeton, Accept: "application/vnd.github+json" };
+    const api = async (chemin, opt = {}) => {
+      const r = await fetch("https://api.github.com" + chemin, { cache: "no-store", ...opt, headers: { ...h, ...(opt.headers || {}) } });
+      if (r.status === 401) throw new Error("Jeton GitHub refusé.");
+      if (r.status === 403 || r.status === 404) throw new Error("Le jeton n'a pas l'autorisation Gists (lecture et écriture).");
+      if (!r.ok) throw new Error("GitHub répond " + r.status + ".");
+      return r.json();
+    };
+    let gid = brut("synchro.gist");
+    if (!gid) {
+      const liste = await api("/gists?per_page=100");
+      gid = liste.find((g) => g.files?.[SYNC_FICHIER])?.id || null;
+    }
+    let distant = { maj: {}, donnees: {} };
+    if (gid) {
+      const g = await api("/gists/" + gid);
+      const f = g.files?.[SYNC_FICHIER];
+      let txt = f?.content || "";
+      if (f?.truncated) txt = await (await fetch(f.raw_url, { cache: "no-store" })).text();
+      try { distant = { maj: {}, donnees: {}, ...JSON.parse(txt || "{}") }; } catch { }
+    }
+    // première synchro de cet appareil : ses données existantes sont datées « très ancien »
+    const local = brut("maj") || {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k?.startsWith("jkdm.") && !SYNC_LOCAL.test(k.slice(5)) && !(k.slice(5) in local)) local[k.slice(5)] = 1;
+    }
+    let recu = 0, aEnvoyer = !gid;
+    for (const [k, t] of Object.entries(distant.maj)) {
+      if ((local[k] || 0) < t) { ecrireBrut(k, distant.donnees[k] ?? null); local[k] = t; recu++; }
+    }
+    for (const [k, t] of Object.entries(local)) if ((distant.maj[k] || 0) < t) aEnvoyer = true;
+    ecrireBrut("maj", local);
+    if (aEnvoyer) {
+      const donnees = Object.fromEntries(Object.keys(local).map((k) => [k, brut(k)]));
+      const corps = JSON.stringify({ files: { [SYNC_FICHIER]: { content: JSON.stringify({ maj: local, donnees }) } }, ...(gid ? {} : { description: "JKD Montagne — synchro des appareils", public: false }) });
+      const g = await api(gid ? "/gists/" + gid : "/gists", { method: gid ? "PATCH" : "POST", body: corps, headers: { "Content-Type": "application/json" } });
+      gid = g.id;
+    }
+    ecrireBrut("synchro.gist", gid);
+    ecrireBrut("synchro.quand", Date.now());
+    ecrireBrut("synchro.erreur", null);
+    if (recu) {
+      favoris.clear(); memo.lire("favoris", []).forEach((x) => favoris.add(x));
+      resultatsVus.clear(); memo.lire("resultatsVus", []).forEach((x) => resultatsVus.add(x));
+      if (!location.hash.startsWith("#/v/")) router();
+    }
+    return recu;
+  })().catch((e) => { ecrireBrut("synchro.erreur", e.message); throw e; }).finally(() => { synchroEnCours = null; });
+  return synchroEnCours;
+}
+if (memo.lire("synchro.active", false)) {
+  synchroniser().catch(() => { });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { clearTimeout(synchroMinuteur); synchroniser().catch(() => { }); } else synchroniser().catch(() => { }); });
 }
 
 // ---------- Démarrage ----------
