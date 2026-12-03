@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.40";
+const VERSION_APP = "1.41";
 const DATE_VERSION = "2 décembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -672,7 +672,7 @@ async function vueVideo(annee, id, esDemande) {
       const f = infoPilote(p.num);
       // Place prévue dans le groupe : meilleur essai (Course 1), cumul (Course 2 et +), essai précédent (essais).
       const pp = placePrevue(p.num);
-      box.className = "incrust inc-piste";
+      box.className = "incrust inc-piste" + (f.vhc ? " vhc" : "");
       box.innerHTML = `<div class="inc-principal"><div class="inc-haut"><span class="inc-num ${f.vhc ? "vhc" : ""}">${p.num}${f.vhc ? "<small>VHC</small>" : ""}</span><span class="inc-nom">${esc(f.pilote)} <small class="inline">${esc(f.voiture)}</small></span></div>
         <div class="inc-bas">${pp ? `<span class="inc-temps rg"><span>${pp.rg}<small class="tot">/${pp.tot}</small></span><small class="sous">groupe ${esc(f.grp)}</small></span>
         <span class="inc-ref"><small class="lab"><i class="point"></i>${esc(pp.lab)}</small><b class="tps">${chrono(pp.v)}</b></span>`
@@ -686,18 +686,18 @@ async function vueVideo(annee, id, esDemande) {
   const typeMontee = (m) => (/course/i.test(m.court) ? "C" : /essai/i.test(m.court) ? "E" : "?");
   const numMontee = (m) => +((m.court.match(/\d+/) || [0])[0]);
   function reference(num) {
-    const m = montee(), ty = typeMontee(m), n = numMontee(m);
+    const { E, m } = ctxPilote(num), ty = typeMontee(m), n = numMontee(m);
     const tps = (x) => x.lignes.find((l) => l.num === num)?.t ?? null;
     if (ty === "C" && n > 1) {
-      const p = ep.montees.find((x) => typeMontee(x) === "C" && numMontee(x) === n - 1);
+      const p = E.montees.find((x) => typeMontee(x) === "C" && numMontee(x) === n - 1);
       const t = p && tps(p); return t ? { t, court: "C" + (n - 1) } : null;
     }
     if (ty === "C" && n === 1) {
-      const ts = ep.montees.filter((x) => typeMontee(x) === "E").map(tps).filter(Boolean);
+      const ts = E.montees.filter((x) => typeMontee(x) === "E").map(tps).filter(Boolean);
       return ts.length ? { t: Math.min(...ts), court: "essais" } : null;
     }
     if (ty === "E" && n > 1) {
-      const p = ep.montees.find((x) => typeMontee(x) === "E" && numMontee(x) === n - 1);
+      const p = E.montees.find((x) => typeMontee(x) === "E" && numMontee(x) === n - 1);
       const t = p && tps(p); return t ? { t, court: "E" + (n - 1) } : null;
     }
     return null;
@@ -812,7 +812,7 @@ async function vueVideo(annee, id, esDemande) {
     const sup = (n) => `<sup>${n === 1 ? "er" : "e"}</sup>`;
     const bloc = pa
       ? `<span class="inc-temps rg ${pa.gain > 0 ? "vert" : ""}"><span>${pa.rg}${sup(pa.rg)}${pa.gain ? `<small class="gain ${pa.gain > 0 ? "vert" : "rouge"}">${pa.gain > 0 ? "▲" : "▼"}${Math.abs(pa.gain)}</small>` : ""}</span><small class="sous">${pa.cumul ? "cumul · " : ""}${pa.reste ? `${pa.reste} encore à passer` : "groupe " + esc(l.grp)}</small></span>
-        <span class="inc-ref"><small class="lab">${esc(montee().court)}</small><b class="tps ${dPrec != null && dPrec < 0 ? "vert" : ""}">${chrono(l.t)}</b>${dPrec != null ? `<small class="ec ${dPrec < 0 ? "vert" : "rouge"}">${dPrec < 0 ? "−" : "+"}${chrono(Math.abs(dPrec))} vs ${esc(prec.court)}</small>` : ""}</span>`
+        <span class="inc-ref"><small class="lab">${esc(l.vhcCourt || montee().court)}</small><b class="tps ${dPrec != null && dPrec < 0 ? "vert" : ""}">${chrono(l.t)}</b>${dPrec != null ? `<small class="ec ${dPrec < 0 ? "vert" : "rouge"}">${dPrec < 0 ? "−" : "+"}${chrono(Math.abs(dPrec))} vs ${esc(prec.court)}</small>` : ""}</span>`
       : `<span class="inc-temps">${l.t ? chrono(l.t) : "Pas de temps"}</span>
         ${rg ? `<span class="inc-place"><span><b>${rg}${sup(rg)}</b> groupe ${esc(l.grp)}</span>${sousPlace ? `<small>${sousPlace}</small>` : ""}</span>` : ""}`;
     box.innerHTML = `${tables ? `<div class="inc-tables">${tables}</div>` : ""}<div class="inc-principal">
@@ -820,6 +820,7 @@ async function vueVideo(annee, id, esDemande) {
       <div class="inc-bas">${bloc}
       ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}${sup(l.rang)}</b> ${l.vhc ? "VHC" : "scratch"}</span>${vitesse ? `<small>${vitesse} km/h</small>` : ""}</span>` : ""}</div></div>`;
     box.classList.toggle("arrive", !!pa);
+    box.classList.toggle("vhc", !!l.vhc); // bleu pour le VHC, jaune pour le CFM
     box.hidden = false;
     box.classList.remove("entre"); void box.offsetWidth; box.classList.add("entre");
     resultatJusqua = Date.now() + dureeResultat(); pisteNum = null;

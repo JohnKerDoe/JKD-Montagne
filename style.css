@@ -395,7 +395,7 @@ button.lien { background: none; border: 0; padding: 0; color: inherit; text-deco
 
 /* VHC */
 .tag-vhc { display: inline-block; font: 700 11px/1 var(--titre); letter-spacing: .04em; background: #7a5a2f; color: #fff; padding: 2px 5px; border-radius: 3px; vertical-align: 2px; }
-.inc-num.vhc { background: #c99a4f; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: .95; }
+.inc-num.vhc { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: .95; }
 .inc-num.vhc small { font-size: .42em; letter-spacing: .06em; }
 .bascule-vhc { display: inline-flex; margin: 4px 0 8px; }
 .bascule-vhc .bouton-seg { padding: 8px 18px; font: 600 16px/1 var(--titre); color: inherit; text-decoration: none; border: 2px solid var(--encre); }
@@ -403,3 +403,8 @@ button.lien { background: none; border: 0; padding: 0; color: inherit; text-deco
 .bascule-vhc .bouton-seg:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
 .bascule-vhc .bouton-seg[aria-current] { background: var(--bitume); color: var(--jaune); border-color: var(--bitume); }
 [data-theme="sombre"] .bascule-vhc .bouton-seg[aria-current] { background: var(--jaune); color: var(--bitume); border-color: var(--jaune); }
+
+/* Bandeau VHC : bleu au lieu du jaune CFM */
+.incrust.vhc { --jaune: #3d9bff; }
+.incrust.vhc .inc-num { background: rgba(37, 120, 220, .95); color: #fff; }
+.incrust.vhc .inc-tab li.moi { color: #fff; }
