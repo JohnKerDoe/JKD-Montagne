@@ -258,7 +258,7 @@ body.ecran-video { padding-bottom: env(safe-area-inset-bottom); }
 /* ---------- Bandeau compact (version 10) et transparent (version 8) ---------- */
 .incrust .inc-tables, .incrust .inc-haut, .incrust .inc-bas { background: rgba(20, 24, 28, .58); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .incrust .inc-num { background: rgba(242, 194, 0, .92); font-size: max(12px, calc(1.9 * var(--u))); }
-.incrust .inc-nom { font-size: max(11px, calc(1.6 * var(--u))); padding: 2px .6em; }
+.incrust .inc-nom { font-size: max(11px, calc(1.6 * var(--u))); padding: 2px .6em; display: flex; align-items: center; }
 .inc-nom small.inline { display: inline; margin-left: .4em; font-size: .6em; color: #c7ced4; font-weight: 500; }
 .inc-temps small.sous { display: block; font-size: .4em; font-weight: 600; margin-top: .15em; color: #c7ced4; }
 .inc-temps small.sous.mieux, .inc-bas .mieux { color: #6fdc8c; }
