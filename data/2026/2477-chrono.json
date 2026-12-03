@@ -721,6 +721,13 @@
      "t": 74207,
      "depart": 1780130981254,
      "heure": 1780131055461
+    },
+    {
+     "num": 84,
+     "t": null,
+     "depart": 1780128692981,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -1442,6 +1449,13 @@
      "t": 72546,
      "depart": 1780146573353,
      "heure": 1780146645899
+    },
+    {
+     "num": 208,
+     "t": null,
+     "depart": 1780139432816,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -2151,6 +2165,13 @@
      "t": 78012,
      "depart": 1780156081397,
      "heure": 1780156159409
+    },
+    {
+     "num": 6,
+     "t": null,
+     "depart": 1780155154276,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -2842,6 +2863,13 @@
      "t": 87557,
      "depart": 1780215871444,
      "heure": 1780215959001
+    },
+    {
+     "num": 4,
+     "t": null,
+     "depart": 1780214850491,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -3533,6 +3561,27 @@
      "t": 72920,
      "depart": 1780232044517,
      "heure": 1780232117437
+    },
+    {
+     "num": 149,
+     "t": null,
+     "depart": 1780226131449,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 132,
+     "t": null,
+     "depart": 1780227691063,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 56,
+     "t": null,
+     "depart": 1780230222433,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -4176,8 +4225,37 @@
      "t": 71631,
      "depart": 1780245767211,
      "heure": 1780245838842
+    },
+    {
+     "num": 192,
+     "t": null,
+     "depart": 1780238645954,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 118,
+     "t": null,
+     "depart": 1780240771622,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 54,
+     "t": null,
+     "depart": 1780242842178,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 9,
+     "t": null,
+     "depart": 1780243863870,
+     "heure": null,
+     "abandon": true
     }
    ]
   }
- }
+ },
+ "abandons": "2026-12-03"
 }

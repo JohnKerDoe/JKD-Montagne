@@ -476,6 +476,20 @@
      "t": 122665,
      "depart": 1781955870003,
      "heure": 1781955992668
+    },
+    {
+     "num": 386,
+     "t": null,
+     "depart": 1781953350759,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 379,
+     "t": null,
+     "depart": 1781953801211,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -1398,8 +1412,16 @@
      "t": 105053,
      "depart": 1782043028965,
      "heure": 1782043134018
+    },
+    {
+     "num": 342,
+     "t": null,
+     "depart": 1782042270719,
+     "heure": null,
+     "abandon": true
     }
    ]
   }
- }
+ },
+ "abandons": "2026-12-03"
 }

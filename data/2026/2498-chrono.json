@@ -193,6 +193,13 @@
      "t": 165834,
      "depart": 1786171841531,
      "heure": 1786172007365
+    },
+    {
+     "num": 318,
+     "t": null,
+     "depart": 1786170871476,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -374,6 +381,20 @@
      "t": 187977,
      "depart": 1786188901490,
      "heure": 1786189089467
+    },
+    {
+     "num": 376,
+     "t": null,
+     "depart": 1786186881566,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 317,
+     "t": null,
+     "depart": 1786188961124,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -730,6 +751,13 @@
      "t": 165505,
      "depart": 1786264938473,
      "heure": 1786265103978
+    },
+    {
+     "num": 311,
+     "t": null,
+     "depart": 1786264051559,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -896,5 +924,6 @@
     }
    ]
   }
- }
+ },
+ "abandons": "2026-12-03"
 }

@@ -715,6 +715,27 @@
      "t": 83621,
      "depart": 1726302602199,
      "heure": 1726302685820
+    },
+    {
+     "num": 187,
+     "t": null,
+     "depart": 1726296934529,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 194,
+     "t": null,
+     "depart": 1726298550051,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 51,
+     "t": null,
+     "depart": 1726301789600,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -1412,6 +1433,41 @@
      "t": 82478,
      "depart": 1726314604728,
      "heure": 1726314687206
+    },
+    {
+     "num": 207,
+     "t": null,
+     "depart": 1726307461225,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 193,
+     "t": null,
+     "depart": 1726308303815,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 175,
+     "t": null,
+     "depart": 1726309351727,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 157,
+     "t": null,
+     "depart": 1726310561284,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 147,
+     "t": null,
+     "depart": 1726311401922,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -2115,6 +2171,20 @@
      "t": 81966,
      "depart": 1726326903567,
      "heure": 1726326985533
+    },
+    {
+     "num": 39,
+     "t": null,
+     "depart": 1726325284922,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 18,
+     "t": null,
+     "depart": 1726324267819,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -2800,6 +2870,20 @@
      "t": 96330,
      "depart": 1726389419647,
      "heure": 1726389515977
+    },
+    {
+     "num": 189,
+     "t": null,
+     "depart": 1726384408663,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 103,
+     "t": null,
+     "depart": 1726386324808,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -3455,6 +3539,48 @@
      "t": 94793,
      "depart": 1726400943579,
      "heure": 1726401038372
+    },
+    {
+     "num": 207,
+     "t": null,
+     "depart": 1726392451253,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 169,
+     "t": null,
+     "depart": 1726392807045,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 171,
+     "t": null,
+     "depart": 1726394779839,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 105,
+     "t": null,
+     "depart": 1726396182929,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 53,
+     "t": null,
+     "depart": 1726397977707,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 3,
+     "t": null,
+     "depart": 1726399982268,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -4080,8 +4206,16 @@
      "t": 83063,
      "depart": 1726410773094,
      "heure": 1726410856157
+    },
+    {
+     "num": 103,
+     "t": null,
+     "depart": 1726409112119,
+     "heure": null,
+     "abandon": true
     }
    ]
   }
- }
+ },
+ "abandons": "2026-12-03"
 }

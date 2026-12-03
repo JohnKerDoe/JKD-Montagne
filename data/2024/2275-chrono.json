@@ -589,6 +589,27 @@
      "t": 49623,
      "depart": 1714210560000,
      "heure": 1714210609623
+    },
+    {
+     "num": 183,
+     "t": null,
+     "depart": 1714202189828,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 191,
+     "t": null,
+     "depart": 1714203481134,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 40,
+     "t": null,
+     "depart": 1714208660859,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -1178,6 +1199,20 @@
      "t": 47276,
      "depart": 1714229762397,
      "heure": 1714229809673
+    },
+    {
+     "num": 130,
+     "t": null,
+     "depart": 1714222532437,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 15,
+     "t": null,
+     "depart": 1714228233876,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -1731,6 +1766,48 @@
      "t": 47202,
      "depart": 1714237505939,
      "heure": 1714237553141
+    },
+    {
+     "num": 151,
+     "t": null,
+     "depart": 1714234923260,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 116,
+     "t": null,
+     "depart": 1714235826076,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 64,
+     "t": null,
+     "depart": 1714236570610,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 30,
+     "t": null,
+     "depart": 1714237172624,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 14,
+     "t": null,
+     "depart": 1714237472355,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 2,
+     "t": null,
+     "depart": 1714237532718,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -2807,6 +2884,20 @@
      "t": 53521,
      "depart": 1714301612251,
      "heure": 1714301665772
+    },
+    {
+     "num": 53,
+     "t": null,
+     "depart": 1714300493133,
+     "heure": null,
+     "abandon": true
+    },
+    {
+     "num": 18,
+     "t": null,
+     "depart": 1714301491689,
+     "heure": null,
+     "abandon": true
     }
    ]
   },
@@ -3354,8 +3445,16 @@
      "t": 47611,
      "depart": 1714316138116,
      "heure": 1714316185727
+    },
+    {
+     "num": 52,
+     "t": null,
+     "depart": 1714315050473,
+     "heure": null,
+     "abandon": true
     }
    ]
   }
- }
+ },
+ "abandons": "2026-12-03"
 }
