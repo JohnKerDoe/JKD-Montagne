@@ -2,8 +2,8 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.44";
-const DATE_VERSION = "2 décembre 2026";
+const VERSION_APP = "1.45";
+const DATE_VERSION = "3 décembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
 const vue = $("#vue");
@@ -75,10 +75,14 @@ async function router() {
   quitterVue();
   document.body.classList.remove("ecran-video");
   $("#choix-annee").hidden = true;
-  const [, page, a, b, c] = location.hash.split("/");
+  const [, page, a, b, c, d] = location.hash.split("/");
   window.scrollTo(0, 0);
   if (page === "e") return vueEpreuve(a, b, c);
-  if (page === "v") return vueVideo(a, b, c);
+  if (page === "v") return vueVideo(a, b, c, d);
+  if (page === "p") return vueFiche(a, b);
+  if (page === "cmp") return vueComparer(a, b, c);
+  if (page === "c") return vueChampionnat(a, b);
+  if (page === "rs") return vueResume(a, b, c);
   if (page === "f") return vueFavoris();
   if (page === "r") return vueReglages();
   return vueAccueil(page === "s" ? a : null);
@@ -167,7 +171,7 @@ function lignesClassees(lignes) {
   }
   return res;
 }
-function rendreClassement(lignes, { filtre = {}, neuf = null, saut = null } = {}) {
+function rendreClassement(lignes, { filtre = {}, neuf = null, saut = null, liens = true } = {}) {
   const q = (filtre.q || "").toLowerCase();
   const visibles = lignes.filter((l) =>
     (!filtre.serie || l.serie === filtre.serie) && (!filtre.grp || l.grp === filtre.grp) &&
@@ -179,7 +183,7 @@ function rendreClassement(lignes, { filtre = {}, neuf = null, saut = null } = {}
     if (l.serie !== serie) { serie = l.serie; html += `<div class="serie">${esc(serie)}</div>`; }
     html += `<div class="ligne ${estFavori(l.pilote) ? "fav" : ""} ${neuf === l.num ? "neuf" : ""}">
       <span class="pos">${l.rang ?? "–"}</span><span class="n">${l.num}</span>
-      <span class="qui"><b>${esc(l.pilote)}</b><small>${esc(l.voiture)} · ${esc(l.grp)} ${esc(l.cla)}</small></span>
+      <span class="qui"><b>${liens ? `<a class="lien-pilote" href="${lienPilote(l.pilote)}">${esc(l.pilote)}</a>` : esc(l.pilote)}</b><small>${esc(l.voiture)} · ${esc(l.grp)} ${esc(l.cla)}</small></span>
       <span class="t">${l.t ? chrono(l.t) : "—"}<small>${l.rang > 1 ? ecart(l.ecart) : ""}</small></span>
       ${saut && saut(l) ? `<button class="saut" data-saut="${l.num}" aria-label="Revoir l'arrivée de ${esc(l.pilote)}">▶</button>` : ""}<button class="etoile" data-fav="${esc(l.pilote)}" aria-pressed="${estFavori(l.pilote)}" aria-label="Suivre ${esc(l.pilote)}">★</button>
     </div>`;
@@ -254,7 +258,7 @@ async function vueEpreuve(annee, id, esDemande) {
   vue.innerHTML = `${bascule}
     <h2>${esc(ep.titre)}</h2>
     <p class="discret">${esc(ep.sousTitre)} · ${esc(ep.statut || "")}</p>
-    <div class="commandes"><a class="bouton fort" id="regarder">▶ Regarder avec la vidéo</a><button class="bouton" id="masquer">Masquer les résultats</button></div>
+    <div class="commandes"><a class="bouton fort" id="regarder">▶ Regarder avec la vidéo</a><a class="bouton" id="resume">📋 Résumé de la montée</a><button class="bouton" id="masquer">Masquer les résultats</button></div>
     <div class="puces" role="group" aria-label="Montées">${onglets.map((o) => `<button data-es="${o.es}" class="${o.lignes?.length ? "" : "vide"}">${o.es !== "final" && !estVhc && etatEpreuve(ep) !== "avenir" ? pastilleVideo(videoDispo(vj, id, o)) : ""}${esc(o.court)}</button>`).join("")}</div>
     <div id="infos" class="discret"></div>
     <div id="zone-filtres"></div>
@@ -270,6 +274,8 @@ async function vueEpreuve(annee, id, esDemande) {
     if (refiltres) $("#zone-filtres").innerHTML = o.lignes?.length ? filtresHtml(lignes, filtre) : "";
     $("#zone-clt").innerHTML = rendreClassement(lignes, { filtre });
     $("#regarder").href = lienVideo(o.es === "final" ? (avecTemps.at(-1)?.es || ep.montees[0]?.es || "") : o.es);
+    $("#resume").hidden = o.es === "final" || !o.lignes?.length;
+    $("#resume").href = `#/rs/${annee}/${id}/${o.es}`;
     history.replaceState(null, "", `#/e/${annee}/${id}/${o.es}`);
   };
   vue.querySelector(".puces").addEventListener("click", (ev) => {
@@ -342,7 +348,7 @@ function fusionnerVhc(ep, ch, ev, cv, vids) {
 }
 
 // ---------- Vue vidéo : classement au rythme de la vidéo ----------
-async function vueVideo(annee, id, esDemande) {
+async function vueVideo(annee, id, esDemande, sautDemande) {
   marquerBarre("saison");
   document.body.classList.add("ecran-video");
   entete("Vidéo", `#/e/${annee}/${id}`);
@@ -664,6 +670,7 @@ async function vueVideo(annee, id, esDemande) {
     signature = ""; dernierNeuf = undefined; resultatJusqua = 0; pisteNum = null; $("#incrust").hidden = true;
     return true;
   }
+  let sautEnAttente = /^p\d+$/.test(sautDemande || "") ? +sautDemande.slice(1) : null;
   const sautPossible = () => mode() === "auto" && decalageVideo() != null && !!joueur?.seekTo;
   const heureArrivee = (num) => passagesDates().find((p) => p.num === num)?.heure ?? null;
   function allerAuPilote(num) {
@@ -856,7 +863,12 @@ async function vueVideo(annee, id, esDemande) {
         <span class="inc-ref"><small class="lab">${esc(l.vhcCourt || montee().court)}</small><b class="tps ${dPrec != null && dPrec < 0 ? "vert" : ""}">${chrono(l.t)}</b>${dPrec != null ? `<small class="ec ${dPrec < 0 ? "vert" : "rouge"}">${dPrec < 0 ? "−" : "+"}${chrono(Math.abs(dPrec))} vs ${esc(prec.court)}</small>` : ""}</span>`
       : `<span class="inc-temps">${l.t ? chrono(l.t) : "Pas de temps"}</span>
         ${rg ? `<span class="inc-place"><span><b>${rg}${sup(rg)}</b> groupe ${esc(l.grp)}</span>${sousPlace ? `<small>${sousPlace}</small>` : ""}</span>` : ""}`;
-    box.innerHTML = `${tables ? `<div class="inc-tables">${tables}</div>` : ""}<div class="inc-principal">
+    // Nouveau leader : meilleur temps de sa série (ou du VHC) parmi les pilotes déjà passés, qui en détrônent un autre
+    const rivaux = lignes.filter((x) => x.serie === l.serie && x.t && x.num !== l.num);
+    const ancien = rivaux.length ? rivaux.reduce((a, b) => (b.t < a.t ? b : a)) : null;
+    const leader = memo.lire("nouveauLeader", true) && l.t && ancien && l.t < ancien.t;
+    const ruban = leader ? `<div class="leader-ruban"><span>★ NOUVEAU LEADER${l.vhc ? " VHC" : ""}</span><span>−${chrono(ancien.t - l.t)} sur ${nomCourtPilote(ancien.pilote)}</span></div>` : "";
+    box.innerHTML = `${tables ? `<div class="inc-tables">${tables}</div>` : ""}<div class="inc-principal">${ruban}
       <div class="inc-haut"><span class="inc-num ${l.vhc ? "vhc" : ""}">${l.num}${l.vhc ? "<small>VHC</small>" : ""}</span><span class="inc-nom">${esc(l.pilote)} <small class="inline">${esc(l.voiture)}</small></span></div>
       <div class="inc-bas">${bloc}
       ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}${sup(l.rang)}</b> ${l.vhc ? "VHC" : "scratch"}</span>${vitesse ? `<small>${vitesse} km/h</small>` : ""}</span>` : ""}</div></div>`;
@@ -923,7 +935,7 @@ async function vueVideo(annee, id, esDemande) {
     lignesVisibles = lignes;
     if (!$("#panneau-clt").hidden) rendrePanneauClt();
     if (forcer || !$("#zone-filtres").innerHTML) $("#zone-filtres").innerHTML = filtresHtml(m.lignes.length ? lignesClassees(m.lignes) : [], filtre);
-    $("#zone-clt").innerHTML = rendreClassement(lignes, { filtre, neuf: dernier, saut: sautPossible() ? (l) => !!heureArrivee(l.num) : null });
+    $("#zone-clt").innerHTML = rendreClassement(lignes, { filtre, neuf: dernier, saut: sautPossible() ? (l) => !!heureArrivee(l.num) : null, liens: false });
     if (mode() === "bouton") rendreBouton();
   }
 
@@ -1281,6 +1293,8 @@ async function vueVideo(annee, id, esDemande) {
     try { majEnPiste(); } catch { }
     try { majProgression(); } catch { }
     try { majCoupure(); } catch { }
+    // ▶ depuis une fiche pilote : saut à son arrivée dès que la vidéo est prête et calée
+    if (sautEnAttente && sautPossible() && heureArrivee(sautEnAttente)) { const n = sautEnAttente; sautEnAttente = null; allerA(heureArrivee(n) - 20000); }
     if (mode() === "bouton") { moteurAuto(); afficher(); }
   }, 400);
   let rechargement = null;
@@ -1316,11 +1330,13 @@ async function vueFavoris() {
       return vu ? { ep, f, vu } : null;
     }).filter(Boolean);
     const voiture = res.at(-1)?.vu.voiture || "";
-    return `<div class="pilote"><header><b>${esc(nom)}</b><button class="etoile" data-fav="${esc(nom)}" aria-pressed="true" aria-label="Ne plus suivre">★</button></header>
+    return `<div class="pilote"><header><b>${esc(nom)}</b><a class="lien-fiche" href="${lienPilote(nom)}">Fiche ›</a><button class="etoile" data-fav="${esc(nom)}" aria-pressed="true" aria-label="Ne plus suivre">★</button></header>
       <span class="discret">${esc(voiture)}</span>
       ${res.length ? `<table>${res.map((r) => `<tr><td><a href="#/e/${r.ep.debut.slice(0, 4)}/${r.ep.id}">${esc(nomCourt(r.ep.titre))}</a></td><td>${!resultatsVisibles(r.ep.id) ? `<span class="discret">Masqué</span>` : r.f ? `${r.f.pos}<sup>e</sup> · ${chrono(r.f.t)}` : "Non classé"}</td></tr>`).join("")}</table>` : `<p class="discret">Pas encore de résultat cette saison.</p>`}</div>`;
   });
-  vue.innerHTML = `<h2>Mes pilotes</h2><p class="discret">Classement final de chaque manche de la saison.</p><div class="favoris-liste">${blocs.join("")}</div>`;
+  vue.innerHTML = `<h2>Mes pilotes</h2><p class="discret">Classement final de chaque manche de la saison.</p>
+    <div class="commandes"><button class="bouton fort" id="cmp-deux">⚖ Comparer 2 pilotes</button></div><div class="favoris-liste">${blocs.join("")}</div>`;
+  $("#cmp-deux").onclick = comparerDeux;
   brancherEtoiles($(".favoris-liste"), vueFavoris);
 }
 
@@ -1358,6 +1374,7 @@ async function vueReglages() {
     </div>
     <h3>Affichage</h3>
     <div class="reglages">
+      <label>Bandeau « Nouveau leader » <span><button class="bouton ${memo.lire("nouveauLeader", true) ? "fort" : ""}" id="r-leader">${memo.lire("nouveauLeader", true) ? "Affiché" : "Masqué"}</button></span></label>
       <label>Pilotes VHC dans la vidéo <span><button class="bouton ${memo.lire("vhcVideo", true) ? "fort" : ""}" id="r-vhc">${memo.lire("vhcVideo", true) ? "Affichés" : "Masqués"}</button></span></label>
       <label>Thème <span class="choix-theme">${[["auto", "Auto"], ["clair", "Clair"], ["sombre", "Sombre"]].map(([k, l]) => `<button class="bouton ${memo.lire("theme", "auto") === k ? "fort" : ""}" data-theme="${k}">${l}</button>`).join("")}</span></label>
       <p class="discret">Auto suit le réglage du téléphone ou de la tablette.</p>
@@ -1423,6 +1440,7 @@ async function vueReglages() {
   };
   $("#r-masquer").onclick = () => { resultatsVus.clear(); memo.ecrire("resultatsVus", []); vueReglages(); };
   $("#r-reprise").onclick = () => { memo.ecrire("reprise", null); vueReglages(); };
+  $("#r-leader").onclick = () => { memo.ecrire("nouveauLeader", !memo.lire("nouveauLeader", true)); vueReglages(); };
   $("#r-vhc").onclick = () => { memo.ecrire("vhcVideo", !memo.lire("vhcVideo", true)); vueReglages(); };
   vue.querySelectorAll("[data-theme]").forEach((b) => b.onclick = () => { memo.ecrire("theme", b.dataset.theme); appliquerTheme(); vueReglages(); });
   const lancerSynchro = async () => {
@@ -1503,6 +1521,243 @@ async function verifierMiseAJour() {
   document.body.appendChild(b);
   $("#maj-ok").onclick = () => { $("#maj-ok").textContent = "…"; mettreAJour(); };
   $("#maj-x").onclick = () => { memo.ecrire("majIgnoree", v.version); b.remove(); };
+}
+
+// ======================================================================
+// Pilotes, comparateur, championnat, résumé de montée
+// ======================================================================
+const saisonsCache = {};
+// Épreuves passées d'une saison (CFM, et VHC rattachées), dans l'ordre du calendrier
+async function chargerSaison(annee) {
+  if (saisonsCache[annee]) return saisonsCache[annee];
+  const cal = await charger(`${annee}/calendrier.json`);
+  const ids = (cal?.epreuves || []).filter((e) => e.debut <= auj()).flatMap((e) => (e.vhc ? [e.id, e.vhc] : [e.id]));
+  const eps = (await Promise.all(ids.map((id) => charger(`${annee}/${id}.json`)))).filter((e) => e?.montees?.some((m) => m.lignes.length));
+  return (saisonsCache[annee] = eps);
+}
+const anneesDispo = async () => ((await charger("index.json"))?.annees || []).filter((a) => String(a) <= auj().slice(0, 4)).sort((a, b) => b - a);
+const estCourse = (m) => /course/i.test(m.court);
+const sup = (n) => `<sup>${n === 1 ? "er" : "e"}</sup>`;
+const lienPilote = (nom) => `#/p/${encodeURIComponent(nom)}`;
+const placeGroupe = (m, l) => {
+  const g = m.lignes.filter((x) => x.t && x.grp === l.grp && x.serie === l.serie).sort((a, b) => a.t - b.t);
+  return { rg: g.findIndex((x) => x.num === l.num) + 1, tot: g.length };
+};
+// Ce qu'un pilote a fait sur une épreuve
+function pilotePeut(ep, nom) {
+  const montees = ep.montees.map((m) => ({ m, l: m.lignes.find((l) => l.pilote === nom) })).filter((x) => x.l);
+  if (!montees.length) return null;
+  return { ep, montees, final: ep.final?.lignes.find((l) => l.pilote === nom) || null, l: montees.at(-1).l };
+}
+const tousLesPilotes = (eps) => {
+  const n = new Map();
+  for (const ep of eps) for (const m of ep.montees) for (const l of m.lignes) if (!n.has(l.pilote)) n.set(l.pilote, { nom: l.pilote, grp: l.grp, voiture: l.voiture, vhc: !!ep.cfm });
+  return [...n.values()];
+};
+
+// ---------- Fiche pilote ----------
+async function vueFiche(nomEnc, anneeDemandee) {
+  const nom = decodeURIComponent(nomEnc || "");
+  marquerBarre("favoris");
+  entete(esc(nom), "#/f");
+  vue.innerHTML = `<p class="vide-msg">Chargement…</p>`;
+  const annees = await anneesDispo();
+  const parAnnee = [];
+  for (const a of annees) {
+    const eps = await chargerSaison(a);
+    const res = eps.map((ep) => pilotePeut(ep, nom)).filter(Boolean);
+    if (res.length) parAnnee.push({ a, res });
+  }
+  if (!parAnnee.length) { vue.innerHTML = `<p class="vide-msg">Aucune course trouvée pour ce pilote.</p>`; return; }
+  const sel = parAnnee.find((x) => String(x.a) === String(anneeDemandee)) || parAnnee[0];
+  const der = sel.res.at(-1).l;
+  titre.innerHTML = `${esc(nom)}<small class="sous-titre">${esc(der.voiture)} · groupe ${esc(der.grp)} · n°${der.num}</small>`;
+  const visibles = sel.res.filter((r) => resultatsVisibles(r.ep.id));
+  const places = visibles.map((r) => r.final?.pos).filter(Boolean);
+  const pire = Math.max(...places, 1), mieux = Math.min(...places, pire);
+  vue.innerHTML = `
+    <div class="commandes"><button class="bouton fort" id="fp-cmp">⚖ Comparer avec…</button>
+      <button class="bouton ${estFavori(nom) ? "fort" : ""}" id="fp-fav">${estFavori(nom) ? "★ Suivi" : "☆ Suivre"}</button></div>
+    ${parAnnee.length > 1 ? `<div class="puces">${parAnnee.map((x) => `<a class="puce" href="${lienPilote(nom)}/${x.a}" ${x === sel ? 'aria-current="true"' : ""}>${x.a}</a>`).join("")}</div>` : ""}
+    <div class="carte-fp"><h3>Saison ${sel.a}</h3>
+      <p class="discret">${sel.res.length} course${sel.res.length > 1 ? "s" : ""}${places.length ? ` · meilleure place finale ${Math.min(...places)}<sup>e</sup>` : ""}${sel.res.length > visibles.length ? ` · ${sel.res.length - visibles.length} masquée${sel.res.length - visibles.length > 1 ? "s" : ""}` : ""}</p>
+      ${places.length > 1 ? `<div class="fp-courbe">${visibles.map((r) => r.final?.pos ? `<i style="height:${Math.round(20 + 80 * (pire - r.final.pos) / Math.max(1, pire - mieux))}%" title="${esc(nomCourt(r.ep.titre))} : ${r.final.pos}e"></i>` : "").join("")}</div><p class="discret">Place finale, course par course (plus haut = mieux)</p>` : ""}
+    </div>
+    ${sel.res.slice().reverse().map((r) => {
+      const ep = r.ep, idCfm = ep.cfm || ep.id, visible = resultatsVisibles(ep.id);
+      return `<div class="carte-fp"><h3><a href="#/e/${sel.a}/${ep.id}">${esc(nomCourt(ep.titre))}</a>${ep.cfm ? ` <small class="tag-vhc">VHC</small>` : ""}</h3>
+        <p class="discret">${jourMois(ep.debut).j} ${jourMois(ep.debut).m}${visible && r.final ? ` · final ${r.final.pos}<sup>e</sup> · ${chrono(r.final.t)}` : ""}</p>
+        ${visible ? `<table class="fp-table"><tr><th>Montée</th><th>Temps</th><th>Groupe</th><th></th></tr>${r.montees.map(({ m, l }) => {
+          const pg = l.t ? placeGroupe(m, l) : null;
+          const lien = ep.cfm ? `#/v/${sel.a}/${idCfm}/vhc${m.es}` : `#/v/${sel.a}/${ep.id}/${m.es}`;
+          return `<tr><td>${esc(m.court)}</td><td>${l.t ? chrono(l.t) : "—"}</td><td>${pg ? `${pg.rg}/${pg.tot}` : ""}</td><td>${l.t ? `<a class="saut" href="${lien}/p${l.num}" aria-label="Revoir l'arrivée">▶</a>` : ""}</td></tr>`;
+        }).join("")}</table>` : `<p class="discret">Résultats masqués · <a href="#/e/${sel.a}/${ep.id}">ouvrir l'épreuve</a></p>`}</div>`;
+    }).join("")}`;
+  $("#fp-fav").onclick = () => { basculerFavori(nom); vueFiche(nomEnc, anneeDemandee); };
+  $("#fp-cmp").onclick = () => choisirPilote(`Comparer ${esc(nom.split(" ")[0])} avec…`, sel.a, nom, (autre) => { location.hash = `#/cmp/${encodeURIComponent(nom)}/${encodeURIComponent(autre)}/${sel.a}`; });
+}
+
+// Volet de choix d'un pilote : recherche + suggestions (même groupe, souvent ensemble)
+async function choisirPilote(titreVolet, annee, avec, choisi) {
+  const eps = await chargerSaison(annee);
+  const pilotes = tousLesPilotes(eps).filter((p) => p.nom !== avec);
+  const ref = avec ? tousLesPilotes(eps).find((p) => p.nom === avec) : null;
+  const ensemble = (n) => eps.filter((ep) => pilotePeut(ep, n) && (!avec || pilotePeut(ep, avec))).length;
+  const sugg = (avec ? pilotes.filter((p) => p.grp === ref?.grp) : pilotes.filter((p) => estFavori(p.nom)))
+    .map((p) => ({ ...p, n: ensemble(p.nom) })).filter((p) => p.n).sort((a, b) => b.n - a.n).slice(0, 8);
+  const voile = document.createElement("div");
+  voile.className = "volet-voile";
+  voile.innerHTML = `<div class="volet" role="dialog" aria-label="${titreVolet}"><b>${titreVolet}</b>
+    <input type="search" id="volet-q" placeholder="🔍 Nom du pilote" autocomplete="off">
+    <div id="volet-liste"></div></div>`;
+  document.body.appendChild(voile);
+  const liste = (q) => {
+    const x = q ? pilotes.filter((p) => p.nom.toLowerCase().includes(q.toLowerCase())).slice(0, 12) : sugg;
+    $("#volet-liste").innerHTML = (q ? "" : `<p class="discret">${avec ? `Même groupe (${esc(ref?.grp || "")})` : "Tes pilotes"}</p>`) +
+      (x.length ? x.map((p) => `<button class="volet-ligne" data-nom="${esc(p.nom)}"><span>${esc(p.nom)}${p.vhc ? ` <small class="tag-vhc">VHC</small>` : ""}</span><small>${p.n ? `${p.n} course${p.n > 1 ? "s" : ""} ensemble` : esc(p.grp)}</small></button>`).join("") : `<p class="discret">Aucun pilote.</p>`);
+  };
+  liste("");
+  $("#volet-q").oninput = (e) => liste(e.target.value.trim());
+  voile.onclick = (e) => {
+    const b = e.target.closest("[data-nom]");
+    if (b) { voile.remove(); choisi(b.dataset.nom); } else if (e.target === voile) voile.remove();
+  };
+  nettoyage.push(() => voile.remove());
+}
+
+// ---------- Comparateur ----------
+async function vueComparer(aEnc, bEnc, anneeDemandee) {
+  const A = decodeURIComponent(aEnc || ""), B = decodeURIComponent(bEnc || "");
+  marquerBarre("favoris");
+  entete("Comparer", "#/f");
+  vue.innerHTML = `<p class="vide-msg">Chargement…</p>`;
+  const annees = await anneesDispo();
+  const annee = anneeDemandee || annees[0];
+  titre.innerHTML = `Comparer<small class="sous-titre">Saison ${annee}</small>`;
+  const eps = (await chargerSaison(annee)).filter((ep) => resultatsVisibles(ep.id));
+  const lignes = eps.map((ep) => ({ ep, a: pilotePeut(ep, A), b: pilotePeut(ep, B) })).filter((x) => x.a || x.b);
+  let fa = 0, fb = 0, ma = 0, mb = 0;
+  for (const x of lignes) {
+    if (x.a?.final && x.b?.final) x.a.final.pos < x.b.final.pos ? fa++ : fb++;
+    for (const m of x.ep.montees.filter(estCourse)) {
+      const la = m.lignes.find((l) => l.pilote === A && l.t), lb = m.lignes.find((l) => l.pilote === B && l.t);
+      if (la && lb) la.t < lb.t ? ma++ : mb++;
+    }
+  }
+  const vehicule = (n) => { const p = lignes.map((x) => (n === A ? x.a : x.b)).filter(Boolean).at(-1)?.l; return p ? `${esc(p.voiture)} · ${esc(p.grp)}` : ""; };
+  const barre = (x, y) => x + y ? `<div class="cmp-barre"><span style="flex:${x || 0.0001}">${x}</span><span style="flex:${y || 0.0001}">${y}</span></div>` : `<p class="discret">Aucune.</p>`;
+  vue.innerHTML = `
+    <div class="cmp-tete"><a href="${lienPilote(A)}"><b>${esc(A)}</b><small>${vehicule(A)}</small></a><span>vs</span><a href="${lienPilote(B)}"><b>${esc(B)}</b><small>${vehicule(B)}</small></a></div>
+    <div class="carte-fp"><h3>Face-à-face</h3>
+      <p class="discret">Classement final, épreuves courues ensemble</p>${barre(fa, fb)}
+      <p class="discret">Montées de course gagnées l'un contre l'autre</p>${barre(ma, mb)}</div>
+    <div class="carte-fp"><table class="fp-table"><tr><th>Course</th><th>${esc(A.split(" ")[0])}</th><th>${esc(B.split(" ")[0])}</th><th>Écart</th></tr>
+      ${lignes.map((x) => {
+        const pa = x.a?.final?.pos, pb = x.b?.final?.pos, ta = x.a?.final?.t, tb = x.b?.final?.t;
+        const d = ta && tb ? ta - tb : null;
+        return `<tr><td><a href="#/e/${annee}/${x.ep.id}">${esc(nomCourt(x.ep.titre))}</a></td><td class="${pa && pb && pa < pb ? "mieux" : ""}">${pa ? pa + sup(pa) : "—"}</td><td class="${pa && pb && pb < pa ? "mieux" : ""}">${pb ? pb + sup(pb) : "—"}</td><td>${d != null ? (d < 0 ? "−" : "+") + chrono(Math.abs(d)) : ""}</td></tr>`;
+      }).join("")}</table>
+      <p class="discret">Écart : temps final de ${esc(A.split(" ")[0])} moins celui de ${esc(B.split(" ")[0])}. Les épreuves dont tu as masqué les résultats ne sont pas comptées.</p></div>
+    <div class="commandes"><button class="bouton" id="cmp-autre">Changer de pilote</button></div>`;
+  $("#cmp-autre").onclick = () => choisirPilote("Comparer avec…", annee, A, (n) => { location.hash = `#/cmp/${encodeURIComponent(A)}/${encodeURIComponent(n)}/${annee}`; });
+}
+// « Comparer 2 pilotes » depuis Mes pilotes : on choisit l'un puis l'autre
+async function comparerDeux() {
+  const a = (await anneesDispo())[0];
+  choisirPilote("Premier pilote", a, null, (A) => choisirPilote(`Comparer ${esc(A.split(" ")[0])} avec…`, a, A, (B) => { location.hash = `#/cmp/${encodeURIComponent(A)}/${encodeURIComponent(B)}/${a}`; }));
+}
+
+// ---------- Championnat ----------
+// Estimation : scratch (30, 26, 22…) + groupe (10, 8, 6…) + classe (3, 2, 1) sur le classement final de chaque manche,
+// par série. Les manches dont les résultats sont masqués ne comptent pas (sauf « Tout compter »).
+const PTS_SCRATCH = [30, 26, 22, 18, 15, 12, 10, 8, 7, 6, 5, 4, 3, 2, 1], PTS_GROUPE = [10, 8, 6, 5, 4, 3, 2, 1], PTS_CLASSE = [3, 2, 1];
+function pointsManche(ep, vhc) {
+  const fl = (ep.final?.lignes || []).filter((l) => l.t);
+  const series = vhc ? { VHC: fl } : fl.reduce((o, l) => ((o[l.serie] ||= []).push(l), o), {});
+  const res = {};
+  for (const [serie, ls] of Object.entries(series)) {
+    const tri = [...ls].sort((a, b) => a.t - b.t);
+    tri.forEach((l, i) => {
+      const g = tri.filter((x) => x.grp === l.grp), c = g.filter((x) => x.cla === l.cla);
+      const p = (PTS_SCRATCH[i] || 0) + (PTS_GROUPE[g.indexOf(l)] || 0) + (l.cla ? PTS_CLASSE[c.indexOf(l)] || 0 : 0);
+      (res[serie] ||= []).push({ nom: l.pilote, voiture: l.voiture, grp: l.grp, pts: p, pos: i + 1 });
+    });
+  }
+  return res;
+}
+async function vueChampionnat(anneeDemandee, serieDemandee) {
+  marquerBarre("championnat");
+  entete("Championnat");
+  vue.innerHTML = `<p class="vide-msg">Chargement…</p>`;
+  const annees = await anneesDispo();
+  const annee = anneeDemandee || annees[0];
+  const tout = memo.lire("champTout", false);
+  const eps = await chargerSaison(annee);
+  const cfm = eps.filter((e) => !e.cfm && e.final?.lignes?.length), vhc = eps.filter((e) => e.cfm && e.final?.lignes?.length);
+  const comptees = (l) => l.filter((e) => tout || resultatsVisibles(e.id));
+  const tables = {};
+  for (const [liste, estVhc] of [[comptees(cfm), false], [comptees(vhc), true]]) {
+    for (const ep of liste) for (const [serie, ls] of Object.entries(pointsManche(ep, estVhc))) {
+      const t = (tables[serie] ||= new Map());
+      for (const x of ls) { const p = t.get(x.nom) || { ...x, pts: 0, n: 0 }; p.pts += x.pts; p.n++; p.voiture = x.voiture; p.grp = x.grp; t.set(x.nom, p); }
+    }
+  }
+  const series = ["Voitures de Sport", "Voitures de Production", "VHC"].filter((s) => tables[s]).concat(Object.keys(tables).filter((s) => !["Voitures de Sport", "Voitures de Production", "VHC"].includes(s)));
+  const serie = series.find((s) => s === decodeURIComponent(serieDemandee || "")) || series[0];
+  const nomSerie = (s) => s.replace("Voitures de ", "");
+  titre.innerHTML = `Championnat ${annee}<small class="sous-titre">${comptees(cfm).length} manche${comptees(cfm).length > 1 ? "s" : ""} comptée${comptees(cfm).length > 1 ? "s" : ""} sur ${cfm.length}</small>`;
+  const classement = serie ? [...tables[serie].values()].sort((a, b) => b.pts - a.pts) : [];
+  const manches = serie === "VHC" ? comptees(vhc) : comptees(cfm);
+  vue.innerHTML = `
+    ${annees.length > 1 ? `<div class="puces">${annees.map((a) => `<a class="puce" href="#/c/${a}" ${String(a) === String(annee) ? 'aria-current="true"' : ""}>${a}</a>`).join("")}</div>` : ""}
+    <div class="puces">${series.map((s) => `<a class="puce" href="#/c/${annee}/${encodeURIComponent(s)}" ${s === serie ? 'aria-current="true"' : ""}>${esc(nomSerie(s))}</a>`).join("")}</div>
+    ${classement.length ? `<div class="carte-fp"><table class="fp-table champ">${classement.slice(0, 40).map((p, i) => `<tr><td>${i + 1}</td><td><a href="${lienPilote(p.nom)}/${annee}"><b>${esc(p.nom)}</b></a>${estFavori(p.nom) ? " ★" : ""}<small>${esc(p.voiture)} · ${esc(p.grp)}</small></td><td>${p.n}</td><td><b>${p.pts}</b></td></tr>`).join("")}</table>
+      <p class="discret">Points calculés par l'appli : scratch (30, 26, 22…) + groupe (10, 8, 6…) + classe (3, 2, 1) sur le classement final de chaque manche. Estimation, sans les bonus ni la règle des meilleurs résultats retenus.</p></div>`
+      : `<p class="vide-msg">Aucune manche comptée. Les manches dont tu n'as pas affiché les résultats ne comptent pas.</p>`}
+    ${manches.length ? `<div class="carte-fp"><h3>Points par manche</h3>${manches.map((ep) => `<details><summary>${esc(nomCourt(ep.titre))}</summary><table class="fp-table">${(pointsManche(ep, serie === "VHC")[serie] || []).slice(0, 10).map((x) => `<tr><td>${x.pos}</td><td>${esc(x.nom)}</td><td>+${x.pts}</td></tr>`).join("")}</table></details>`).join("")}</div>` : ""}
+    <div class="commandes"><button class="bouton" id="ch-tout">${tout ? "Ne compter que les manches affichées" : `Tout compter (${cfm.length} manches)`}</button></div>`;
+  $("#ch-tout").onclick = () => { memo.ecrire("champTout", !tout); vueChampionnat(anneeDemandee, serieDemandee); };
+}
+
+// ---------- Résumé d'une montée ----------
+async function vueResume(annee, id, esTxt) {
+  marquerBarre("saison");
+  const [ep, ch] = await Promise.all([charger(`${annee}/${id}.json`), charger(`${annee}/${id}-chrono.json`)]);
+  const m = ep?.montees.find((x) => String(x.es) === String(esTxt));
+  if (!m) { vue.innerHTML = `<p class="vide-msg">Montée introuvable.</p>`; return; }
+  entete(`Résumé · ${esc(m.court)}`, `#/e/${annee}/${id}/${m.es}`);
+  titre.innerHTML = `Résumé · ${esc(m.court)}<small class="sous-titre">${esc(ep.titre)}</small>`;
+  if (!resultatsVisibles(id)) {
+    vue.innerHTML = `<p class="vide-msg">Les résultats de cette épreuve sont masqués.</p><div class="commandes"><button class="bouton fort" id="rs-voir">Voir le résumé</button></div>`;
+    $("#rs-voir").onclick = () => { montrerResultats(id); vueResume(annee, id, esTxt); };
+    return;
+  }
+  const ls = m.lignes.filter((l) => l.t);
+  const meilleurs = Object.values(ls.reduce((o, l) => ((!o[l.serie] || l.t < o[l.serie].t) && (o[l.serie] = l), o), {}));
+  const groupes = Object.values(ls.reduce((o, l) => ((!o[l.grp] || l.t < o[l.grp].t) && (o[l.grp] = l), o), {})).sort((a, b) => a.t - b.t);
+  // progrès : par rapport au meilleur temps du pilote sur les montées précédentes du week-end
+  const avant = ep.montees.slice(0, ep.montees.indexOf(m));
+  const progres = ls.map((l) => {
+    const ts = avant.map((x) => x.lignes.find((y) => y.num === l.num)?.t).filter(Boolean);
+    return ts.length ? { l, d: Math.min(...ts) - l.t } : null;
+  }).filter((x) => x && x.d > 0).sort((a, b) => b.d - a.d).slice(0, 3);
+  const cm = Object.values(ch?.montees || {}).find((x) => x.es === m.es || x.nom === m.nom);
+  const abandons = (cm?.passages || []).filter((p) => p.abandon).length;
+  const hs = (cm?.passages || []).filter((p) => p.heure).map((p) => p.heure).sort((a, b) => a - b);
+  const iv = hs.slice(1).map((h, i) => h - hs[i]), med = [...iv].sort((a, b) => a - b)[Math.floor(iv.length / 2)] || 0;
+  const arrets = iv.filter((x) => x > Math.max(180000, med * 5)).length;
+  const ligneV = (l) => `<a href="${lienPilote(l.pilote)}/${annee}">${esc(l.pilote)}</a>`;
+  vue.innerHTML = `
+    <div class="carte-fp resume-tete">${meilleurs.map((l) => `<p class="discret">Meilleur temps · ${esc(l.serie)}</p><div class="resume-nom">${ligneV(l)}</div><p class="discret">${esc(l.voiture)} · <b>${chrono(l.t)}</b></p>`).join("")}</div>
+    <div class="carte-fp"><h3>Vainqueurs de groupe</h3><table class="fp-table">${groupes.map((l) => `<tr><td>${esc(l.grp)}</td><td>${ligneV(l)}</td><td>${chrono(l.t)}</td></tr>`).join("")}</table></div>
+    ${progres.length ? `<div class="carte-fp"><h3>Plus gros progrès</h3><p class="discret">Par rapport à leur meilleur temps des montées précédentes</p><table class="fp-table">${progres.map((x) => `<tr><td>${ligneV(x.l)}</td><td class="mieux">−${chrono(x.d)}</td></tr>`).join("")}</table></div>` : ""}
+    <div class="carte-fp resume-chiffres"><div><b>${ls.length}</b><span>classés</span></div><div><b class="rouge">${abandons}</b><span>partis sans arriver</span></div>${hs.length > 5 ? `<div><b>${arrets}</b><span>arrêts de course</span></div>` : ""}</div>
+    <div class="commandes"><button class="bouton fort" id="rs-partager">Partager</button><a class="bouton" href="#/v/${annee}/${ep.cfm || id}/${ep.cfm ? "vhc" : ""}${m.es}">▶ Regarder la montée</a></div>`;
+  $("#rs-partager").onclick = async () => {
+    const txt = `${ep.titre} · ${m.court}\n` + meilleurs.map((l) => `🏁 ${l.serie} : ${l.pilote} ${chrono(l.t)}`).join("\n") +
+      `\n\nGroupes : ` + groupes.map((l) => `${l.grp} ${l.pilote.split(" ")[0]}`).join(", ") + (progres[0] ? `\n📈 Plus gros progrès : ${progres[0].l.pilote} (−${chrono(progres[0].d)})` : "") + `\n${ls.length} classés · ${abandons} partis sans arriver`;
+    try { if (navigator.share) await navigator.share({ title: `${nomCourt(ep.titre)} · ${m.court}`, text: txt }); else { await navigator.clipboard.writeText(txt); $("#rs-partager").textContent = "Copié ✓"; } } catch { }
+  };
 }
 
 // ---------- Thème clair / sombre ----------

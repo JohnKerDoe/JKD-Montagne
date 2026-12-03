@@ -1,10 +1,11 @@
 {
- "version": "1.44",
- "date": "30 novembre 2026",
+ "version": "1.45",
+ "date": "3 décembre 2026",
  "nouveautes": [
-  "Abandons : motif précis quand PatrickSoft le donne (« Problème mécanique »), sinon « Sortie de route / Problème mécanique » ; seuls les pilotes partis sans arriver sont affichés",
-  "Sorties de route sans spoil : le pilote apparaît en piste à son vrai départ, puis à son heure d'arrivée prévue (départ + temps de la voiture partie juste avant) un bandeau rubalise « Sortie de route / Problème mécanique » clignote",
-  "Le bandeau « Arrêt de course » attend cette heure-là pour ne rien dévoiler avant l'image",
-  "Bandeau : nom du pilote centré en hauteur dans sa case"
+  "Fiche pilote : touche un nom dans un classement (ou « Fiche › » dans Mes pilotes) ; toutes ses montées, places dans le groupe, ▶ pour revoir chaque arrivée",
+  "Comparateur de 2 pilotes : face-à-face, montées gagnées, écarts course par course",
+  "Onglet Championnat : classement estimé Sport, Production et VHC (manches affichées seulement, ou tout compter)",
+  "Résumé de la montée : meilleurs temps, vainqueurs de groupe, plus gros progrès, abandons, arrêts ; à partager",
+  "Vidéo : bandeau « ★ Nouveau leader » quand le meilleur temps de la série tombe (désactivable)"
  ]
 }
