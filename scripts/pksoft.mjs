@@ -183,7 +183,9 @@ export function lireDirect(html) {
   for (const m of suivi.matchAll(/<div class="dcc-ligne( dernier)?" data-num="(\d+)"[^>]*>([\s\S]*?)<span class="c-cumul">/g)) {
     const b = m[3];
     const temps = texte((b.match(/<span class="c-temps">([\s\S]*?)<\/span>/) || [])[1]);
-    lignes.push({ num: +m[2], dernier: !!m[1], temps, t: tempsMs(temps) });
+    // commentaire du direct (ex. « SRSG Poste 15 », « Méca au départ »), affiché pendant la course
+    const cmt = texte((b.match(/<span class="c-cmt">([\s\S]*?)<\/span>/) || [])[1]) || null;
+    lignes.push({ num: +m[2], dernier: !!m[1], temps, t: tempsMs(temps), cmt });
   }
   return { heure, montee, activite, dernier: +attr(tables[1], "data-dernier") || null, lignes };
 }

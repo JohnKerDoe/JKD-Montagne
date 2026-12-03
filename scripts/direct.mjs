@@ -95,6 +95,11 @@ async function principal() {
       const m = (s.chrono.montees[nom] ||= { es, nom, passages: [] });
       if (es && (!m.es || (m.es >= 900 && es < 900))) m.es = es;
       for (const l of d.lignes) {
+        // Commentaires (sortie de route, méca…) : texte et heure où il est apparu, gardés par pilote
+        if (l.cmt) {
+          const c = (m.commentaires ||= {});
+          if (c[l.num]?.texte !== l.cmt) { c[l.num] = { texte: l.cmt, heure: premiere ? null : estimee }; console.log(`${nom} · n°${l.num} : ${l.cmt}`); }
+        }
         if (!l.t) continue;
         const p = m.passages.find((x) => x.num === l.num);
         if (!p) {
@@ -122,7 +127,7 @@ async function principal() {
         maj: Date.now(),
         epreuves: etats.filter((s) => s.monteeEnCours).map((s) => {
           const m = s.chrono.montees[s.monteeEnCours.nom];
-          return { id: s.e.id, annee: +annee, heure: s.derniereHeure, activite: s.monteeEnCours.activite, montee: m.nom, es: m.es, passages: m.passages.map(({ num, t, heure }) => ({ num, t, heure })) };
+          return { id: s.e.id, annee: +annee, heure: s.derniereHeure, activite: s.monteeEnCours.activite, montee: m.nom, es: m.es, passages: m.passages.map(({ num, t, heure }) => ({ num, t, heure })), commentaires: m.commentaires || {} };
         }),
       });
       directModifie = false; dernierDirect = Date.now();
