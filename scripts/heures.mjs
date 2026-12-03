@@ -69,9 +69,9 @@ if (args[0] === "--epreuve") {
   const annees = args.length ? args : fs.readdirSync(DATA).filter((d) => /^\d{4}$/.test(d));
   for (const an of annees) {
     const cal = lireJson(path.join(DATA, an, "calendrier.json"), { epreuves: [] });
-    for (const e of cal.epreuves) {
-      const ep = lireJson(path.join(DATA, an, `${e.id}.json`));
-      const ch = lireJson(path.join(DATA, an, `${e.id}-chrono.json`));
+    for (const id of cal.epreuves.flatMap((e) => (e.vhc ? [e.id, e.vhc] : [e.id]))) {
+      const ep = lireJson(path.join(DATA, an, `${id}.json`));
+      const ch = lireJson(path.join(DATA, an, `${id}-chrono.json`));
       // terminée, ou restée « En direct » chez PatrickSoft alors que le week-end est passé
       const finie = ep && (ep.etat === 2 || (ep.fin && ep.fin < new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10)));
       if (finie && ep.montees.some((m) => m.lignes.length) && ch?.source !== "pksoft") cibles.push(ep);

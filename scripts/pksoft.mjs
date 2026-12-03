@@ -1,6 +1,7 @@
 // Lecture des pages de 5.pksoft.fr (PatrickSoft) — aucune dépendance.
 export const BASE_URL = "https://5.pksoft.fr";
 export const CATEGORIE_CFM = 12; // « Courses de Côte Championnat de France »
+export const CATEGORIE_COTES = 13; // « Courses de Côte » (dont les épreuves VHC)
 const UA = "Mozilla/5.0 (compatible; JKD-Montagne/1.0; +https://github.com/JohnKerDoe/JKD-Montagne)";
 
 export const pause = (ms) => new Promise((r) => setTimeout(r, ms));

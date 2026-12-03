@@ -83,9 +83,33 @@ export async function synchroSaison(annee) {
   const fichierCal = path.join(DATA, annee, "calendrier.json");
   const ancien = lireJson(fichierCal, { epreuves: [] });
   if (!calendrier.length && ancien.epreuves.length) return; // ne pas effacer en cas de page vide
+  // VHC : le Championnat de France de la Montagne VHC court le même week-end, sur la même route et dans
+  // les mêmes directs FFSA TV, mais PatrickSoft en fait une épreuve à part (catégorie « Courses de Côte »,
+  // titre avec « VHC », mêmes dates, même lieu). On la rattache à l'épreuve CFM.
+  const htmlCdc = await get(`/meetings?categorie=${pk.CATEGORIE_COTES}&annee=${annee}&vue=tableau`);
+  const vhcs = htmlCdc ? Object.values(pk.lireListe(htmlCdc)).flat().filter((x) => /\bVHC\b/i.test(x.titre)) : [];
+  const VIDES = new Set("course cote nationale regionale internationale vhc montagne".split(" "));
+  const lieux = (t) => new Set((t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\d+ ?(eme|ere|er|e)\b/g, " ").split(/[^a-z]+/).filter((w) => w.length >= 4 && !VIDES.has(w)));
+  for (const e of calendrier) {
+    const lc = lieux(e.titre);
+    const v = vhcs.find((x) => x.debut <= e.fin && x.fin >= e.debut && [...lieux(x.titre)].some((w) => lc.has(w)));
+    if (v) e.vhc = v.id;
+  }
   for (const e of calendrier) {
     const ep = await synchroEpreuve(e.base, e.id).catch((err) => { console.log("  ✗", e.titre, err.message); return null; });
     if (ep) Object.assign(e, { statut: ep.statut, etat: ep.etat, sousTitre: ep.sousTitre });
+    if (e.vhc) {
+      const v = vhcs.find((x) => x.id === e.vhc);
+      const epv = await synchroEpreuve(v.base, v.id).catch((err) => { console.log("  ✗ VHC", v.titre, err.message); return null; });
+      if (epv) {
+        console.log(`  + VHC : ${epv.titre}`);
+        // liens croisés CFM ↔ VHC dans les deux fichiers
+        for (const [f, autre] of [[e.id, { vhc: v.id }], [v.id, { cfm: e.id }]]) {
+          const fichier = path.join(DATA, annee, `${f}.json`), x = lireJson(fichier, null);
+          if (x) ecrireJson(fichier, { ...x, ...autre });
+        }
+      } else delete e.vhc;
+    }
   }
   ecrireJson(fichierCal, { annee: +annee, epreuves: calendrier });
 }
