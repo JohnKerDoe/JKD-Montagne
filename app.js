@@ -759,7 +759,7 @@ async function vueVideo(annee, id, esDemande) {
   }
   // Pilotes du groupe dans cette montée : liste de départ en direct ; classement de la montée une fois
   // l'épreuve terminée (les forfaits et non-partants n'y figurent pas).
-  const membresGroupe = (grp) => (enCours ? ordreDepart() : montee().lignes.map((l) => l.num)).filter((n) => infoPilote(n).grp === grp);
+  const membresGroupe = (grp) => (enCours ? ordreDepart() : [...montee().lignes.map((l) => l.num), ...passages().filter((p) => p.abandon).map((p) => p.num)]).filter((n) => infoPilote(n).grp === grp);
   function placePrevue(num) {
     const f = infoPilote(num), r = valeurRef(num);
     if (!r || !f.grp) return null;
