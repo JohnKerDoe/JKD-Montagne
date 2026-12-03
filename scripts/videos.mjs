@@ -137,7 +137,9 @@ function associer(video, eps) {
 const base = process.env.YT_CLE ? { chaine: null, epreuves: {} } : lireJson(FICHIER, { chaine: null, epreuves: {} });
 const { idChaine, videos } = process.env.YT_CLE ? await toutesLesVideos() : await videosRecentes();
 console.log(`Chaîne ${idChaine || "?"} : ${videos.length} vidéos lues (${process.env.YT_CLE ? "API" : "RSS"})`);
-const eps = epreuves();
+const toutes = epreuves();
+// Les vidéos sont rattachées aux montées CFM ; les épreuves VHC (même week-end, mêmes directs) en profitent via leur épreuve CFM.
+const eps = toutes.filter((e) => !e.cfm);
 let ajouts = 0, sans = 0;
 for (const v of videos) {
   const as = associer(v, eps);

@@ -1,11 +1,11 @@
 {
- "version": "1.39",
+ "version": "1.40",
  "date": "30 novembre 2026",
  "nouveautes": [
-  "Arrêt de course : petit bandeau en bas à gauche avec « Passer ⏭ », détecté dès 3 min sans arrivée",
-  "▶ Revoir l'arrivée d'un pilote : touche ▶ dans le classement (ou un pilote dans le panneau plein écran), la vidéo saute 20 s avant",
-  "⏭ Reprise de la course : pendant une interruption (sortie de route, drapeau rouge), un bouton saute au redémarrage",
-  "Thème sombre (Réglages → Affichage : Auto, Clair, Sombre)",
-  "Synchro téléphone ↔ tablette : pilotes suivis, calages, réglages et reprise partagés via GitHub"
+  "VHC : le Championnat de France de la Montagne VHC est intégré (2025 et 2026, 21 épreuves)",
+  "Page de l'épreuve : bascule CFM / VHC ; dans la saison, « + VHC » sur les manches concernées",
+  "Vidéo : les pilotes VHC apparaissent dans l'incrustation (numéro doré), classés à part dans le championnat VHC",
+  "Réglages → Affichage : afficher ou masquer les pilotes VHC dans la vidéo",
+  "Arrêt de course : petit bandeau en bas à gauche avec « Passer ⏭ », détecté dès 3 min sans arrivée"
  ]
 }

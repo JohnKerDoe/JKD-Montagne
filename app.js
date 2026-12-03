@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.39";
+const VERSION_APP = "1.40";
 const DATE_VERSION = "2 décembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -147,7 +147,7 @@ async function vueAccueil(anneeDemandee) {
       <span class="etiquette avenir">Prévu</span></div></li>`;
     return `<li class="${etat === "termine" ? "passee" : ""}"><a href="#/e/${annee}/${e.id}">
       <span class="date"><span>${d.j}</span>${d.m}</span>
-      <span><span class="titre">${esc(nomCourt(e.titre))}</span><br><span class="club">${esc(e.titre)}</span></span>
+      <span><span class="titre">${esc(nomCourt(e.titre))}${e.vhc ? ` <small class="tag-vhc">+ VHC</small>` : ""}</span><br><span class="club">${esc(e.titre)}</span></span>
       <span class="etiquette ${etat}">${lab}</span></a></li>`;
   }).join("")}</ul>` : `<p class="vide-msg">Aucune manche publiée pour ${annee}.</p>`;
   vue.innerHTML = html;
@@ -225,15 +225,21 @@ async function vueEpreuve(annee, id, esDemande) {
   const [ep, vj] = await Promise.all([charger(`${annee}/${id}.json`), charger("videos.json")]);
   if (!ep) { vue.innerHTML = `<p class="vide-msg">Cette épreuve n'est pas encore disponible.</p>`; return; }
   entete(esc(nomCourt(ep.titre)), "#/s/" + annee);
+  // Bascule CFM / VHC (même week-end). Les vidéos sont celles de l'épreuve CFM.
+  const idCfm = ep.cfm || +id, estVhc = !!ep.cfm;
+  const bascule = ep.vhc || ep.cfm ? `<div class="mode bascule-vhc" role="group" aria-label="Championnat">
+      <a class="bouton-seg" ${estVhc ? `href="#/e/${annee}/${idCfm}"` : `aria-current="true"`}>CFM</a>
+      <a class="bouton-seg" ${estVhc ? `aria-current="true"` : `href="#/e/${annee}/${ep.vhc}"`}>VHC</a></div>` : "";
+  const lienVideo = (es) => estVhc ? `#/v/${annee}/${idCfm}/vhc${es}` : `#/v/${annee}/${id}/${es}`;
 
   // Anti-spoil : les résultats d'une course restent masqués tant qu'on ne demande pas à les voir.
   if (!resultatsVisibles(id) && etatEpreuve(ep) !== "avenir" && ep.montees.some((m) => m.lignes.length)) {
-    vue.innerHTML = `
+    vue.innerHTML = `${bascule}
       <h2>${esc(ep.titre)}</h2>
       <p class="discret">${esc(ep.sousTitre)}</p>
-      <div class="commandes"><a class="bouton fort" href="#/v/${annee}/${id}/${ep.montees[0]?.es ?? ""}">▶ Regarder avec la vidéo</a></div>
+      <div class="commandes"><a class="bouton fort" href="${lienVideo(ep.montees[0]?.es ?? "")}">▶ Regarder avec la vidéo</a></div>
       <h3>Programme</h3>
-      <ul class="saison programme">${ep.montees.map((m) => `<li><a href="#/v/${annee}/${id}/${m.es}"><span class="date"><span style="font-size:20px">${esc(m.heure || "")}</span>${esc((m.jour || "").split(" ")[0] || "")}</span><span><span class="titre">${esc(m.nom || m.court)}</span><br><span class="club">${m.km ? m.km + " km" : ""}</span></span>${videoDispo(vj, id, m) ? `<span class="etiquette dispo">▶ Vidéo</span>` : `<span class="etiquette indispo">Pas de vidéo</span>`}</a></li>`).join("")}</ul>
+      <ul class="saison programme">${ep.montees.map((m) => `<li><a href="${lienVideo(m.es)}"><span class="date"><span style="font-size:20px">${esc(m.heure || "")}</span>${esc((m.jour || "").split(" ")[0] || "")}</span><span><span class="titre">${esc(m.nom || m.court)}</span><br><span class="club">${m.km ? m.km + " km" : ""}</span></span>${estVhc ? "" : videoDispo(vj, id, m) ? `<span class="etiquette dispo">▶ Vidéo</span>` : `<span class="etiquette indispo">Pas de vidéo</span>`}</a></li>`).join("")}</ul>
       <div class="aide" style="margin-top:16px"><p><b>Résultats masqués</b></p><p>Pour ne rien te gâcher si tu regardes la course en différé.</p>
         <button class="bouton" id="voir-resultats">Voir les résultats</button></div>`;
     $("#voir-resultats").onclick = () => { montrerResultats(id); vueEpreuve(annee, id, esDemande); };
@@ -245,11 +251,11 @@ async function vueEpreuve(annee, id, esDemande) {
   let choix = esDemande ? (esDemande === "final" ? "final" : +esDemande) : (ep.final?.lignes?.length ? "final" : (avecTemps.at(-1) || onglets[0] || {}).es);
   const filtre = { ...memo.lire("filtre", {}), q: "" };
 
-  vue.innerHTML = `
+  vue.innerHTML = `${bascule}
     <h2>${esc(ep.titre)}</h2>
     <p class="discret">${esc(ep.sousTitre)} · ${esc(ep.statut || "")}</p>
     <div class="commandes"><a class="bouton fort" id="regarder">▶ Regarder avec la vidéo</a><button class="bouton" id="masquer">Masquer les résultats</button></div>
-    <div class="puces" role="group" aria-label="Montées">${onglets.map((o) => `<button data-es="${o.es}" class="${o.lignes?.length ? "" : "vide"}">${o.es !== "final" && etatEpreuve(ep) !== "avenir" ? pastilleVideo(videoDispo(vj, id, o)) : ""}${esc(o.court)}</button>`).join("")}</div>
+    <div class="puces" role="group" aria-label="Montées">${onglets.map((o) => `<button data-es="${o.es}" class="${o.lignes?.length ? "" : "vide"}">${o.es !== "final" && !estVhc && etatEpreuve(ep) !== "avenir" ? pastilleVideo(videoDispo(vj, id, o)) : ""}${esc(o.court)}</button>`).join("")}</div>
     <div id="infos" class="discret"></div>
     <div id="zone-filtres"></div>
     <div id="zone-clt"></div>`;
@@ -263,7 +269,7 @@ async function vueEpreuve(annee, id, esDemande) {
     if (o.es === "final") { const t1 = {}; lignes.forEach((l) => { t1[l.serie] ??= l.t; l.ecart = l.t - t1[l.serie]; }); }
     if (refiltres) $("#zone-filtres").innerHTML = o.lignes?.length ? filtresHtml(lignes, filtre) : "";
     $("#zone-clt").innerHTML = rendreClassement(lignes, { filtre });
-    $("#regarder").href = `#/v/${annee}/${id}/${o.es === "final" ? (avecTemps.at(-1)?.es || ep.montees[0]?.es || "") : o.es}`;
+    $("#regarder").href = lienVideo(o.es === "final" ? (avecTemps.at(-1)?.es || ep.montees[0]?.es || "") : o.es);
     history.replaceState(null, "", `#/e/${annee}/${id}/${o.es}`);
   };
   vue.querySelector(".puces").addEventListener("click", (ev) => {
@@ -297,6 +303,36 @@ function chargerApiYoutube() {
   return apiYoutube;
 }
 
+// ---------- VHC : même week-end, mêmes directs ----------
+// PatrickSoft publie le Championnat de France de la Montagne VHC comme une épreuve à part (n° 3xx, autre
+// programme). Pour la vidéo, chaque passage VHC est rangé dans la montée CFM pendant laquelle il a eu lieu
+// (d'après les directs rattachés, sinon les heures de la montée), avec la série « VHC » : il est classé
+// à part, dans le championnat VHC.
+function fusionnerVhc(ep, ch, ev, cv, vids) {
+  const grpsCfm = new Set(ep.montees.flatMap((m) => m.lignes.map((l) => l.grp)));
+  const fen = ep.montees.map((m) => {
+    const cm = Object.values(ch.montees || {}).find((x) => x.es === m.es || x.nom === m.nom);
+    const hs = (cm?.passages || []).filter((p) => p.heure).map((p) => p.heure);
+    const v = (Object.entries(vids || {}).find(([k, x]) => +k === m.es || x.nom === m.nom)?.[1]?.videos || [])
+      .filter((x) => x.debut).map((x) => [x.debut, x.fin || x.debut + (x.duree || 0)]);
+    return { m, cm, w: v.length ? v : hs.length ? [[Math.min(...hs) - 12e5, Math.max(...hs) + 12e5]] : [] };
+  }).filter((x) => x.cm && x.w.length);
+  let n = 0;
+  for (const vm of Object.values(cv.montees || {})) {
+    const mv = ev.montees.find((x) => x.es === vm.es || x.nom === vm.nom); if (!mv) continue;
+    for (const p of vm.passages || []) {
+      if (!p.heure) continue;
+      const f = fen.find((x) => x.w.some(([a, b]) => p.heure >= a && p.heure <= b));
+      const l = mv.lignes.find((x) => x.num === p.num);
+      if (!f || !l || f.m.lignes.some((x) => x.num === p.num)) continue;
+      f.m.lignes.push({ ...l, serie: "VHC", grp: grpsCfm.has(l.grp) ? l.grp + " VHC" : l.grp, vhc: true, vhcEs: mv.es, vhcCourt: mv.court });
+      f.cm.passages.push({ ...p });
+      n++;
+    }
+  }
+  return n;
+}
+
 // ---------- Vue vidéo : classement au rythme de la vidéo ----------
 async function vueVideo(annee, id, esDemande) {
   marquerBarre("saison");
@@ -307,6 +343,19 @@ async function vueVideo(annee, id, esDemande) {
   if (!ep) { vue.innerHTML = `<p class="vide-msg">Cette épreuve n'est pas encore disponible.</p>`; return; }
   entete(esc(nomCourt(ep.titre)), `#/e/${annee}/${id}`);
   const enCours = etatEpreuve(ep) === "encours";
+  // VHC du même week-end (réglage « Pilotes VHC dans la vidéo », activé par défaut)
+  let epVhc = null;
+  const avecVhc = async () => {
+    if (!ep.vhc || !memo.lire("vhcVideo", true) || !chronoData?.montees) return;
+    const [ev, cv] = await Promise.all([charger(`${annee}/${ep.vhc}.json`), charger(`${annee}/${ep.vhc}-chrono.json`)]);
+    if (ev && cv?.montees && fusionnerVhc(ep, chronoData, ev, cv, videosFFSA?.epreuves?.[id])) epVhc = ev;
+  };
+  await avecVhc();
+  // Lien depuis la page VHC (« vhc3 ») : la montée CFM où ont roulé le plus de VHC de cette montée
+  if (/^vhc\d+$/.test(esDemande || "")) {
+    const ev = +esDemande.slice(3), compte = (m) => m.lignes.filter((l) => l.vhcEs === ev).length;
+    esDemande = String([...ep.montees].sort((a, b) => compte(b) - compte(a))[0]?.es ?? "");
+  }
 
   let es = +esDemande || (resultatsVisibles(id) ? (ep.montees.filter((m) => m.lignes.length).at(-1) || ep.montees[0]) : ep.montees[0])?.es;
   const filtre = { ...memo.lire("filtre", {}), q: "" };
@@ -624,7 +673,7 @@ async function vueVideo(annee, id, esDemande) {
       // Place prévue dans le groupe : meilleur essai (Course 1), cumul (Course 2 et +), essai précédent (essais).
       const pp = placePrevue(p.num);
       box.className = "incrust inc-piste";
-      box.innerHTML = `<div class="inc-principal"><div class="inc-haut"><span class="inc-num">${p.num}</span><span class="inc-nom">${esc(f.pilote)} <small class="inline">${esc(f.voiture)}</small></span></div>
+      box.innerHTML = `<div class="inc-principal"><div class="inc-haut"><span class="inc-num ${f.vhc ? "vhc" : ""}">${p.num}${f.vhc ? "<small>VHC</small>" : ""}</span><span class="inc-nom">${esc(f.pilote)} <small class="inline">${esc(f.voiture)}</small></span></div>
         <div class="inc-bas">${pp ? `<span class="inc-temps rg"><span>${pp.rg}<small class="tot">/${pp.tot}</small></span><small class="sous">groupe ${esc(f.grp)}</small></span>
         <span class="inc-ref"><small class="lab"><i class="point"></i>${esc(pp.lab)}</small><b class="tps">${chrono(pp.v)}</b></span>`
         : `<span class="inc-ref"><small class="lab"><i class="point"></i>En piste</small><b class="tps">${f.grp ? "Groupe " + esc(f.grp) : "&nbsp;"}</b></span>`}</div></div>`;
@@ -655,15 +704,21 @@ async function vueVideo(annee, id, esDemande) {
   }
   // Valeur de classement avant la montée : Course 1 → meilleur essai ; Course N → cumul des 2 meilleures
   // montées de course déjà faites ; Essai N → meilleur des essais précédents. k = nb de montées comptées.
+  // Épreuve et montée « à soi » d'un pilote : celles du VHC pour un pilote VHC
+  const ctxPilote = (num) => {
+    const l = montee().lignes.find((x) => x.num === num);
+    const mv = l?.vhc && epVhc ? epVhc.montees.find((x) => x.es === l.vhcEs) : null;
+    return mv ? { E: epVhc, m: mv } : { E: ep, m: montee() };
+  };
   function valeurRef(num) {
-    const m = montee(), ty = typeMontee(m), n = numMontee(m);
+    const { E, m } = ctxPilote(num), ty = typeMontee(m), n = numMontee(m);
     const tps = (x) => x.lignes.find((l) => l.num === num)?.t ?? null;
     if (ty === "C" && n > 1) {
-      const ts = ep.montees.filter((x) => typeMontee(x) === "C" && numMontee(x) < n).map(tps).filter(Boolean).sort((a, b) => a - b);
+      const ts = E.montees.filter((x) => typeMontee(x) === "C" && numMontee(x) < n).map(tps).filter(Boolean).sort((a, b) => a - b);
       return ts.length ? { v: ts.length >= 2 ? ts[0] + ts[1] : ts[0], k: Math.min(2, ts.length), lab: "Cumul" } : null;
     }
     if (ty !== "C" && ty !== "E") return null;
-    const es = ep.montees.filter((x) => typeMontee(x) === "E" && (ty === "C" || numMontee(x) < n)).map(tps).filter(Boolean);
+    const es = E.montees.filter((x) => typeMontee(x) === "E" && (ty === "C" || numMontee(x) < n)).map(tps).filter(Boolean);
     return es.length ? { v: Math.min(...es), k: 1, lab: ty === "E" && n === 2 ? "Essai 1" : "Meilleur essai" } : null;
   }
   // Pilotes du groupe dans cette montée : liste de départ en direct ; classement de la montée une fois
@@ -679,8 +734,8 @@ async function vueVideo(annee, id, esDemande) {
   // Place réelle à l'arrivée parmi les pilotes du groupe déjà passés (temps de la montée, ou cumul à partir
   // de la Course 2), et places gagnées par rapport à leur classement d'avant (même pilotes).
   function placeArrivee(lignes, l) {
-    const m = montee(), cumul = typeMontee(m) === "C" && numMontee(m) >= 2;
-    const avant = ep.montees.filter((y) => typeMontee(y) === "C" && numMontee(y) < numMontee(m));
+    const { E, m } = ctxPilote(l.num), cumul = typeMontee(m) === "C" && numMontee(m) >= 2;
+    const avant = E.montees.filter((y) => typeMontee(y) === "C" && numMontee(y) < numMontee(m));
     const apres = (x) => {
       if (!cumul) return x.t;
       const ts = [...avant.map((y) => y.lignes.find((z) => z.num === x.num)?.t).filter(Boolean), x.t].sort((a, b) => a - b);
@@ -761,9 +816,9 @@ async function vueVideo(annee, id, esDemande) {
       : `<span class="inc-temps">${l.t ? chrono(l.t) : "Pas de temps"}</span>
         ${rg ? `<span class="inc-place"><span><b>${rg}${sup(rg)}</b> groupe ${esc(l.grp)}</span>${sousPlace ? `<small>${sousPlace}</small>` : ""}</span>` : ""}`;
     box.innerHTML = `${tables ? `<div class="inc-tables">${tables}</div>` : ""}<div class="inc-principal">
-      <div class="inc-haut"><span class="inc-num">${l.num}</span><span class="inc-nom">${esc(l.pilote)} <small class="inline">${esc(l.voiture)}</small></span></div>
+      <div class="inc-haut"><span class="inc-num ${l.vhc ? "vhc" : ""}">${l.num}${l.vhc ? "<small>VHC</small>" : ""}</span><span class="inc-nom">${esc(l.pilote)} <small class="inline">${esc(l.voiture)}</small></span></div>
       <div class="inc-bas">${bloc}
-      ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}${sup(l.rang)}</b> scratch</span>${vitesse ? `<small>${vitesse} km/h</small>` : ""}</span>` : ""}</div></div>`;
+      ${l.rang ? `<span class="inc-scratch"><span><b>${l.rang}${sup(l.rang)}</b> ${l.vhc ? "VHC" : "scratch"}</span>${vitesse ? `<small>${vitesse} km/h</small>` : ""}</span>` : ""}</div></div>`;
     box.classList.toggle("arrive", !!pa);
     box.hidden = false;
     box.classList.remove("entre"); void box.offsetWidth; box.classList.add("entre");
@@ -1189,6 +1244,7 @@ async function vueVideo(annee, id, esDemande) {
   let rechargement = null;
   if (enCours) rechargement = setInterval(async () => {
     [ep, chronoData] = await Promise.all([charger(`${annee}/${id}.json`, { frais: true }), charger(`${annee}/${id}-chrono.json`, { frais: true })]);
+    await avecVhc();
     afficher(true);
   }, 60000);
   nettoyage.push(() => { cancelAnimationFrame(imageChrono); clearInterval(minuteur); clearInterval(rechargement); clearInterval(sondeDirect); clearTimeout(minuteurIncrust); try { joueur?.destroy(); } catch { } joueur = null; });
@@ -1260,6 +1316,7 @@ async function vueReglages() {
     </div>
     <h3>Affichage</h3>
     <div class="reglages">
+      <label>Pilotes VHC dans la vidéo <span><button class="bouton ${memo.lire("vhcVideo", true) ? "fort" : ""}" id="r-vhc">${memo.lire("vhcVideo", true) ? "Affichés" : "Masqués"}</button></span></label>
       <label>Thème <span class="choix-theme">${[["auto", "Auto"], ["clair", "Clair"], ["sombre", "Sombre"]].map(([k, l]) => `<button class="bouton ${memo.lire("theme", "auto") === k ? "fort" : ""}" data-theme="${k}">${l}</button>`).join("")}</span></label>
       <p class="discret">Auto suit le réglage du téléphone ou de la tablette.</p>
     </div>
@@ -1324,6 +1381,7 @@ async function vueReglages() {
   };
   $("#r-masquer").onclick = () => { resultatsVus.clear(); memo.ecrire("resultatsVus", []); vueReglages(); };
   $("#r-reprise").onclick = () => { memo.ecrire("reprise", null); vueReglages(); };
+  $("#r-vhc").onclick = () => { memo.ecrire("vhcVideo", !memo.lire("vhcVideo", true)); vueReglages(); };
   vue.querySelectorAll("[data-theme]").forEach((b) => b.onclick = () => { memo.ecrire("theme", b.dataset.theme); appliquerTheme(); vueReglages(); });
   const lancerSynchro = async () => {
     $("#r-synchro-etat").textContent = "synchro…";
