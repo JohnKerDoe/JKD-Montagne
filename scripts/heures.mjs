@@ -22,6 +22,17 @@ function dateDuJour(jour, annee) {
   return `${annee}-${String(MOIS[m[2]]).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
 }
 
+// Motifs précis de l'onglet Abandons (« Problème mécanique »…). Seuls comptent les pilotes partis sans
+// arriver (départ connu) : ceux qui ont abandonné entre deux montées ne sont jamais affichés.
+async function motifs(ep, ch) {
+  await pk.pause(DELAI);
+  const r = await pk.telecharger(`/meeting/${ep.base}/${ep.id}/abandons`).catch(() => null);
+  const tous = r?.texte ? pk.lireAbandons(r.texte) : {};
+  const partis = new Set(Object.values(ch.montees).flatMap((m) => m.passages.filter((p) => p.abandon).map((p) => p.num)));
+  ch.motifs = Object.fromEntries(Object.entries(tous).filter(([n]) => partis.has(+n)));
+  console.log(`  motifs : ${Object.keys(ch.motifs).length} (${Object.entries(ch.motifs).map(([n, m]) => n + " " + m).join(", ")})`);
+}
+
 // Passage d'un abandon : départ seul. Son jour est celui où le départ tombe au milieu des autres passages
 // de la montée (une montée peut être à cheval sur deux jours).
 function abandon(num, depart, passages, jour) {
@@ -79,7 +90,8 @@ if (args[0] === "--abandons") {
     const cal = lireJson(path.join(DATA, an, "calendrier.json"), { epreuves: [] });
     for (const id of cal.epreuves.flatMap((e) => (e.vhc ? [e.id, e.vhc] : [e.id]))) {
       const fCh = path.join(DATA, an, `${id}-chrono.json`), ch = lireJson(fCh), ep = lireJson(path.join(DATA, an, `${id}.json`));
-      if (!ep || ch?.source !== "pksoft" || ch.abandons || n >= MAX_EPREUVES) continue;
+      if (!ep || ch?.source !== "pksoft" || (ch.abandons && ch.motifs) || n >= MAX_EPREUVES) continue;
+      if (ch.abandons) { await motifs(ep, ch); fs.writeFileSync(fCh, JSON.stringify(ch, null, 1)); continue; }
       n++;
       console.log(ep.titre);
       const inscrits = new Set(ep.departs.flatMap((d) => d.ordre.map((o) => o.num)));
@@ -94,6 +106,7 @@ if (args[0] === "--abandons") {
         }
       }
       ch.abandons = new Date().toISOString().slice(0, 10);
+      await motifs(ep, ch);
       fs.writeFileSync(fCh, JSON.stringify(ch, null, 1));
       console.log(`  ✓ ${ajout} abandon(s) ajouté(s), ${fiches.size} fiches lues`);
     }

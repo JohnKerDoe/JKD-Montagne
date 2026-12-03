@@ -1,11 +1,10 @@
 {
- "version": "1.43",
+ "version": "1.44",
  "date": "30 novembre 2026",
  "nouveautes": [
+  "Abandons : motif précis quand PatrickSoft le donne (« Problème mécanique »), sinon « Sortie de route / Problème mécanique » ; seuls les pilotes partis sans arriver sont affichés",
   "Sorties de route sans spoil : le pilote apparaît en piste à son vrai départ, puis à son heure d'arrivée prévue (départ + temps de la voiture partie juste avant) un bandeau rubalise « Sortie de route / Problème mécanique » clignote",
   "Le bandeau « Arrêt de course » attend cette heure-là pour ne rien dévoiler avant l'image",
-  "Bandeau : nom du pilote centré en hauteur dans sa case",
-  "Bandeau VHC en bleu (le CFM reste en jaune)",
-  "VHC : montée et référence du pilote VHC (ex. « Course 2 · −1.754 vs C1 ») dans le bandeau"
+  "Bandeau : nom du pilote centré en hauteur dans sa case"
  ]
 }

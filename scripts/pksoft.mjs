@@ -190,6 +190,21 @@ export function lireDirect(html) {
   return { heure, montee, activite, dernier: +attr(tables[1], "data-dernier") || null, lignes };
 }
 
+// ---------- Onglet Abandons : motif par pilote (seulement les motifs précis) ----------
+// /meeting/<base>/<id>/abandons  →  { 117: "Problème mécanique", … }
+export function lireAbandons(html) {
+  const motifs = {};
+  const liens = [...html.matchAll(/\/pilote\/(\d+)/g)];
+  for (let i = 0; i < liens.length; i++) {
+    const bloc = texte(html.slice(liens[i].index, liens[i + 1]?.index ?? liens[i].index + 3000)).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const num = +liens[i][1];
+    if (motifs[num]) continue;
+    if (/meca/.test(bloc)) motifs[num] = "Problème mécanique";
+    else if (/sortie de route|srsg|sortie/.test(bloc)) motifs[num] = "Sortie de route";
+  }
+  return motifs;
+}
+
 // ---------- Fiche pilote : heures exactes de départ et d'arrivée de chaque montée ----------
 // /meeting/<base>/<id>/pilote/<num>  →  [{ nom, depart: "13:13:34,084", arrivee: "13:15:51,559", t }]
 export function lirePilote(html) {

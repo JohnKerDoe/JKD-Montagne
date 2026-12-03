@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.43";
+const VERSION_APP = "1.44";
 const DATE_VERSION = "2 décembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -318,6 +318,7 @@ function fusionnerVhc(ep, ch, ev, cv, vids) {
     return { m, cm, w: v.length ? v : hs.length ? [[Math.min(...hs) - 12e5, Math.max(...hs) + 12e5]] : [] };
   }).filter((x) => x.cm && x.w.length);
   let n = 0;
+  ch.motifs = { ...(ch.motifs || {}), ...(cv.motifs || {}) };
   // infos des pilotes VHC (pour un abandon, absent des classements)
   ep.departs = [...ep.departs.filter((d) => d.nom !== "VHC"), { nom: "VHC", ordre: ev.departs.flatMap((d) => d.ordre).map((o) => ({ ...o, grp: grpsCfm.has(o.grp) ? o.grp + " VHC" : o.grp, vhc: true })) }];
   for (const vm of Object.values(cv.montees || {})) {
@@ -598,9 +599,13 @@ async function vueVideo(annee, id, esDemande) {
     const ps = passages(), k = es + "|" + ps.length;
     if (abandonsCache?.k === k) return abandonsCache.v;
     const avecT = ps.filter((p) => p.depart && p.t).sort((a, b) => a.depart - b.depart);
+    // motif précis (onglet Abandons) : seulement pour la dernière montée où le pilote est parti sans arriver
+    const motifs = chronoData?.motifs || {};
+    const dernier = (num) => Math.max(0, ...Object.values(chronoData?.montees || {}).flatMap((m) => m.passages.filter((x) => x.num === num && x.abandon).map((x) => x.depart || 0)));
     const v = ps.filter((p) => p.abandon && p.depart).map((p) => {
       const t = avecT.filter((x) => x.depart < p.depart).at(-1)?.t ?? avecT[0]?.t;
-      return t ? { num: p.num, depart: p.depart, heure: p.depart + t, t, abandon: true, vhcCourt: p.vhcCourt } : null;
+      const motif = motifs[p.num] && p.depart >= dernier(p.num) ? motifs[p.num] : null;
+      return t ? { num: p.num, depart: p.depart, heure: p.depart + t, t, abandon: true, vhcCourt: p.vhcCourt, motif } : null;
     }).filter(Boolean);
     abandonsCache = { k, v };
     return v;
@@ -610,7 +615,7 @@ async function vueVideo(annee, id, esDemande) {
     box.className = "incrust inc-piste abandon" + (f.vhc ? " vhc" : "");
     box.innerHTML = `<div class="inc-principal"><div class="inc-haut"><span class="inc-num ${f.vhc ? "vhc" : ""}">${a.num}${f.vhc ? "<small>VHC</small>" : ""}</span><span class="inc-nom">${esc(f.pilote)} <small class="inline">${esc(f.voiture)}</small></span></div>
       <div class="inc-bas"><span class="inc-temps rg"><span>–</span><small class="sous">${f.grp ? "groupe " + esc(f.grp) : ""}</small></span>
-      <span class="inc-ref"><small class="lab">${esc(a.vhcCourt || f.vhcCourt || montee().court)}</small><b class="tps sortie">Sortie de route<br>Problème mécanique</b></span></div></div>`;
+      <span class="inc-ref"><small class="lab">${esc(a.vhcCourt || f.vhcCourt || montee().court)}</small><b class="tps sortie">${a.motif ? esc(a.motif) : "Sortie de route<br>Problème mécanique"}</b></span></div></div>`;
     box.hidden = false;
     void box.offsetWidth; box.classList.add("entre");
   }
