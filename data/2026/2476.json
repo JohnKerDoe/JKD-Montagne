@@ -1,0 +1,852 @@
+{
+ "base": 1,
+ "id": 2476,
+ "titre": "9ème Course de Côte VHC de La Pommeraye 49",
+ "sousTitre": "Championnat de France de la Montagne VHC",
+ "statut": "Terminé",
+ "etat": 2,
+ "version": "639146338780000000",
+ "debut": "2026-05-15",
+ "fin": "2026-05-17",
+ "programme": [
+  {
+   "jour": "Samedi 16 Mai",
+   "es": 1,
+   "final": false,
+   "court": "Essai 1",
+   "nom": "1ère Montée d'Essai",
+   "km": 3.1,
+   "heure": "09:30",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Samedi 16 Mai",
+   "es": 2,
+   "final": false,
+   "court": "Essai 2",
+   "nom": "2ème Montée d'Essai",
+   "km": 3.1,
+   "heure": "13:30",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Samedi 16 Mai",
+   "es": 3,
+   "final": false,
+   "court": "Course 1",
+   "nom": "1ère Montée de Course",
+   "km": 3.1,
+   "heure": "15:30",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Dimanche 17 Mai",
+   "es": 4,
+   "final": false,
+   "court": "Course 2",
+   "nom": "2ème Montée de Course",
+   "km": 3.1,
+   "heure": "10:00",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Dimanche 17 Mai",
+   "es": 5,
+   "final": false,
+   "court": "Course 3",
+   "nom": "3ème Montée de Course",
+   "km": 3.1,
+   "heure": "13:00",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Dimanche 17 Mai",
+   "es": 6,
+   "final": false,
+   "court": "Course 4",
+   "nom": "4ème Montée de Course",
+   "km": 3.1,
+   "heure": "15:30",
+   "statut": "Officielle"
+  }
+ ],
+ "montees": [
+  {
+   "es": 1,
+   "court": "Essai 1",
+   "nom": "1ère Montée d'Essai",
+   "statut": "final",
+   "km": 3.1,
+   "heure": "09:30",
+   "jour": "Samedi 16 Mai",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 85883,
+     "temps": "1:25,883",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 322,
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3",
+     "t": 95954,
+     "temps": "1:35,954",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 108178,
+     "temps": "1:48,178",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 355,
+     "pilote": "LOUIS Daniel",
+     "voiture": "Géri RB 08",
+     "grp": "6/7",
+     "cla": "A3",
+     "t": 73658,
+     "temps": "1:13,658",
+     "serie": "Groupes 6/7: Course Biplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK 15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 75293,
+     "temps": "1:15,293",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 318,
+     "pilote": "RANCHET Morgane",
+     "voiture": "March 77B",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 79122,
+     "temps": "1:19,122",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 74690,
+     "temps": "1:14,690",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 2,
+   "court": "Essai 2",
+   "nom": "2ème Montée d'Essai",
+   "statut": "final",
+   "km": 3.1,
+   "heure": "13:30",
+   "jour": "Samedi 16 Mai",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 82878,
+     "temps": "1:22,878",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 322,
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3",
+     "t": 90593,
+     "temps": "1:30,593",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 100543,
+     "temps": "1:40,543",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 355,
+     "pilote": "LOUIS Daniel",
+     "voiture": "Géri RB 08",
+     "grp": "6/7",
+     "cla": "A3",
+     "t": 72036,
+     "temps": "1:12,036",
+     "serie": "Groupes 6/7: Course Biplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK 15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 72848,
+     "temps": "1:12,848",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 318,
+     "pilote": "RANCHET Morgane",
+     "voiture": "March 77B",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 74109,
+     "temps": "1:14,109",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 67062,
+     "temps": "1:07,062",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 3,
+   "court": "Course 1",
+   "nom": "1ère Montée de Course",
+   "statut": "final",
+   "km": 3.1,
+   "heure": "15:30",
+   "jour": "Samedi 16 Mai",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 80075,
+     "temps": "1:20,075",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 322,
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3",
+     "t": 89069,
+     "temps": "1:29,069",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 97331,
+     "temps": "1:37,331",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 355,
+     "pilote": "LOUIS Daniel",
+     "voiture": "Géri RB 08",
+     "grp": "6/7",
+     "cla": "A3",
+     "t": 71623,
+     "temps": "1:11,623",
+     "serie": "Groupes 6/7: Course Biplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK 15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 71790,
+     "temps": "1:11,790",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 318,
+     "pilote": "RANCHET Morgane",
+     "voiture": "March 77B",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 72465,
+     "temps": "1:12,465",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 66270,
+     "temps": "1:06,270",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 4,
+   "court": "Course 2",
+   "nom": "2ème Montée de Course",
+   "statut": "final",
+   "km": 3.1,
+   "heure": "10:00",
+   "jour": "Dimanche 17 Mai",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 322,
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3",
+     "t": 91396,
+     "temps": "1:31,396",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 92383,
+     "temps": "1:32,383",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 99507,
+     "temps": "1:39,507",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK 15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 75405,
+     "temps": "1:15,405",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 68673,
+     "temps": "1:08,673",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 5,
+   "court": "Course 3",
+   "nom": "3ème Montée de Course",
+   "statut": "final",
+   "km": 3.1,
+   "heure": "13:00",
+   "jour": "Dimanche 17 Mai",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 82523,
+     "temps": "1:22,523",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 322,
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3",
+     "t": 92909,
+     "temps": "1:32,909",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 100462,
+     "temps": "1:40,462",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 355,
+     "pilote": "LOUIS Daniel",
+     "voiture": "Géri RB 08",
+     "grp": "6/7",
+     "cla": "A3",
+     "t": 76360,
+     "temps": "1:16,360",
+     "serie": "Groupes 6/7: Course Biplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK 15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 73446,
+     "temps": "1:13,446",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 69721,
+     "temps": "1:09,721",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 6,
+   "court": "Course 4",
+   "nom": "4ème Montée de Course",
+   "statut": "final",
+   "km": 3.1,
+   "heure": "15:30",
+   "jour": "Dimanche 17 Mai",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 81515,
+     "temps": "1:21,515",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 322,
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3",
+     "t": 91829,
+     "temps": "1:31,829",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 96323,
+     "temps": "1:36,323",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 355,
+     "pilote": "LOUIS Daniel",
+     "voiture": "Géri RB 08",
+     "grp": "6/7",
+     "cla": "A3",
+     "t": 74686,
+     "temps": "1:14,686",
+     "serie": "Groupes 6/7: Course Biplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK 15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 73559,
+     "temps": "1:13,559",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 90191,
+     "temps": "1:30,191",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  }
+ ],
+ "final": {
+  "es": null,
+  "court": "Final",
+  "nom": "Final",
+  "statut": "final",
+  "km": 18.6,
+  "heure": null,
+  "jour": null,
+  "lignes": [
+   {
+    "pos": 1,
+    "num": 324,
+    "pilote": "GODET Jean-Michel",
+    "voiture": "Volkswagen Scirocco",
+    "grp": "2",
+    "cla": "C4",
+    "t": 161590,
+    "temps": "2:41,590",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 2,
+    "num": 322,
+    "pilote": "PEYRARD Guy",
+    "voiture": "Renault 8 Gordini",
+    "grp": "2",
+    "cla": "B3",
+    "t": 180465,
+    "temps": "3:00,465",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 340,
+    "pilote": "FOURMOND Stéphane",
+    "voiture": "B.D HBR5",
+    "grp": "4",
+    "cla": "A1",
+    "t": 193654,
+    "temps": "3:13,654",
+    "serie": "Groupe 4: Grand Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 355,
+    "pilote": "LOUIS Daniel",
+    "voiture": "Géri RB 08",
+    "grp": "6/7",
+    "cla": "A3",
+    "t": 146309,
+    "temps": "2:26,309",
+    "serie": "Groupes 6/7: Course Biplace",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 311,
+    "pilote": "BONNARDEL Viviane",
+    "voiture": "Martini MK 15",
+    "grp": "8/9",
+    "cla": "C4",
+    "t": 145236,
+    "temps": "2:25,236",
+    "serie": "Groupes 8/9: Course Monoplace",
+    "annexes": [
+     "CF",
+     "F"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 307,
+    "pilote": "BUREAU Pierre-Alain",
+    "voiture": "Reynard 903",
+    "grp": "DE",
+    "cla": "JD5",
+    "t": 134943,
+    "temps": "2:14,943",
+    "serie": "Groupes D/E: Course Monoplace",
+    "annexes": [
+     "CF"
+    ]
+   }
+  ]
+ },
+ "departs": [
+  {
+   "l": 200,
+   "nom": "LISTE DES 8 CONCURRENTS AUTORISES A PRENDRE PART A LA COURSE",
+   "ordre": [
+    {
+     "num": 340,
+     "groupe": "Groupe 4: Grand Tourisme de Compétition",
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1"
+    },
+    {
+     "num": 322,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3"
+    },
+    {
+     "num": 324,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4"
+    },
+    {
+     "num": 304,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 996 GT3 Cup",
+     "grp": "GT",
+     "cla": "F9"
+    },
+    {
+     "num": 318,
+     "groupe": "Groupes 8/9: Course Monoplace",
+     "pilote": "RANCHET Morgane",
+     "voiture": "March 77B",
+     "grp": "8/9",
+     "cla": "C4"
+    },
+    {
+     "num": 311,
+     "groupe": "Groupes 8/9: Course Monoplace",
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK 15",
+     "grp": "8/9",
+     "cla": "C4"
+    },
+    {
+     "num": 355,
+     "groupe": "Groupes 6/7: Course Biplace",
+     "pilote": "LOUIS Daniel",
+     "voiture": "Géri RB 08",
+     "grp": "6/7",
+     "cla": "A3"
+    },
+    {
+     "num": 307,
+     "groupe": "Groupes D/E: Course Monoplace",
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5"
+    }
+   ]
+  }
+ ],
+ "maj": "2026-12-03T08:30:06.391Z",
+ "cfm": 2475
+}

@@ -10,6 +10,7 @@
    "club": "RHONE CEZE",
    "image": "https://5.pksoft.fr/images/BagnolsSabran_2026.jpg",
    "enCours": null,
+   "vhc": 2443,
    "statut": "Terminé",
    "etat": 2,
    "sousTitre": "Championnat de France de la Montagne"
@@ -23,6 +24,7 @@
    "club": "D'ALES",
    "image": "https://5.pksoft.fr/images/ColStPierre_2026.jpg",
    "enCours": null,
+   "vhc": 2447,
    "statut": "Terminé",
    "etat": 2,
    "sousTitre": "Championnat de France de la Montagne"
@@ -36,6 +38,7 @@
    "club": "DE LA MOSELLE",
    "image": "https://5.pksoft.fr/images/Abreschviller_2026.jpg",
    "enCours": null,
+   "vhc": 2462,
    "statut": "Terminé",
    "etat": 2,
    "sousTitre": "Championnat de France de la Montagne"
@@ -62,6 +65,7 @@
    "club": "MAINE BRETAGNE",
    "image": "https://5.pksoft.fr/images/Pommeraye_2026.jpg",
    "enCours": null,
+   "vhc": 2476,
    "statut": "En direct",
    "etat": 1,
    "sousTitre": "Championnats de France de la Montagne"
@@ -75,6 +79,7 @@
    "club": "OCEANE",
    "image": "https://5.pksoft.fr/images/StGou%C3%A9no_2026.jpg",
    "enCours": null,
+   "vhc": 2478,
    "statut": "Terminé",
    "etat": 2,
    "sousTitre": "Championnat de France de la Montagne"
@@ -88,6 +93,7 @@
    "club": "DU BEAUJOLAIS",
    "image": "https://5.pksoft.fr/images/Marchampt_2026.jpg",
    "enCours": null,
+   "vhc": 2482,
    "statut": "Terminé",
    "etat": 2,
    "sousTitre": "Championnat de France de la Montagne"
@@ -101,6 +107,7 @@
    "club": "SEQUANIE",
    "image": "https://5.pksoft.fr/images/Vuillafans_2026.jpg",
    "enCours": null,
+   "vhc": 2484,
    "statut": "Terminé",
    "etat": 2,
    "sousTitre": "Championnat de France de la Montagne"
@@ -114,6 +121,7 @@
    "club": "ONDAINE",
    "image": "https://5.pksoft.fr/images/Duni%C3%A8res_2026.jpg",
    "enCours": null,
+   "vhc": 2491,
    "statut": "Terminé",
    "etat": 2,
    "sousTitre": "Championnat de France de la Montagne"
@@ -127,6 +135,7 @@
    "club": "DU MONT DORE",
    "image": "https://5.pksoft.fr/images/MontDore_2026.jpg",
    "enCours": null,
+   "vhc": 2498,
    "statut": "Terminé",
    "etat": 2,
    "sousTitre": "Championnat de France de la Montagne"
@@ -140,6 +149,7 @@
    "club": "ALSACE",
    "image": "https://5.pksoft.fr/images/Turckheim_2026.jpg",
    "enCours": null,
+   "vhc": 2500,
    "statut": "Terminé",
    "etat": 2,
    "sousTitre": "Championnat de France de la Montagne"
@@ -153,6 +163,7 @@
    "club": "DU RHONE",
    "image": "https://5.pksoft.fr/images/Limonest_2026.jpg",
    "enCours": null,
+   "vhc": 2505,
    "statut": "Terminé",
    "etat": 2,
    "sousTitre": "Championnat de France de la Montagne"

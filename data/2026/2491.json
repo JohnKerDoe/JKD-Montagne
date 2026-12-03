@@ -1,0 +1,4381 @@
+{
+ "base": 1,
+ "id": 2491,
+ "titre": "21ème Course de Côte Nationale VHC de Dunières Auvergne",
+ "sousTitre": "Championnat de France de la Montagne VHC",
+ "statut": "Terminé",
+ "etat": 2,
+ "version": "639200753600000000",
+ "debut": "2026-07-17",
+ "fin": "2026-07-19",
+ "programme": [
+  {
+   "jour": "Samedi 18 Juillet",
+   "es": 1,
+   "final": false,
+   "court": "Essai 1",
+   "nom": "1ère Montée d'Essai",
+   "km": 2.28,
+   "heure": "09:00",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Samedi 18 Juillet",
+   "es": 2,
+   "final": false,
+   "court": "Essai 2",
+   "nom": "2ème Montée d'Essai",
+   "km": 2.28,
+   "heure": "11:00",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Samedi 18 Juillet",
+   "es": 3,
+   "final": false,
+   "court": "Essai 3",
+   "nom": "3ème Montée d'Essai",
+   "km": 2.28,
+   "heure": "14:15",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Samedi 18 Juillet",
+   "es": 4,
+   "final": false,
+   "court": "Course 1",
+   "nom": "1ère Montée de Course",
+   "km": 2.28,
+   "heure": "16:00",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Dimanche 19 Juillet",
+   "es": 5,
+   "final": false,
+   "court": "Course 2",
+   "nom": "2ème Montée de Course",
+   "km": 2.28,
+   "heure": "09:30",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Dimanche 19 Juillet",
+   "es": 6,
+   "final": false,
+   "court": "Course 3",
+   "nom": "3ème Montée de Course",
+   "km": 2.28,
+   "heure": "13:15",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Dimanche 19 Juillet",
+   "es": 7,
+   "final": false,
+   "court": "Course 4",
+   "nom": "4ème Montée de Course",
+   "km": 2.28,
+   "heure": "15:00",
+   "statut": "Officielle"
+  }
+ ],
+ "montees": [
+  {
+   "es": 1,
+   "court": "Essai 1",
+   "nom": "1ère Montée d'Essai",
+   "statut": "final",
+   "km": 2.28,
+   "heure": "09:00",
+   "jour": "Samedi 18 Juillet",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 309,
+     "pilote": "GAILLARD Jean-Claude",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 96799,
+     "temps": "1:36,799",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 365,
+     "pilote": "RITZENTHALER Michel",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 106164,
+     "temps": "1:46,164",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 332,
+     "pilote": "DE PIERO Alain",
+     "voiture": "Talbot Samba Rallye",
+     "grp": "AJ1",
+     "cla": "D3",
+     "t": 106377,
+     "temps": "1:46,377",
+     "serie": "Groupe A VHC J1: Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 387,
+     "pilote": "DEFFERT Francois Albert",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ2",
+     "cla": "D7",
+     "t": 100636,
+     "temps": "1:40,636",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 385,
+     "pilote": "ROCHETTE Tom",
+     "voiture": "Opel Kadett GSI 16 V",
+     "grp": "NJ2",
+     "cla": "D5",
+     "t": 101914,
+     "temps": "1:41,914",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 331,
+     "pilote": "MATHEZ Guillaume",
+     "voiture": "Peugeot 309 GTI 16S",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 91890,
+     "temps": "1:31,890",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 333,
+     "pilote": "BARACCO David",
+     "voiture": "Honda Civic",
+     "grp": "AJ2",
+     "cla": "D4",
+     "t": 92719,
+     "temps": "1:32,719",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 334,
+     "pilote": "RAYMOND Florian",
+     "voiture": "BMW 318 IS",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 96331,
+     "temps": "1:36,331",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 4,
+     "num": 380,
+     "pilote": "SORRET André",
+     "voiture": "Ford Sierra",
+     "grp": "AJ2",
+     "cla": "D8",
+     "t": 96840,
+     "temps": "1:36,840",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 5,
+     "num": 383,
+     "pilote": "TRESCARTES Yannick",
+     "voiture": "Citroën AX Sport",
+     "grp": "AJ2",
+     "cla": "D3",
+     "t": 100637,
+     "temps": "1:40,637",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 6,
+     "num": 330,
+     "pilote": "BLANCHOT Stéphanie",
+     "voiture": "Peugeot 205 GTI 1.9",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 104272,
+     "temps": "1:44,272",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 336,
+     "pilote": "GEHIN Manon",
+     "voiture": "Subaru Impreza 555",
+     "grp": "AK",
+     "cla": "F8",
+     "t": 96712,
+     "temps": "1:36,712",
+     "serie": "Groupe A VHC K : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 377,
+     "pilote": "CAUCHOIS Charly",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 91808,
+     "temps": "1:31,808",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 92657,
+     "temps": "1:32,657",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 376,
+     "pilote": "GOUTAREL Michel",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 93596,
+     "temps": "1:33,596",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 323,
+     "pilote": "BARRALON Arthur",
+     "voiture": "Ford Cortina Lotus",
+     "grp": "2",
+     "cla": "A4",
+     "t": 97364,
+     "temps": "1:37,364",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 5,
+     "num": 322,
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3",
+     "t": 100983,
+     "temps": "1:40,983",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 6,
+     "num": 378,
+     "pilote": "JOLY Adeline",
+     "voiture": "Renault 5 Alpine",
+     "grp": "2",
+     "cla": "C4",
+     "t": 105759,
+     "temps": "1:45,759",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "F"
+     ]
+    },
+    {
+     "pos": 7,
+     "num": 321,
+     "pilote": "CHARVIN Jean-Marc",
+     "voiture": "Ford Fiesta Mk1",
+     "grp": "2",
+     "cla": "C3",
+     "t": 105920,
+     "temps": "1:45,920",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 342,
+     "pilote": "ARBOUX Hubert",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 96214,
+     "temps": "1:36,214",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 356,
+     "pilote": "GRAVIER Jean-Jacques",
+     "voiture": "Alfa Roméo Giulietta SVZ",
+     "grp": "4",
+     "cla": "A3",
+     "t": 110758,
+     "temps": "1:50,758",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 111911,
+     "temps": "1:51,911",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 374,
+     "pilote": "TISSOT André",
+     "voiture": "Marcadier Barzoï",
+     "grp": "5",
+     "cla": "B5",
+     "t": 92887,
+     "temps": "1:32,887",
+     "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 304,
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 996 GT3 Cup",
+     "grp": "GTK",
+     "cla": "F9",
+     "t": 83778,
+     "temps": "1:23,778",
+     "serie": "Groupe GT VHC K : Grand Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 379,
+     "pilote": "CAYRIER Bernard",
+     "voiture": "Le Gallen LL G8",
+     "grp": "6/7",
+     "cla": "B4",
+     "t": 115679,
+     "temps": "1:55,679",
+     "serie": "Groupes 6/7: Course Biplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 318,
+     "pilote": "RANCHET Morgane",
+     "voiture": "Martini MK25",
+     "grp": "8/9",
+     "cla": "C5",
+     "t": 76211,
+     "temps": "1:16,211",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 82262,
+     "temps": "1:22,262",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 372,
+     "pilote": "CURSOUX Gilles",
+     "voiture": "Martini MK30",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 83057,
+     "temps": "1:23,057",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 319,
+     "pilote": "BOUVIER Christian",
+     "voiture": "Lucchini SP90",
+     "grp": "C",
+     "cla": "JD6",
+     "t": 85848,
+     "temps": "1:25,848",
+     "serie": "Groupe C : Course Biplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 317,
+     "pilote": "DEFIX Nicolas",
+     "voiture": "Martini MK43/45",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 71695,
+     "temps": "1:11,695",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 76609,
+     "temps": "1:16,609",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 370,
+     "pilote": "POMMATAU Jean-Philippe",
+     "voiture": "Martini MK59",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 87519,
+     "temps": "1:27,519",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 316,
+     "pilote": "ANTOINE Eddy",
+     "voiture": "Dallara F399",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 72658,
+     "temps": "1:12,658",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 306,
+     "pilote": "FERRETTI Pascal",
+     "voiture": "Dallara F300",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 83994,
+     "temps": "1:23,994",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 2,
+   "court": "Essai 2",
+   "nom": "2ème Montée d'Essai",
+   "statut": "final",
+   "km": 2.28,
+   "heure": "11:00",
+   "jour": "Samedi 18 Juillet",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 309,
+     "pilote": "GAILLARD Jean-Claude",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 95037,
+     "temps": "1:35,037",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 365,
+     "pilote": "RITZENTHALER Michel",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 104687,
+     "temps": "1:44,687",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 332,
+     "pilote": "DE PIERO Alain",
+     "voiture": "Talbot Samba Rallye",
+     "grp": "AJ1",
+     "cla": "D3",
+     "t": 107277,
+     "temps": "1:47,277",
+     "serie": "Groupe A VHC J1: Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 387,
+     "pilote": "DEFFERT Francois Albert",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ2",
+     "cla": "D7",
+     "t": 98627,
+     "temps": "1:38,627",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 385,
+     "pilote": "ROCHETTE Tom",
+     "voiture": "Opel Kadett GSI 16 V",
+     "grp": "NJ2",
+     "cla": "D5",
+     "t": 99769,
+     "temps": "1:39,769",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 333,
+     "pilote": "BARACCO David",
+     "voiture": "Honda Civic",
+     "grp": "AJ2",
+     "cla": "D4",
+     "t": 89622,
+     "temps": "1:29,622",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 331,
+     "pilote": "MATHEZ Guillaume",
+     "voiture": "Peugeot 309 GTI 16S",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 91397,
+     "temps": "1:31,397",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 380,
+     "pilote": "SORRET André",
+     "voiture": "Ford Sierra",
+     "grp": "AJ2",
+     "cla": "D8",
+     "t": 93652,
+     "temps": "1:33,652",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 383,
+     "pilote": "TRESCARTES Yannick",
+     "voiture": "Citroën AX Sport",
+     "grp": "AJ2",
+     "cla": "D3",
+     "t": 95950,
+     "temps": "1:35,950",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 5,
+     "num": 334,
+     "pilote": "RAYMOND Florian",
+     "voiture": "BMW 318 IS",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 96837,
+     "temps": "1:36,837",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 6,
+     "num": 330,
+     "pilote": "BLANCHOT Stéphanie",
+     "voiture": "Peugeot 205 GTI 1.9",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 102990,
+     "temps": "1:42,990",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 336,
+     "pilote": "GEHIN Manon",
+     "voiture": "Subaru Impreza 555",
+     "grp": "AK",
+     "cla": "F8",
+     "t": 89726,
+     "temps": "1:29,726",
+     "serie": "Groupe A VHC K : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 376,
+     "pilote": "GOUTAREL Michel",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 88462,
+     "temps": "1:28,462",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 377,
+     "pilote": "CAUCHOIS Charly",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 89089,
+     "temps": "1:29,089",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 90836,
+     "temps": "1:30,836",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 4,
+     "num": 323,
+     "pilote": "BARRALON Arthur",
+     "voiture": "Ford Cortina Lotus",
+     "grp": "2",
+     "cla": "A4",
+     "t": 95444,
+     "temps": "1:35,444",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 5,
+     "num": 322,
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3",
+     "t": 99978,
+     "temps": "1:39,978",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 6,
+     "num": 378,
+     "pilote": "JOLY Adeline",
+     "voiture": "Renault 5 Alpine",
+     "grp": "2",
+     "cla": "C4",
+     "t": 102444,
+     "temps": "1:42,444",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "F"
+     ]
+    },
+    {
+     "pos": 7,
+     "num": 321,
+     "pilote": "CHARVIN Jean-Marc",
+     "voiture": "Ford Fiesta Mk1",
+     "grp": "2",
+     "cla": "C3",
+     "t": 103484,
+     "temps": "1:43,484",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 342,
+     "pilote": "ARBOUX Hubert",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 93490,
+     "temps": "1:33,490",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 356,
+     "pilote": "GRAVIER Jean-Jacques",
+     "voiture": "Alfa Roméo Giulietta SVZ",
+     "grp": "4",
+     "cla": "A3",
+     "t": 106976,
+     "temps": "1:46,976",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 110432,
+     "temps": "1:50,432",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 374,
+     "pilote": "TISSOT André",
+     "voiture": "Marcadier Barzoï",
+     "grp": "5",
+     "cla": "B5",
+     "t": 88301,
+     "temps": "1:28,301",
+     "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 304,
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 996 GT3 Cup",
+     "grp": "GTK",
+     "cla": "F9",
+     "t": 81309,
+     "temps": "1:21,309",
+     "serie": "Groupe GT VHC K : Grand Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 379,
+     "pilote": "CAYRIER Bernard",
+     "voiture": "Le Gallen LL G8",
+     "grp": "6/7",
+     "cla": "B4",
+     "t": 103855,
+     "temps": "1:43,855",
+     "serie": "Groupes 6/7: Course Biplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 318,
+     "pilote": "RANCHET Morgane",
+     "voiture": "Martini MK25",
+     "grp": "8/9",
+     "cla": "C5",
+     "t": 74548,
+     "temps": "1:14,548",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 372,
+     "pilote": "CURSOUX Gilles",
+     "voiture": "Martini MK30",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 78114,
+     "temps": "1:18,114",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 79821,
+     "temps": "1:19,821",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 319,
+     "pilote": "BOUVIER Christian",
+     "voiture": "Lucchini SP90",
+     "grp": "C",
+     "cla": "JD6",
+     "t": 83141,
+     "temps": "1:23,141",
+     "serie": "Groupe C : Course Biplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 317,
+     "pilote": "DEFIX Nicolas",
+     "voiture": "Martini MK43/45",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 69216,
+     "temps": "1:09,216",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 73444,
+     "temps": "1:13,444",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 370,
+     "pilote": "POMMATAU Jean-Philippe",
+     "voiture": "Martini MK59",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 84841,
+     "temps": "1:24,841",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 316,
+     "pilote": "ANTOINE Eddy",
+     "voiture": "Dallara F399",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 71931,
+     "temps": "1:11,931",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 306,
+     "pilote": "FERRETTI Pascal",
+     "voiture": "Dallara F300",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 77844,
+     "temps": "1:17,844",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 3,
+   "court": "Essai 3",
+   "nom": "3ème Montée d'Essai",
+   "statut": "final",
+   "km": 2.28,
+   "heure": "14:15",
+   "jour": "Samedi 18 Juillet",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 309,
+     "pilote": "GAILLARD Jean-Claude",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 94721,
+     "temps": "1:34,721",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 365,
+     "pilote": "RITZENTHALER Michel",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 102094,
+     "temps": "1:42,094",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 332,
+     "pilote": "DE PIERO Alain",
+     "voiture": "Talbot Samba Rallye",
+     "grp": "AJ1",
+     "cla": "D3",
+     "t": 104027,
+     "temps": "1:44,027",
+     "serie": "Groupe A VHC J1: Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 387,
+     "pilote": "DEFFERT Francois Albert",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ2",
+     "cla": "D7",
+     "t": 98316,
+     "temps": "1:38,316",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 385,
+     "pilote": "ROCHETTE Tom",
+     "voiture": "Opel Kadett GSI 16 V",
+     "grp": "NJ2",
+     "cla": "D5",
+     "t": 98844,
+     "temps": "1:38,844",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 331,
+     "pilote": "MATHEZ Guillaume",
+     "voiture": "Peugeot 309 GTI 16S",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 88282,
+     "temps": "1:28,282",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 333,
+     "pilote": "BARACCO David",
+     "voiture": "Honda Civic",
+     "grp": "AJ2",
+     "cla": "D4",
+     "t": 89275,
+     "temps": "1:29,275",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 380,
+     "pilote": "SORRET André",
+     "voiture": "Ford Sierra",
+     "grp": "AJ2",
+     "cla": "D8",
+     "t": 93455,
+     "temps": "1:33,455",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 383,
+     "pilote": "TRESCARTES Yannick",
+     "voiture": "Citroën AX Sport",
+     "grp": "AJ2",
+     "cla": "D3",
+     "t": 95799,
+     "temps": "1:35,799",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 5,
+     "num": 330,
+     "pilote": "BLANCHOT Stéphanie",
+     "voiture": "Peugeot 205 GTI 1.9",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 97468,
+     "temps": "1:37,468",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 6,
+     "num": 334,
+     "pilote": "RAYMOND Florian",
+     "voiture": "BMW 318 IS",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 97722,
+     "temps": "1:37,722",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 336,
+     "pilote": "GEHIN Manon",
+     "voiture": "Subaru Impreza 555",
+     "grp": "AK",
+     "cla": "F8",
+     "t": 87121,
+     "temps": "1:27,121",
+     "serie": "Groupe A VHC K : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 376,
+     "pilote": "GOUTAREL Michel",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 87290,
+     "temps": "1:27,290",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 377,
+     "pilote": "CAUCHOIS Charly",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 88634,
+     "temps": "1:28,634",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 89981,
+     "temps": "1:29,981",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 4,
+     "num": 323,
+     "pilote": "BARRALON Arthur",
+     "voiture": "Ford Cortina Lotus",
+     "grp": "2",
+     "cla": "A4",
+     "t": 94166,
+     "temps": "1:34,166",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 5,
+     "num": 321,
+     "pilote": "CHARVIN Jean-Marc",
+     "voiture": "Ford Fiesta Mk1",
+     "grp": "2",
+     "cla": "C3",
+     "t": 100201,
+     "temps": "1:40,201",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 6,
+     "num": 325,
+     "pilote": "MOLLON Grégory",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7",
+     "t": 100316,
+     "temps": "1:40,316",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 7,
+     "num": 378,
+     "pilote": "JOLY Adeline",
+     "voiture": "Renault 5 Alpine",
+     "grp": "2",
+     "cla": "C4",
+     "t": 103773,
+     "temps": "1:43,773",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "F"
+     ]
+    },
+    {
+     "pos": 8,
+     "num": 322,
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3",
+     "t": 109726,
+     "temps": "1:49,726",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 342,
+     "pilote": "ARBOUX Hubert",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 91722,
+     "temps": "1:31,722",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 356,
+     "pilote": "GRAVIER Jean-Jacques",
+     "voiture": "Alfa Roméo Giulietta SVZ",
+     "grp": "4",
+     "cla": "A3",
+     "t": 106071,
+     "temps": "1:46,071",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 110294,
+     "temps": "1:50,294",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 374,
+     "pilote": "TISSOT André",
+     "voiture": "Marcadier Barzoï",
+     "grp": "5",
+     "cla": "B5",
+     "t": 88443,
+     "temps": "1:28,443",
+     "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 379,
+     "pilote": "CAYRIER Bernard",
+     "voiture": "Le Gallen LL G8",
+     "grp": "6/7",
+     "cla": "B4",
+     "t": 105294,
+     "temps": "1:45,294",
+     "serie": "Groupes 6/7: Course Biplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 318,
+     "pilote": "RANCHET Morgane",
+     "voiture": "Martini MK25",
+     "grp": "8/9",
+     "cla": "C5",
+     "t": 73441,
+     "temps": "1:13,441",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 372,
+     "pilote": "CURSOUX Gilles",
+     "voiture": "Martini MK30",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 78544,
+     "temps": "1:18,544",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 81339,
+     "temps": "1:21,339",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 319,
+     "pilote": "BOUVIER Christian",
+     "voiture": "Lucchini SP90",
+     "grp": "C",
+     "cla": "JD6",
+     "t": 82927,
+     "temps": "1:22,927",
+     "serie": "Groupe C : Course Biplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 317,
+     "pilote": "DEFIX Nicolas",
+     "voiture": "Martini MK43/45",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 69336,
+     "temps": "1:09,336",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 73466,
+     "temps": "1:13,466",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 370,
+     "pilote": "POMMATAU Jean-Philippe",
+     "voiture": "Martini MK59",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 84741,
+     "temps": "1:24,741",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 316,
+     "pilote": "ANTOINE Eddy",
+     "voiture": "Dallara F399",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 71640,
+     "temps": "1:11,640",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 306,
+     "pilote": "FERRETTI Pascal",
+     "voiture": "Dallara F300",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 77420,
+     "temps": "1:17,420",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 4,
+   "court": "Course 1",
+   "nom": "1ère Montée de Course",
+   "statut": "final",
+   "km": 2.28,
+   "heure": "16:00",
+   "jour": "Samedi 18 Juillet",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 309,
+     "pilote": "GAILLARD Jean-Claude",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 95858,
+     "temps": "1:35,858",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 365,
+     "pilote": "RITZENTHALER Michel",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 100181,
+     "temps": "1:40,181",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 332,
+     "pilote": "DE PIERO Alain",
+     "voiture": "Talbot Samba Rallye",
+     "grp": "AJ1",
+     "cla": "D3",
+     "t": 104719,
+     "temps": "1:44,719",
+     "serie": "Groupe A VHC J1: Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 387,
+     "pilote": "DEFFERT Francois Albert",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ2",
+     "cla": "D7",
+     "t": 97912,
+     "temps": "1:37,912",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 385,
+     "pilote": "ROCHETTE Tom",
+     "voiture": "Opel Kadett GSI 16 V",
+     "grp": "NJ2",
+     "cla": "D5",
+     "t": 97992,
+     "temps": "1:37,992",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 331,
+     "pilote": "MATHEZ Guillaume",
+     "voiture": "Peugeot 309 GTI 16S",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 86934,
+     "temps": "1:26,934",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 333,
+     "pilote": "BARACCO David",
+     "voiture": "Honda Civic",
+     "grp": "AJ2",
+     "cla": "D4",
+     "t": 89258,
+     "temps": "1:29,258",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 380,
+     "pilote": "SORRET André",
+     "voiture": "Ford Sierra",
+     "grp": "AJ2",
+     "cla": "D8",
+     "t": 91098,
+     "temps": "1:31,098",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 330,
+     "pilote": "BLANCHOT Stéphanie",
+     "voiture": "Peugeot 205 GTI 1.9",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 96587,
+     "temps": "1:36,587",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 5,
+     "num": 334,
+     "pilote": "RAYMOND Florian",
+     "voiture": "BMW 318 IS",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 97369,
+     "temps": "1:37,369",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 336,
+     "pilote": "GEHIN Manon",
+     "voiture": "Subaru Impreza 555",
+     "grp": "AK",
+     "cla": "F8",
+     "t": 85711,
+     "temps": "1:25,711",
+     "serie": "Groupe A VHC K : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 376,
+     "pilote": "GOUTAREL Michel",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 88335,
+     "temps": "1:28,335",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 377,
+     "pilote": "CAUCHOIS Charly",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 88410,
+     "temps": "1:28,410",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 89578,
+     "temps": "1:29,578",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 4,
+     "num": 325,
+     "pilote": "MOLLON Grégory",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7",
+     "t": 89779,
+     "temps": "1:29,779",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 5,
+     "num": 323,
+     "pilote": "BARRALON Arthur",
+     "voiture": "Ford Cortina Lotus",
+     "grp": "2",
+     "cla": "A4",
+     "t": 92311,
+     "temps": "1:32,311",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 6,
+     "num": 321,
+     "pilote": "CHARVIN Jean-Marc",
+     "voiture": "Ford Fiesta Mk1",
+     "grp": "2",
+     "cla": "C3",
+     "t": 98261,
+     "temps": "1:38,261",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 7,
+     "num": 322,
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3",
+     "t": 102926,
+     "temps": "1:42,926",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 8,
+     "num": 378,
+     "pilote": "JOLY Adeline",
+     "voiture": "Renault 5 Alpine",
+     "grp": "2",
+     "cla": "C4",
+     "t": 103183,
+     "temps": "1:43,183",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 342,
+     "pilote": "ARBOUX Hubert",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 91457,
+     "temps": "1:31,457",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 356,
+     "pilote": "GRAVIER Jean-Jacques",
+     "voiture": "Alfa Roméo Giulietta SVZ",
+     "grp": "4",
+     "cla": "A3",
+     "t": 105992,
+     "temps": "1:45,992",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 107625,
+     "temps": "1:47,625",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 374,
+     "pilote": "TISSOT André",
+     "voiture": "Marcadier Barzoï",
+     "grp": "5",
+     "cla": "B5",
+     "t": 86072,
+     "temps": "1:26,072",
+     "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 304,
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 996 GT3 Cup",
+     "grp": "GTK",
+     "cla": "F9",
+     "t": 80962,
+     "temps": "1:20,962",
+     "serie": "Groupe GT VHC K : Grand Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 379,
+     "pilote": "CAYRIER Bernard",
+     "voiture": "Le Gallen LL G8",
+     "grp": "6/7",
+     "cla": "B4",
+     "t": 105416,
+     "temps": "1:45,416",
+     "serie": "Groupes 6/7: Course Biplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 318,
+     "pilote": "RANCHET Morgane",
+     "voiture": "Martini MK25",
+     "grp": "8/9",
+     "cla": "C5",
+     "t": 73110,
+     "temps": "1:13,110",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 372,
+     "pilote": "CURSOUX Gilles",
+     "voiture": "Martini MK30",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 76457,
+     "temps": "1:16,457",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 81484,
+     "temps": "1:21,484",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 319,
+     "pilote": "BOUVIER Christian",
+     "voiture": "Lucchini SP90",
+     "grp": "C",
+     "cla": "JD6",
+     "t": 82966,
+     "temps": "1:22,966",
+     "serie": "Groupe C : Course Biplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 317,
+     "pilote": "DEFIX Nicolas",
+     "voiture": "Martini MK43/45",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 69589,
+     "temps": "1:09,589",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 72682,
+     "temps": "1:12,682",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 370,
+     "pilote": "POMMATAU Jean-Philippe",
+     "voiture": "Martini MK59",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 82874,
+     "temps": "1:22,874",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 316,
+     "pilote": "ANTOINE Eddy",
+     "voiture": "Dallara F399",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 71688,
+     "temps": "1:11,688",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 306,
+     "pilote": "FERRETTI Pascal",
+     "voiture": "Dallara F300",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 75531,
+     "temps": "1:15,531",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 5,
+   "court": "Course 2",
+   "nom": "2ème Montée de Course",
+   "statut": "final",
+   "km": 2.28,
+   "heure": "09:30",
+   "jour": "Dimanche 19 Juillet",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 309,
+     "pilote": "GAILLARD Jean-Claude",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 96338,
+     "temps": "1:36,338",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 365,
+     "pilote": "RITZENTHALER Michel",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 101986,
+     "temps": "1:41,986",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 332,
+     "pilote": "DE PIERO Alain",
+     "voiture": "Talbot Samba Rallye",
+     "grp": "AJ1",
+     "cla": "D3",
+     "t": 104564,
+     "temps": "1:44,564",
+     "serie": "Groupe A VHC J1: Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 385,
+     "pilote": "ROCHETTE Tom",
+     "voiture": "Opel Kadett GSI 16 V",
+     "grp": "NJ2",
+     "cla": "D5",
+     "t": 98095,
+     "temps": "1:38,095",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 387,
+     "pilote": "DEFFERT Francois Albert",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ2",
+     "cla": "D7",
+     "t": 99110,
+     "temps": "1:39,110",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 331,
+     "pilote": "MATHEZ Guillaume",
+     "voiture": "Peugeot 309 GTI 16S",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 86665,
+     "temps": "1:26,665",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 380,
+     "pilote": "SORRET André",
+     "voiture": "Ford Sierra",
+     "grp": "AJ2",
+     "cla": "D8",
+     "t": 90020,
+     "temps": "1:30,020",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 383,
+     "pilote": "TRESCARTES Yannick",
+     "voiture": "Citroën AX Sport",
+     "grp": "AJ2",
+     "cla": "D3",
+     "t": 92121,
+     "temps": "1:32,121",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 334,
+     "pilote": "RAYMOND Florian",
+     "voiture": "BMW 318 IS",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 96965,
+     "temps": "1:36,965",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 5,
+     "num": 330,
+     "pilote": "BLANCHOT Stéphanie",
+     "voiture": "Peugeot 205 GTI 1.9",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 98512,
+     "temps": "1:38,512",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 336,
+     "pilote": "GEHIN Manon",
+     "voiture": "Subaru Impreza 555",
+     "grp": "AK",
+     "cla": "F8",
+     "t": 84153,
+     "temps": "1:24,153",
+     "serie": "Groupe A VHC K : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 376,
+     "pilote": "GOUTAREL Michel",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 86854,
+     "temps": "1:26,854",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 377,
+     "pilote": "CAUCHOIS Charly",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 88905,
+     "temps": "1:28,905",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 89885,
+     "temps": "1:29,885",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 4,
+     "num": 325,
+     "pilote": "MOLLON Grégory",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7",
+     "t": 90293,
+     "temps": "1:30,293",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 5,
+     "num": 323,
+     "pilote": "BARRALON Arthur",
+     "voiture": "Ford Cortina Lotus",
+     "grp": "2",
+     "cla": "A4",
+     "t": 93407,
+     "temps": "1:33,407",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 6,
+     "num": 321,
+     "pilote": "CHARVIN Jean-Marc",
+     "voiture": "Ford Fiesta Mk1",
+     "grp": "2",
+     "cla": "C3",
+     "t": 98226,
+     "temps": "1:38,226",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 7,
+     "num": 378,
+     "pilote": "JOLY Adeline",
+     "voiture": "Renault 5 Alpine",
+     "grp": "2",
+     "cla": "C4",
+     "t": 102379,
+     "temps": "1:42,379",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "F"
+     ]
+    },
+    {
+     "pos": 8,
+     "num": 322,
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3",
+     "t": 107657,
+     "temps": "1:47,657",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 342,
+     "pilote": "ARBOUX Hubert",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 93710,
+     "temps": "1:33,710",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 356,
+     "pilote": "GRAVIER Jean-Jacques",
+     "voiture": "Alfa Roméo Giulietta SVZ",
+     "grp": "4",
+     "cla": "A3",
+     "t": 105194,
+     "temps": "1:45,194",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 107705,
+     "temps": "1:47,705",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 374,
+     "pilote": "TISSOT André",
+     "voiture": "Marcadier Barzoï",
+     "grp": "5",
+     "cla": "B5",
+     "t": 85473,
+     "temps": "1:25,473",
+     "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 304,
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 996 GT3 Cup",
+     "grp": "GTK",
+     "cla": "F9",
+     "t": 82005,
+     "temps": "1:22,005",
+     "serie": "Groupe GT VHC K : Grand Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 318,
+     "pilote": "RANCHET Morgane",
+     "voiture": "Martini MK25",
+     "grp": "8/9",
+     "cla": "C5",
+     "t": 73698,
+     "temps": "1:13,698",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 372,
+     "pilote": "CURSOUX Gilles",
+     "voiture": "Martini MK30",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 76385,
+     "temps": "1:16,385",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 83222,
+     "temps": "1:23,222",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 319,
+     "pilote": "BOUVIER Christian",
+     "voiture": "Lucchini SP90",
+     "grp": "C",
+     "cla": "JD6",
+     "t": 84195,
+     "temps": "1:24,195",
+     "serie": "Groupe C : Course Biplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 317,
+     "pilote": "DEFIX Nicolas",
+     "voiture": "Martini MK43/45",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 68510,
+     "temps": "1:08,510",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 74275,
+     "temps": "1:14,275",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 370,
+     "pilote": "POMMATAU Jean-Philippe",
+     "voiture": "Martini MK59",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 82214,
+     "temps": "1:22,214",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 306,
+     "pilote": "FERRETTI Pascal",
+     "voiture": "Dallara F300",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 74598,
+     "temps": "1:14,598",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 316,
+     "pilote": "ANTOINE Eddy",
+     "voiture": "Dallara F399",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 146343,
+     "temps": "2:26,343",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 6,
+   "court": "Course 3",
+   "nom": "3ème Montée de Course",
+   "statut": "final",
+   "km": 2.28,
+   "heure": "13:15",
+   "jour": "Dimanche 19 Juillet",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 309,
+     "pilote": "GAILLARD Jean-Claude",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 93856,
+     "temps": "1:33,856",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 365,
+     "pilote": "RITZENTHALER Michel",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 100147,
+     "temps": "1:40,147",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 332,
+     "pilote": "DE PIERO Alain",
+     "voiture": "Talbot Samba Rallye",
+     "grp": "AJ1",
+     "cla": "D3",
+     "t": 102297,
+     "temps": "1:42,297",
+     "serie": "Groupe A VHC J1: Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 387,
+     "pilote": "DEFFERT Francois Albert",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ2",
+     "cla": "D7",
+     "t": 96931,
+     "temps": "1:36,931",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 385,
+     "pilote": "ROCHETTE Tom",
+     "voiture": "Opel Kadett GSI 16 V",
+     "grp": "NJ2",
+     "cla": "D5",
+     "t": 97690,
+     "temps": "1:37,690",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 331,
+     "pilote": "MATHEZ Guillaume",
+     "voiture": "Peugeot 309 GTI 16S",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 87070,
+     "temps": "1:27,070",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 380,
+     "pilote": "SORRET André",
+     "voiture": "Ford Sierra",
+     "grp": "AJ2",
+     "cla": "D8",
+     "t": 89967,
+     "temps": "1:29,967",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 383,
+     "pilote": "TRESCARTES Yannick",
+     "voiture": "Citroën AX Sport",
+     "grp": "AJ2",
+     "cla": "D3",
+     "t": 91561,
+     "temps": "1:31,561",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 330,
+     "pilote": "BLANCHOT Stéphanie",
+     "voiture": "Peugeot 205 GTI 1.9",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 95187,
+     "temps": "1:35,187",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 5,
+     "num": 334,
+     "pilote": "RAYMOND Florian",
+     "voiture": "BMW 318 IS",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 96091,
+     "temps": "1:36,091",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 336,
+     "pilote": "GEHIN Manon",
+     "voiture": "Subaru Impreza 555",
+     "grp": "AK",
+     "cla": "F8",
+     "t": 85882,
+     "temps": "1:25,882",
+     "serie": "Groupe A VHC K : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 377,
+     "pilote": "CAUCHOIS Charly",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 86157,
+     "temps": "1:26,157",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 325,
+     "pilote": "MOLLON Grégory",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7",
+     "t": 87028,
+     "temps": "1:27,028",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 376,
+     "pilote": "GOUTAREL Michel",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 87428,
+     "temps": "1:27,428",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 90399,
+     "temps": "1:30,399",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 5,
+     "num": 323,
+     "pilote": "BARRALON Arthur",
+     "voiture": "Ford Cortina Lotus",
+     "grp": "2",
+     "cla": "A4",
+     "t": 92762,
+     "temps": "1:32,762",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 6,
+     "num": 321,
+     "pilote": "CHARVIN Jean-Marc",
+     "voiture": "Ford Fiesta Mk1",
+     "grp": "2",
+     "cla": "C3",
+     "t": 98567,
+     "temps": "1:38,567",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 7,
+     "num": 378,
+     "pilote": "JOLY Adeline",
+     "voiture": "Renault 5 Alpine",
+     "grp": "2",
+     "cla": "C4",
+     "t": 102606,
+     "temps": "1:42,606",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 342,
+     "pilote": "ARBOUX Hubert",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 93907,
+     "temps": "1:33,907",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 356,
+     "pilote": "GRAVIER Jean-Jacques",
+     "voiture": "Alfa Roméo Giulietta SVZ",
+     "grp": "4",
+     "cla": "A3",
+     "t": 104033,
+     "temps": "1:44,033",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 108593,
+     "temps": "1:48,593",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 374,
+     "pilote": "TISSOT André",
+     "voiture": "Marcadier Barzoï",
+     "grp": "5",
+     "cla": "B5",
+     "t": 86381,
+     "temps": "1:26,381",
+     "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 304,
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 996 GT3 Cup",
+     "grp": "GTK",
+     "cla": "F9",
+     "t": 80442,
+     "temps": "1:20,442",
+     "serie": "Groupe GT VHC K : Grand Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 379,
+     "pilote": "CAYRIER Bernard",
+     "voiture": "Le Gallen LL G8",
+     "grp": "6/7",
+     "cla": "B4",
+     "t": 102282,
+     "temps": "1:42,282",
+     "serie": "Groupes 6/7: Course Biplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 318,
+     "pilote": "RANCHET Morgane",
+     "voiture": "Martini MK25",
+     "grp": "8/9",
+     "cla": "C5",
+     "t": 72509,
+     "temps": "1:12,509",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 372,
+     "pilote": "CURSOUX Gilles",
+     "voiture": "Martini MK30",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 76258,
+     "temps": "1:16,258",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 82210,
+     "temps": "1:22,210",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 319,
+     "pilote": "BOUVIER Christian",
+     "voiture": "Lucchini SP90",
+     "grp": "C",
+     "cla": "JD6",
+     "t": 82700,
+     "temps": "1:22,700",
+     "serie": "Groupe C : Course Biplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 317,
+     "pilote": "DEFIX Nicolas",
+     "voiture": "Martini MK43/45",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 69775,
+     "temps": "1:09,775",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 72602,
+     "temps": "1:12,602",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 370,
+     "pilote": "POMMATAU Jean-Philippe",
+     "voiture": "Martini MK59",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 81753,
+     "temps": "1:21,753",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 316,
+     "pilote": "ANTOINE Eddy",
+     "voiture": "Dallara F399",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 71247,
+     "temps": "1:11,247",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 306,
+     "pilote": "FERRETTI Pascal",
+     "voiture": "Dallara F300",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 72969,
+     "temps": "1:12,969",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 7,
+   "court": "Course 4",
+   "nom": "4ème Montée de Course",
+   "statut": "final",
+   "km": 2.28,
+   "heure": "15:00",
+   "jour": "Dimanche 19 Juillet",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 309,
+     "pilote": "GAILLARD Jean-Claude",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 94789,
+     "temps": "1:34,789",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 365,
+     "pilote": "RITZENTHALER Michel",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5",
+     "t": 100330,
+     "temps": "1:40,330",
+     "serie": "Groupe N VHC J1: Production",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 332,
+     "pilote": "DE PIERO Alain",
+     "voiture": "Talbot Samba Rallye",
+     "grp": "AJ1",
+     "cla": "D3",
+     "t": 102257,
+     "temps": "1:42,257",
+     "serie": "Groupe A VHC J1: Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 387,
+     "pilote": "DEFFERT Francois Albert",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ2",
+     "cla": "D7",
+     "t": 96710,
+     "temps": "1:36,710",
+     "serie": "Groupe N VHC J2: Production",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 331,
+     "pilote": "MATHEZ Guillaume",
+     "voiture": "Peugeot 309 GTI 16S",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 86464,
+     "temps": "1:26,464",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 383,
+     "pilote": "TRESCARTES Yannick",
+     "voiture": "Citroën AX Sport",
+     "grp": "AJ2",
+     "cla": "D3",
+     "t": 91484,
+     "temps": "1:31,484",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 380,
+     "pilote": "SORRET André",
+     "voiture": "Ford Sierra",
+     "grp": "AJ2",
+     "cla": "D8",
+     "t": 91762,
+     "temps": "1:31,762",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 330,
+     "pilote": "BLANCHOT Stéphanie",
+     "voiture": "Peugeot 205 GTI 1.9",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 94809,
+     "temps": "1:34,809",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 5,
+     "num": 334,
+     "pilote": "RAYMOND Florian",
+     "voiture": "BMW 318 IS",
+     "grp": "AJ2",
+     "cla": "D5",
+     "t": 97363,
+     "temps": "1:37,363",
+     "serie": "Groupe A VHC J2 : Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 336,
+     "pilote": "GEHIN Manon",
+     "voiture": "Subaru Impreza 555",
+     "grp": "AK",
+     "cla": "F8",
+     "t": 85295,
+     "temps": "1:25,295",
+     "serie": "Groupe A VHC K : Tourisme",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 377,
+     "pilote": "CAUCHOIS Charly",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 84917,
+     "temps": "1:24,917",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 325,
+     "pilote": "MOLLON Grégory",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7",
+     "t": 85983,
+     "temps": "1:25,983",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 376,
+     "pilote": "GOUTAREL Michel",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7",
+     "t": 86330,
+     "temps": "1:26,330",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 88968,
+     "temps": "1:28,968",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 5,
+     "num": 323,
+     "pilote": "BARRALON Arthur",
+     "voiture": "Ford Cortina Lotus",
+     "grp": "2",
+     "cla": "A4",
+     "t": 93273,
+     "temps": "1:33,273",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 6,
+     "num": 321,
+     "pilote": "CHARVIN Jean-Marc",
+     "voiture": "Ford Fiesta Mk1",
+     "grp": "2",
+     "cla": "C3",
+     "t": 96412,
+     "temps": "1:36,412",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 7,
+     "num": 378,
+     "pilote": "JOLY Adeline",
+     "voiture": "Renault 5 Alpine",
+     "grp": "2",
+     "cla": "C4",
+     "t": 101960,
+     "temps": "1:41,960",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 342,
+     "pilote": "ARBOUX Hubert",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 93087,
+     "temps": "1:33,087",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 356,
+     "pilote": "GRAVIER Jean-Jacques",
+     "voiture": "Alfa Roméo Giulietta SVZ",
+     "grp": "4",
+     "cla": "A3",
+     "t": 105833,
+     "temps": "1:45,833",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 340,
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1",
+     "t": 107764,
+     "temps": "1:47,764",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 304,
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 996 GT3 Cup",
+     "grp": "GTK",
+     "cla": "F9",
+     "t": 80665,
+     "temps": "1:20,665",
+     "serie": "Groupe GT VHC K : Grand Tourisme",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 379,
+     "pilote": "CAYRIER Bernard",
+     "voiture": "Le Gallen LL G8",
+     "grp": "6/7",
+     "cla": "B4",
+     "t": 102432,
+     "temps": "1:42,432",
+     "serie": "Groupes 6/7: Course Biplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 318,
+     "pilote": "RANCHET Morgane",
+     "voiture": "Martini MK25",
+     "grp": "8/9",
+     "cla": "C5",
+     "t": 72537,
+     "temps": "1:12,537",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 372,
+     "pilote": "CURSOUX Gilles",
+     "voiture": "Martini MK30",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 76658,
+     "temps": "1:16,658",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 311,
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK15",
+     "grp": "8/9",
+     "cla": "C4",
+     "t": 80660,
+     "temps": "1:20,660",
+     "serie": "Groupes 8/9: Course Monoplace",
+     "annexes": [
+      "CF",
+      "F"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 319,
+     "pilote": "BOUVIER Christian",
+     "voiture": "Lucchini SP90",
+     "grp": "C",
+     "cla": "JD6",
+     "t": 81306,
+     "temps": "1:21,306",
+     "serie": "Groupe C : Course Biplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 317,
+     "pilote": "DEFIX Nicolas",
+     "voiture": "Martini MK43/45",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 69743,
+     "temps": "1:09,743",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 307,
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 72273,
+     "temps": "1:12,273",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 3,
+     "num": 370,
+     "pilote": "POMMATAU Jean-Philippe",
+     "voiture": "Martini MK59",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 81125,
+     "temps": "1:21,125",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 316,
+     "pilote": "ANTOINE Eddy",
+     "voiture": "Dallara F399",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 71056,
+     "temps": "1:11,056",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 306,
+     "pilote": "FERRETTI Pascal",
+     "voiture": "Dallara F300",
+     "grp": "DEK",
+     "cla": "F5",
+     "t": 72328,
+     "temps": "1:12,328",
+     "serie": "Groupes D/EK: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  }
+ ],
+ "final": {
+  "es": null,
+  "court": "Final",
+  "nom": "Final",
+  "statut": "final",
+  "km": 15.96,
+  "heure": null,
+  "jour": null,
+  "lignes": [
+   {
+    "pos": 1,
+    "num": 309,
+    "pilote": "GAILLARD Jean-Claude",
+    "voiture": "Renault 5 GT Turbo",
+    "grp": "NJ1",
+    "cla": "D5",
+    "t": 188645,
+    "temps": "3:08,645",
+    "serie": "Groupe N VHC J1: Production",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 2,
+    "num": 365,
+    "pilote": "RITZENTHALER Michel",
+    "voiture": "Renault 5 GT Turbo",
+    "grp": "NJ1",
+    "cla": "D5",
+    "t": 200328,
+    "temps": "3:20,328",
+    "serie": "Groupe N VHC J1: Production",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 332,
+    "pilote": "DE PIERO Alain",
+    "voiture": "Talbot Samba Rallye",
+    "grp": "AJ1",
+    "cla": "D3",
+    "t": 204554,
+    "temps": "3:24,554",
+    "serie": "Groupe A VHC J1: Tourisme",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 387,
+    "pilote": "DEFFERT Francois Albert",
+    "voiture": "Renault 5 GT Turbo",
+    "grp": "NJ2",
+    "cla": "D7",
+    "t": 193641,
+    "temps": "3:13,641",
+    "serie": "Groupe N VHC J2: Production",
+    "annexes": []
+   },
+   {
+    "pos": 2,
+    "num": 385,
+    "pilote": "ROCHETTE Tom",
+    "voiture": "Opel Kadett GSI 16 V",
+    "grp": "NJ2",
+    "cla": "D5",
+    "t": 195682,
+    "temps": "3:15,682",
+    "serie": "Groupe N VHC J2: Production",
+    "annexes": []
+   },
+   {
+    "pos": 1,
+    "num": 331,
+    "pilote": "MATHEZ Guillaume",
+    "voiture": "Peugeot 309 GTI 16S",
+    "grp": "AJ2",
+    "cla": "D5",
+    "t": 173129,
+    "temps": "2:53,129",
+    "serie": "Groupe A VHC J2 : Tourisme",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 2,
+    "num": 380,
+    "pilote": "SORRET André",
+    "voiture": "Ford Sierra",
+    "grp": "AJ2",
+    "cla": "D8",
+    "t": 179987,
+    "temps": "2:59,987",
+    "serie": "Groupe A VHC J2 : Tourisme",
+    "annexes": []
+   },
+   {
+    "pos": 3,
+    "num": 383,
+    "pilote": "TRESCARTES Yannick",
+    "voiture": "Citroën AX Sport",
+    "grp": "AJ2",
+    "cla": "D3",
+    "t": 183045,
+    "temps": "3:03,045",
+    "serie": "Groupe A VHC J2 : Tourisme",
+    "annexes": []
+   },
+   {
+    "pos": 4,
+    "num": 330,
+    "pilote": "BLANCHOT Stéphanie",
+    "voiture": "Peugeot 205 GTI 1.9",
+    "grp": "AJ2",
+    "cla": "D5",
+    "t": 189996,
+    "temps": "3:09,996",
+    "serie": "Groupe A VHC J2 : Tourisme",
+    "annexes": [
+     "CF",
+     "F"
+    ]
+   },
+   {
+    "pos": 5,
+    "num": 334,
+    "pilote": "RAYMOND Florian",
+    "voiture": "BMW 318 IS",
+    "grp": "AJ2",
+    "cla": "D5",
+    "t": 193056,
+    "temps": "3:13,056",
+    "serie": "Groupe A VHC J2 : Tourisme",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 336,
+    "pilote": "GEHIN Manon",
+    "voiture": "Subaru Impreza 555",
+    "grp": "AK",
+    "cla": "F8",
+    "t": 169448,
+    "temps": "2:49,448",
+    "serie": "Groupe A VHC K : Tourisme",
+    "annexes": [
+     "CF",
+     "F"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 377,
+    "pilote": "CAUCHOIS Charly",
+    "voiture": "BMW 323i",
+    "grp": "2",
+    "cla": "C7",
+    "t": 171074,
+    "temps": "2:51,074",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": []
+   },
+   {
+    "pos": 2,
+    "num": 325,
+    "pilote": "MOLLON Grégory",
+    "voiture": "BMW 323i E21",
+    "grp": "2",
+    "cla": "C7",
+    "t": 173011,
+    "temps": "2:53,011",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 3,
+    "num": 376,
+    "pilote": "GOUTAREL Michel",
+    "voiture": "BMW 323i",
+    "grp": "2",
+    "cla": "C7",
+    "t": 173184,
+    "temps": "2:53,184",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": []
+   },
+   {
+    "pos": 4,
+    "num": 324,
+    "pilote": "GODET Jean-Michel",
+    "voiture": "Volkswagen Scirocco",
+    "grp": "2",
+    "cla": "C4",
+    "t": 178546,
+    "temps": "2:58,546",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 5,
+    "num": 323,
+    "pilote": "BARRALON Arthur",
+    "voiture": "Ford Cortina Lotus",
+    "grp": "2",
+    "cla": "A4",
+    "t": 185073,
+    "temps": "3:05,073",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 6,
+    "num": 321,
+    "pilote": "CHARVIN Jean-Marc",
+    "voiture": "Ford Fiesta Mk1",
+    "grp": "2",
+    "cla": "C3",
+    "t": 194638,
+    "temps": "3:14,638",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 7,
+    "num": 378,
+    "pilote": "JOLY Adeline",
+    "voiture": "Renault 5 Alpine",
+    "grp": "2",
+    "cla": "C4",
+    "t": 204339,
+    "temps": "3:24,339",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": [
+     "F"
+    ]
+   },
+   {
+    "pos": 8,
+    "num": 322,
+    "pilote": "PEYRARD Guy",
+    "voiture": "Renault 8 Gordini",
+    "grp": "2",
+    "cla": "B3",
+    "t": 210583,
+    "temps": "3:30,583",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 342,
+    "pilote": "ARBOUX Hubert",
+    "voiture": "Porsche 911 SC",
+    "grp": "4",
+    "cla": "C8",
+    "t": 184544,
+    "temps": "3:04,544",
+    "serie": "Groupe 4: Grand Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 2,
+    "num": 356,
+    "pilote": "GRAVIER Jean-Jacques",
+    "voiture": "Alfa Roméo Giulietta SVZ",
+    "grp": "4",
+    "cla": "A3",
+    "t": 209227,
+    "temps": "3:29,227",
+    "serie": "Groupe 4: Grand Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 3,
+    "num": 340,
+    "pilote": "FOURMOND Stéphane",
+    "voiture": "B.D HBR5",
+    "grp": "4",
+    "cla": "A1",
+    "t": 215330,
+    "temps": "3:35,330",
+    "serie": "Groupe 4: Grand Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 374,
+    "pilote": "TISSOT André",
+    "voiture": "Marcadier Barzoï",
+    "grp": "5",
+    "cla": "B5",
+    "t": 171545,
+    "temps": "2:51,545",
+    "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+    "annexes": []
+   },
+   {
+    "pos": 1,
+    "num": 304,
+    "pilote": "ROLLAND Michel",
+    "voiture": "Porsche 996 GT3 Cup",
+    "grp": "GTK",
+    "cla": "F9",
+    "t": 161107,
+    "temps": "2:41,107",
+    "serie": "Groupe GT VHC K : Grand Tourisme",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 379,
+    "pilote": "CAYRIER Bernard",
+    "voiture": "Le Gallen LL G8",
+    "grp": "6/7",
+    "cla": "B4",
+    "t": 204714,
+    "temps": "3:24,714",
+    "serie": "Groupes 6/7: Course Biplace",
+    "annexes": []
+   },
+   {
+    "pos": 1,
+    "num": 318,
+    "pilote": "RANCHET Morgane",
+    "voiture": "Martini MK25",
+    "grp": "8/9",
+    "cla": "C5",
+    "t": 145046,
+    "temps": "2:25,046",
+    "serie": "Groupes 8/9: Course Monoplace",
+    "annexes": [
+     "CF",
+     "F"
+    ]
+   },
+   {
+    "pos": 2,
+    "num": 372,
+    "pilote": "CURSOUX Gilles",
+    "voiture": "Martini MK30",
+    "grp": "8/9",
+    "cla": "C4",
+    "t": 152643,
+    "temps": "2:32,643",
+    "serie": "Groupes 8/9: Course Monoplace",
+    "annexes": []
+   },
+   {
+    "pos": 3,
+    "num": 311,
+    "pilote": "BONNARDEL Viviane",
+    "voiture": "Martini MK15",
+    "grp": "8/9",
+    "cla": "C4",
+    "t": 162144,
+    "temps": "2:42,144",
+    "serie": "Groupes 8/9: Course Monoplace",
+    "annexes": [
+     "CF",
+     "F"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 319,
+    "pilote": "BOUVIER Christian",
+    "voiture": "Lucchini SP90",
+    "grp": "C",
+    "cla": "JD6",
+    "t": 164006,
+    "temps": "2:44,006",
+    "serie": "Groupe C : Course Biplace",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 317,
+    "pilote": "DEFIX Nicolas",
+    "voiture": "Martini MK43/45",
+    "grp": "DE",
+    "cla": "JD5",
+    "t": 138099,
+    "temps": "2:18,099",
+    "serie": "Groupes D/E: Course Monoplace",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 2,
+    "num": 307,
+    "pilote": "BUREAU Pierre-Alain",
+    "voiture": "Reynard 903",
+    "grp": "DE",
+    "cla": "JD5",
+    "t": 144875,
+    "temps": "2:24,875",
+    "serie": "Groupes D/E: Course Monoplace",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 3,
+    "num": 370,
+    "pilote": "POMMATAU Jean-Philippe",
+    "voiture": "Martini MK59",
+    "grp": "DE",
+    "cla": "JD5",
+    "t": 162878,
+    "temps": "2:42,878",
+    "serie": "Groupes D/E: Course Monoplace",
+    "annexes": []
+   },
+   {
+    "pos": 1,
+    "num": 316,
+    "pilote": "ANTOINE Eddy",
+    "voiture": "Dallara F399",
+    "grp": "DEK",
+    "cla": "F5",
+    "t": 142303,
+    "temps": "2:22,303",
+    "serie": "Groupes D/EK: Course Monoplace",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 2,
+    "num": 306,
+    "pilote": "FERRETTI Pascal",
+    "voiture": "Dallara F300",
+    "grp": "DEK",
+    "cla": "F5",
+    "t": 145297,
+    "temps": "2:25,297",
+    "serie": "Groupes D/EK: Course Monoplace",
+    "annexes": [
+     "CF"
+    ]
+   }
+  ]
+ },
+ "departs": [
+  {
+   "l": 100,
+   "nom": "LISTE DES 36 CONCURRENTS AUTORISES A PRENDRE PART AUX ESSAIS",
+   "ordre": [
+    {
+     "num": 365,
+     "groupe": "Groupe N VHC J1: Production",
+     "pilote": "RITZENTHALER Michel",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5"
+    },
+    {
+     "num": 332,
+     "groupe": "Groupe A VHC J1: Tourisme",
+     "pilote": "DE PIERO Alain",
+     "voiture": "Talbot Samba Rallye",
+     "grp": "AJ1",
+     "cla": "D3"
+    },
+    {
+     "num": 385,
+     "groupe": "Groupe N VHC J2: Production",
+     "pilote": "ROCHETTE Tom",
+     "voiture": "Opel Kadett GSI 16 V",
+     "grp": "NJ2",
+     "cla": "D5"
+    },
+    {
+     "num": 387,
+     "groupe": "Groupe N VHC J2: Production",
+     "pilote": "DEFFERT Francois Albert",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ2",
+     "cla": "D7"
+    },
+    {
+     "num": 383,
+     "groupe": "Groupe A VHC J2 : Tourisme",
+     "pilote": "TRESCARTES Yannick",
+     "voiture": "Citroën AX Sport",
+     "grp": "AJ2",
+     "cla": "D3"
+    },
+    {
+     "num": 333,
+     "groupe": "Groupe A VHC J2 : Tourisme",
+     "pilote": "BARACCO David",
+     "voiture": "Honda Civic",
+     "grp": "AJ2",
+     "cla": "D4"
+    },
+    {
+     "num": 334,
+     "groupe": "Groupe A VHC J2 : Tourisme",
+     "pilote": "RAYMOND Florian",
+     "voiture": "BMW 318 IS",
+     "grp": "AJ2",
+     "cla": "D5"
+    },
+    {
+     "num": 331,
+     "groupe": "Groupe A VHC J2 : Tourisme",
+     "pilote": "MATHEZ Guillaume",
+     "voiture": "Peugeot 309 GTI 16S",
+     "grp": "AJ2",
+     "cla": "D5"
+    },
+    {
+     "num": 330,
+     "groupe": "Groupe A VHC J2 : Tourisme",
+     "pilote": "BLANCHOT Stéphanie",
+     "voiture": "Peugeot 205 GTI 1.9",
+     "grp": "AJ2",
+     "cla": "D5"
+    },
+    {
+     "num": 380,
+     "groupe": "Groupe A VHC J2 : Tourisme",
+     "pilote": "SORRET André",
+     "voiture": "Ford Sierra",
+     "grp": "AJ2",
+     "cla": "D8"
+    },
+    {
+     "num": 336,
+     "groupe": "Groupe A VHC K : Tourisme",
+     "pilote": "GEHIN Manon",
+     "voiture": "Subaru Impreza 555",
+     "grp": "AK",
+     "cla": "F8"
+    },
+    {
+     "num": 323,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "BARRALON Arthur",
+     "voiture": "Ford Cortina Lotus",
+     "grp": "2",
+     "cla": "A4"
+    },
+    {
+     "num": 322,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3"
+    },
+    {
+     "num": 321,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "CHARVIN Jean-Marc",
+     "voiture": "Ford Fiesta Mk1",
+     "grp": "2",
+     "cla": "C3"
+    },
+    {
+     "num": 378,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "JOLY Adeline",
+     "voiture": "Renault 5 Alpine",
+     "grp": "2",
+     "cla": "C4"
+    },
+    {
+     "num": 324,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4"
+    },
+    {
+     "num": 377,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "CAUCHOIS Charly",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7"
+    },
+    {
+     "num": 376,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "GOUTAREL Michel",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7"
+    },
+    {
+     "num": 325,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "MOLLON Grégory",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7"
+    },
+    {
+     "num": 340,
+     "groupe": "Groupe 4: Grand Tourisme de Compétition",
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1"
+    },
+    {
+     "num": 356,
+     "groupe": "Groupe 4: Grand Tourisme de Compétition",
+     "pilote": "GRAVIER Jean-Jacques",
+     "voiture": "Alfa Roméo Giulietta SVZ",
+     "grp": "4",
+     "cla": "A3"
+    },
+    {
+     "num": 341,
+     "groupe": "Groupe 4: Grand Tourisme de Compétition",
+     "pilote": "DURET Bernard",
+     "voiture": "Alpine A110",
+     "grp": "4",
+     "cla": "B5"
+    },
+    {
+     "num": 342,
+     "groupe": "Groupe 4: Grand Tourisme de Compétition",
+     "pilote": "ARBOUX Hubert",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8"
+    },
+    {
+     "num": 374,
+     "groupe": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "pilote": "TISSOT André",
+     "voiture": "Marcadier Barzoï",
+     "grp": "5",
+     "cla": "B5"
+    },
+    {
+     "num": 304,
+     "groupe": "Les champions de France et vainqueurs de groupe 2025 - Série B",
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 996 GT3 Cup",
+     "grp": "GTK",
+     "cla": "F9"
+    },
+    {
+     "num": 309,
+     "groupe": "Les champions de France et vainqueurs de groupe 2025 - Série B",
+     "pilote": "GAILLARD Jean-Claude",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5"
+    },
+    {
+     "num": 379,
+     "groupe": "Groupes 6/7: Course Biplace",
+     "pilote": "CAYRIER Bernard",
+     "voiture": "Le Gallen LL G8",
+     "grp": "6/7",
+     "cla": "B4"
+    },
+    {
+     "num": 372,
+     "groupe": "Groupes 8/9: Course Monoplace",
+     "pilote": "CURSOUX Gilles",
+     "voiture": "Martini MK30",
+     "grp": "8/9",
+     "cla": "C4"
+    },
+    {
+     "num": 318,
+     "groupe": "Groupes 8/9: Course Monoplace",
+     "pilote": "RANCHET Morgane",
+     "voiture": "Martini MK25",
+     "grp": "8/9",
+     "cla": "C5"
+    },
+    {
+     "num": 319,
+     "groupe": "Groupe C : Course Biplace",
+     "pilote": "BOUVIER Christian",
+     "voiture": "Lucchini SP90",
+     "grp": "C",
+     "cla": "JD6"
+    },
+    {
+     "num": 370,
+     "groupe": "Groupes D/E: Course Monoplace",
+     "pilote": "POMMATAU Jean-Philippe",
+     "voiture": "Martini MK59",
+     "grp": "DE",
+     "cla": "JD5"
+    },
+    {
+     "num": 317,
+     "groupe": "Groupes D/E: Course Monoplace",
+     "pilote": "DEFIX Nicolas",
+     "voiture": "Martini MK43/45",
+     "grp": "DE",
+     "cla": "JD5"
+    },
+    {
+     "num": 316,
+     "groupe": "Groupes D/EK: Course Monoplace",
+     "pilote": "ANTOINE Eddy",
+     "voiture": "Dallara F399",
+     "grp": "DEK",
+     "cla": "F5"
+    },
+    {
+     "num": 306,
+     "groupe": "Les champions de France et vainqueurs de groupe 2025 - Série A",
+     "pilote": "FERRETTI Pascal",
+     "voiture": "Dallara F300",
+     "grp": "DEK",
+     "cla": "F5"
+    },
+    {
+     "num": 307,
+     "groupe": "Les champions de France et vainqueurs de groupe 2025 - Série A",
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5"
+    },
+    {
+     "num": 311,
+     "groupe": "Les champions de France et vainqueurs de groupe 2025 - Série A",
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK15",
+     "grp": "8/9",
+     "cla": "C4"
+    }
+   ]
+  },
+  {
+   "l": 700,
+   "nom": "LISTE DES 10 CONCURRENTS AUTORISES A PRENDRE PART A LA COURSE",
+   "ordre": [
+    {
+     "num": 379,
+     "groupe": "Groupes 6/7: Course Biplace",
+     "pilote": "CAYRIER Bernard",
+     "voiture": "Le Gallen LL G8",
+     "grp": "6/7",
+     "cla": "B4"
+    },
+    {
+     "num": 370,
+     "groupe": "Groupes D/E: Course Monoplace",
+     "pilote": "POMMATAU Jean-Philippe",
+     "voiture": "Martini MK59",
+     "grp": "DE",
+     "cla": "JD5"
+    },
+    {
+     "num": 319,
+     "groupe": "Groupe C : Course Biplace",
+     "pilote": "BOUVIER Christian",
+     "voiture": "Lucchini SP90",
+     "grp": "C",
+     "cla": "JD6"
+    },
+    {
+     "num": 311,
+     "groupe": "Groupes 8/9: Course Monoplace",
+     "pilote": "BONNARDEL Viviane",
+     "voiture": "Martini MK15",
+     "grp": "8/9",
+     "cla": "C4"
+    },
+    {
+     "num": 372,
+     "groupe": "Groupes 8/9: Course Monoplace",
+     "pilote": "CURSOUX Gilles",
+     "voiture": "Martini MK30",
+     "grp": "8/9",
+     "cla": "C4"
+    },
+    {
+     "num": 306,
+     "groupe": "Groupes D/EK: Course Monoplace",
+     "pilote": "FERRETTI Pascal",
+     "voiture": "Dallara F300",
+     "grp": "DEK",
+     "cla": "F5"
+    },
+    {
+     "num": 307,
+     "groupe": "Groupes D/E: Course Monoplace",
+     "pilote": "BUREAU Pierre-Alain",
+     "voiture": "Reynard 903",
+     "grp": "DE",
+     "cla": "JD5"
+    },
+    {
+     "num": 318,
+     "groupe": "Groupes 8/9: Course Monoplace",
+     "pilote": "RANCHET Morgane",
+     "voiture": "Martini MK25",
+     "grp": "8/9",
+     "cla": "C5"
+    },
+    {
+     "num": 316,
+     "groupe": "Groupes D/EK: Course Monoplace",
+     "pilote": "ANTOINE Eddy",
+     "voiture": "Dallara F399",
+     "grp": "DEK",
+     "cla": "F5"
+    },
+    {
+     "num": 317,
+     "groupe": "Groupes D/E: Course Monoplace",
+     "pilote": "DEFIX Nicolas",
+     "voiture": "Martini MK43/45",
+     "grp": "DE",
+     "cla": "JD5"
+    }
+   ]
+  },
+  {
+   "l": 800,
+   "nom": "LISTE DES 25 CONCURRENTS AUTORISES A PRENDRE PART A LA COURSE",
+   "ordre": [
+    {
+     "num": 340,
+     "groupe": "Groupe 4: Grand Tourisme de Compétition",
+     "pilote": "FOURMOND Stéphane",
+     "voiture": "B.D HBR5",
+     "grp": "4",
+     "cla": "A1"
+    },
+    {
+     "num": 356,
+     "groupe": "Groupe 4: Grand Tourisme de Compétition",
+     "pilote": "GRAVIER Jean-Jacques",
+     "voiture": "Alfa Roméo Giulietta SVZ",
+     "grp": "4",
+     "cla": "A3"
+    },
+    {
+     "num": 332,
+     "groupe": "Groupe A VHC J1: Tourisme",
+     "pilote": "DE PIERO Alain",
+     "voiture": "Talbot Samba Rallye",
+     "grp": "AJ1",
+     "cla": "D3"
+    },
+    {
+     "num": 378,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "JOLY Adeline",
+     "voiture": "Renault 5 Alpine",
+     "grp": "2",
+     "cla": "C4"
+    },
+    {
+     "num": 365,
+     "groupe": "Groupe N VHC J1: Production",
+     "pilote": "RITZENTHALER Michel",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5"
+    },
+    {
+     "num": 325,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "MOLLON Grégory",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7"
+    },
+    {
+     "num": 321,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "CHARVIN Jean-Marc",
+     "voiture": "Ford Fiesta Mk1",
+     "grp": "2",
+     "cla": "C3"
+    },
+    {
+     "num": 322,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "PEYRARD Guy",
+     "voiture": "Renault 8 Gordini",
+     "grp": "2",
+     "cla": "B3"
+    },
+    {
+     "num": 385,
+     "groupe": "Groupe N VHC J2: Production",
+     "pilote": "ROCHETTE Tom",
+     "voiture": "Opel Kadett GSI 16 V",
+     "grp": "NJ2",
+     "cla": "D5"
+    },
+    {
+     "num": 387,
+     "groupe": "Groupe N VHC J2: Production",
+     "pilote": "DEFFERT Francois Albert",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ2",
+     "cla": "D7"
+    },
+    {
+     "num": 330,
+     "groupe": "Groupe A VHC J2 : Tourisme",
+     "pilote": "BLANCHOT Stéphanie",
+     "voiture": "Peugeot 205 GTI 1.9",
+     "grp": "AJ2",
+     "cla": "D5"
+    },
+    {
+     "num": 334,
+     "groupe": "Groupe A VHC J2 : Tourisme",
+     "pilote": "RAYMOND Florian",
+     "voiture": "BMW 318 IS",
+     "grp": "AJ2",
+     "cla": "D5"
+    },
+    {
+     "num": 383,
+     "groupe": "Groupe A VHC J2 : Tourisme",
+     "pilote": "TRESCARTES Yannick",
+     "voiture": "Citroën AX Sport",
+     "grp": "AJ2",
+     "cla": "D3"
+    },
+    {
+     "num": 309,
+     "groupe": "Groupe N VHC J1: Production",
+     "pilote": "GAILLARD Jean-Claude",
+     "voiture": "Renault 5 GT Turbo",
+     "grp": "NJ1",
+     "cla": "D5"
+    },
+    {
+     "num": 323,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "BARRALON Arthur",
+     "voiture": "Ford Cortina Lotus",
+     "grp": "2",
+     "cla": "A4"
+    },
+    {
+     "num": 380,
+     "groupe": "Groupe A VHC J2 : Tourisme",
+     "pilote": "SORRET André",
+     "voiture": "Ford Sierra",
+     "grp": "AJ2",
+     "cla": "D8"
+    },
+    {
+     "num": 342,
+     "groupe": "Groupe 4: Grand Tourisme de Compétition",
+     "pilote": "ARBOUX Hubert",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8"
+    },
+    {
+     "num": 324,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4"
+    },
+    {
+     "num": 333,
+     "groupe": "Groupe A VHC J2 : Tourisme",
+     "pilote": "BARACCO David",
+     "voiture": "Honda Civic",
+     "grp": "AJ2",
+     "cla": "D4"
+    },
+    {
+     "num": 377,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "CAUCHOIS Charly",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7"
+    },
+    {
+     "num": 374,
+     "groupe": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "pilote": "TISSOT André",
+     "voiture": "Marcadier Barzoï",
+     "grp": "5",
+     "cla": "B5"
+    },
+    {
+     "num": 331,
+     "groupe": "Groupe A VHC J2 : Tourisme",
+     "pilote": "MATHEZ Guillaume",
+     "voiture": "Peugeot 309 GTI 16S",
+     "grp": "AJ2",
+     "cla": "D5"
+    },
+    {
+     "num": 376,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "GOUTAREL Michel",
+     "voiture": "BMW 323i",
+     "grp": "2",
+     "cla": "C7"
+    },
+    {
+     "num": 336,
+     "groupe": "Groupe A VHC K : Tourisme",
+     "pilote": "GEHIN Manon",
+     "voiture": "Subaru Impreza 555",
+     "grp": "AK",
+     "cla": "F8"
+    },
+    {
+     "num": 304,
+     "groupe": "Groupe GT VHC K : Grand Tourisme",
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 996 GT3 Cup",
+     "grp": "GTK",
+     "cla": "F9"
+    }
+   ]
+  }
+ ],
+ "maj": "2026-12-03T08:30:59.863Z",
+ "cfm": 2490
+}

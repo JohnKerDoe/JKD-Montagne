@@ -1,0 +1,1356 @@
+{
+ "base": 1,
+ "id": 2370,
+ "titre": "18ème Course de Côte d'Abreschviller-St Quirin VHC",
+ "sousTitre": "Championnat de France de la Montagne VHC",
+ "statut": "Terminé",
+ "etat": 2,
+ "version": "638813698350000000",
+ "debut": "2025-04-25",
+ "fin": "2025-04-27",
+ "programme": [
+  {
+   "jour": "Samedi 26 Avril",
+   "es": 1,
+   "final": false,
+   "court": "Essai 1",
+   "nom": "1ère Montée d'Essai",
+   "km": 2.1,
+   "heure": "08:00",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Samedi 26 Avril",
+   "es": 2,
+   "final": false,
+   "court": "Essai 2",
+   "nom": "2ème Montée d'Essai",
+   "km": 2.1,
+   "heure": "12:00",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Samedi 26 Avril",
+   "es": 3,
+   "final": false,
+   "court": "Course 1",
+   "nom": "1ère Montée de Course",
+   "km": 2.1,
+   "heure": "16:00",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Dimanche 27 Avril",
+   "es": 4,
+   "final": false,
+   "court": "Course 2",
+   "nom": "2ème Montée de Course",
+   "km": 2.1,
+   "heure": "08:30",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Dimanche 27 Avril",
+   "es": 5,
+   "final": false,
+   "court": "Course 3",
+   "nom": "3ème Montée de Course",
+   "km": 2.1,
+   "heure": "11:30",
+   "statut": "Officielle"
+  },
+  {
+   "jour": "Dimanche 27 Avril",
+   "es": 6,
+   "final": false,
+   "court": "Course 4",
+   "nom": "4ème Montée de Course",
+   "km": 2.1,
+   "heure": "15:00",
+   "statut": "Officielle"
+  }
+ ],
+ "montees": [
+  {
+   "es": 1,
+   "court": "Essai 1",
+   "nom": "1ère Montée d'Essai",
+   "statut": "final",
+   "km": 2.1,
+   "heure": "08:00",
+   "jour": "Samedi 26 Avril",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 313,
+     "pilote": "DEBAUDE Jean",
+     "voiture": "Chrysler Hemicuda",
+     "grp": "1",
+     "cla": "B8",
+     "t": 95249,
+     "temps": "1:35,249",
+     "serie": "Groupe 1: Tourisme de Série",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 302,
+     "pilote": "CHAMAGNE Alexandre",
+     "voiture": "Ford Escort RS 1600",
+     "grp": "2",
+     "cla": "B5",
+     "t": 70839,
+     "temps": "1:10,839",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 375,
+     "pilote": "UTTEWILLER Nicolas",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7",
+     "t": 73190,
+     "temps": "1:13,190",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 78679,
+     "temps": "1:18,679",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 4,
+     "num": 374,
+     "pilote": "PIERREL Jean-Yves",
+     "voiture": "BMW 535i",
+     "grp": "2",
+     "cla": "C8",
+     "t": 80170,
+     "temps": "1:20,170",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 5,
+     "num": 320,
+     "pilote": "GINEL Philippe",
+     "voiture": "Talbot Simca Rallye",
+     "grp": "2",
+     "cla": "C3",
+     "t": 81829,
+     "temps": "1:21,829",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 6,
+     "num": 373,
+     "pilote": "POPPE Thomas",
+     "voiture": "Mercedes 450 SLC",
+     "grp": "2",
+     "cla": "C8",
+     "t": 82062,
+     "temps": "1:22,062",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 372,
+     "pilote": "KIENERT Francis",
+     "voiture": "Porsche 911 2.7 RS",
+     "grp": "3",
+     "cla": "B8",
+     "t": 76750,
+     "temps": "1:16,750",
+     "serie": "Groupe 3: Grand Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 304,
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 75821,
+     "temps": "1:15,821",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 351,
+     "pilote": "ALMERAS Jean-Marie",
+     "voiture": "Porsche 935 Silhouette",
+     "grp": "5",
+     "cla": "C6",
+     "t": 70397,
+     "temps": "1:10,397",
+     "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 307,
+     "pilote": "BRISARD Sébastien",
+     "voiture": "Martini MK52",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 61028,
+     "temps": "1:01,028",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 315,
+     "pilote": "BONNOT Jacky",
+     "voiture": "Dallara F390",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 76118,
+     "temps": "1:16,118",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 2,
+   "court": "Essai 2",
+   "nom": "2ème Montée d'Essai",
+   "statut": "final",
+   "km": 2.1,
+   "heure": "12:00",
+   "jour": "Samedi 26 Avril",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 313,
+     "pilote": "DEBAUDE Jean",
+     "voiture": "Chrysler Hemicuda",
+     "grp": "1",
+     "cla": "B8",
+     "t": 89896,
+     "temps": "1:29,896",
+     "serie": "Groupe 1: Tourisme de Série",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 302,
+     "pilote": "CHAMAGNE Alexandre",
+     "voiture": "Ford Escort RS 1600",
+     "grp": "2",
+     "cla": "B5",
+     "t": 68036,
+     "temps": "1:08,036",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 375,
+     "pilote": "UTTEWILLER Nicolas",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7",
+     "t": 68702,
+     "temps": "1:08,702",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 373,
+     "pilote": "POPPE Thomas",
+     "voiture": "Mercedes 450 SLC",
+     "grp": "2",
+     "cla": "C8",
+     "t": 70534,
+     "temps": "1:10,534",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 75096,
+     "temps": "1:15,096",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 5,
+     "num": 320,
+     "pilote": "GINEL Philippe",
+     "voiture": "Talbot Simca Rallye",
+     "grp": "2",
+     "cla": "C3",
+     "t": 79010,
+     "temps": "1:19,010",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 372,
+     "pilote": "KIENERT Francis",
+     "voiture": "Porsche 911 2.7 RS",
+     "grp": "3",
+     "cla": "B8",
+     "t": 73461,
+     "temps": "1:13,461",
+     "serie": "Groupe 3: Grand Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 304,
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 69684,
+     "temps": "1:09,684",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 351,
+     "pilote": "ALMERAS Jean-Marie",
+     "voiture": "Porsche 935 Silhouette",
+     "grp": "5",
+     "cla": "C6",
+     "t": 67017,
+     "temps": "1:07,017",
+     "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 307,
+     "pilote": "BRISARD Sébastien",
+     "voiture": "Martini MK52",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 57815,
+     "temps": "0:57,815",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 315,
+     "pilote": "BONNOT Jacky",
+     "voiture": "Dallara F390",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 66644,
+     "temps": "1:06,644",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 3,
+   "court": "Course 1",
+   "nom": "1ère Montée de Course",
+   "statut": "final",
+   "km": 2.1,
+   "heure": "16:00",
+   "jour": "Samedi 26 Avril",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 313,
+     "pilote": "DEBAUDE Jean",
+     "voiture": "Chrysler Hemicuda",
+     "grp": "1",
+     "cla": "B8",
+     "t": 89426,
+     "temps": "1:29,426",
+     "serie": "Groupe 1: Tourisme de Série",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 302,
+     "pilote": "CHAMAGNE Alexandre",
+     "voiture": "Ford Escort RS 1600",
+     "grp": "2",
+     "cla": "B5",
+     "t": 66766,
+     "temps": "1:06,766",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 375,
+     "pilote": "UTTEWILLER Nicolas",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7",
+     "t": 68791,
+     "temps": "1:08,791",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 373,
+     "pilote": "POPPE Thomas",
+     "voiture": "Mercedes 450 SLC",
+     "grp": "2",
+     "cla": "C8",
+     "t": 70145,
+     "temps": "1:10,145",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 374,
+     "pilote": "PIERREL Jean-Yves",
+     "voiture": "BMW 535i",
+     "grp": "2",
+     "cla": "C8",
+     "t": 72631,
+     "temps": "1:12,631",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 5,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 73347,
+     "temps": "1:13,347",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 6,
+     "num": 320,
+     "pilote": "GINEL Philippe",
+     "voiture": "Talbot Simca Rallye",
+     "grp": "2",
+     "cla": "C3",
+     "t": 77835,
+     "temps": "1:17,835",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 372,
+     "pilote": "KIENERT Francis",
+     "voiture": "Porsche 911 2.7 RS",
+     "grp": "3",
+     "cla": "B8",
+     "t": 74115,
+     "temps": "1:14,115",
+     "serie": "Groupe 3: Grand Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 304,
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 68315,
+     "temps": "1:08,315",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 351,
+     "pilote": "ALMERAS Jean-Marie",
+     "voiture": "Porsche 935 Silhouette",
+     "grp": "5",
+     "cla": "C6",
+     "t": 66349,
+     "temps": "1:06,349",
+     "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 307,
+     "pilote": "BRISARD Sébastien",
+     "voiture": "Martini MK52",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 57909,
+     "temps": "0:57,909",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 315,
+     "pilote": "BONNOT Jacky",
+     "voiture": "Dallara F390",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 64140,
+     "temps": "1:04,140",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 4,
+   "court": "Course 2",
+   "nom": "2ème Montée de Course",
+   "statut": "final",
+   "km": 2.1,
+   "heure": "08:30",
+   "jour": "Dimanche 27 Avril",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 302,
+     "pilote": "CHAMAGNE Alexandre",
+     "voiture": "Ford Escort RS 1600",
+     "grp": "2",
+     "cla": "B5",
+     "t": 66994,
+     "temps": "1:06,994",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 375,
+     "pilote": "UTTEWILLER Nicolas",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7",
+     "t": 69219,
+     "temps": "1:09,219",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 373,
+     "pilote": "POPPE Thomas",
+     "voiture": "Mercedes 450 SLC",
+     "grp": "2",
+     "cla": "C8",
+     "t": 71741,
+     "temps": "1:11,741",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 374,
+     "pilote": "PIERREL Jean-Yves",
+     "voiture": "BMW 535i",
+     "grp": "2",
+     "cla": "C8",
+     "t": 73398,
+     "temps": "1:13,398",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 5,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 74610,
+     "temps": "1:14,610",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 6,
+     "num": 320,
+     "pilote": "GINEL Philippe",
+     "voiture": "Talbot Simca Rallye",
+     "grp": "2",
+     "cla": "C3",
+     "t": 82928,
+     "temps": "1:22,928",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 372,
+     "pilote": "KIENERT Francis",
+     "voiture": "Porsche 911 2.7 RS",
+     "grp": "3",
+     "cla": "B8",
+     "t": 73770,
+     "temps": "1:13,770",
+     "serie": "Groupe 3: Grand Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 304,
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 68713,
+     "temps": "1:08,713",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 351,
+     "pilote": "ALMERAS Jean-Marie",
+     "voiture": "Porsche 935 Silhouette",
+     "grp": "5",
+     "cla": "C6",
+     "t": 65581,
+     "temps": "1:05,581",
+     "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 315,
+     "pilote": "BONNOT Jacky",
+     "voiture": "Dallara F390",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 64499,
+     "temps": "1:04,499",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 5,
+   "court": "Course 3",
+   "nom": "3ème Montée de Course",
+   "statut": "final",
+   "km": 2.1,
+   "heure": "11:30",
+   "jour": "Dimanche 27 Avril",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 313,
+     "pilote": "DEBAUDE Jean",
+     "voiture": "Chrysler Hemicuda",
+     "grp": "1",
+     "cla": "B8",
+     "t": 88762,
+     "temps": "1:28,762",
+     "serie": "Groupe 1: Tourisme de Série",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 302,
+     "pilote": "CHAMAGNE Alexandre",
+     "voiture": "Ford Escort RS 1600",
+     "grp": "2",
+     "cla": "B5",
+     "t": 66248,
+     "temps": "1:06,248",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 375,
+     "pilote": "UTTEWILLER Nicolas",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7",
+     "t": 68010,
+     "temps": "1:08,010",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 373,
+     "pilote": "POPPE Thomas",
+     "voiture": "Mercedes 450 SLC",
+     "grp": "2",
+     "cla": "C8",
+     "t": 71185,
+     "temps": "1:11,185",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 374,
+     "pilote": "PIERREL Jean-Yves",
+     "voiture": "BMW 535i",
+     "grp": "2",
+     "cla": "C8",
+     "t": 72377,
+     "temps": "1:12,377",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 5,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 73958,
+     "temps": "1:13,958",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 372,
+     "pilote": "KIENERT Francis",
+     "voiture": "Porsche 911 2.7 RS",
+     "grp": "3",
+     "cla": "B8",
+     "t": 72770,
+     "temps": "1:12,770",
+     "serie": "Groupe 3: Grand Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 304,
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 67785,
+     "temps": "1:07,785",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 351,
+     "pilote": "ALMERAS Jean-Marie",
+     "voiture": "Porsche 935 Silhouette",
+     "grp": "5",
+     "cla": "C6",
+     "t": 66609,
+     "temps": "1:06,609",
+     "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 315,
+     "pilote": "BONNOT Jacky",
+     "voiture": "Dallara F390",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 62882,
+     "temps": "1:02,882",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  },
+  {
+   "es": 6,
+   "court": "Course 4",
+   "nom": "4ème Montée de Course",
+   "statut": "final",
+   "km": 2.1,
+   "heure": "15:00",
+   "jour": "Dimanche 27 Avril",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 302,
+     "pilote": "CHAMAGNE Alexandre",
+     "voiture": "Ford Escort RS 1600",
+     "grp": "2",
+     "cla": "B5",
+     "t": 66770,
+     "temps": "1:06,770",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 2,
+     "num": 375,
+     "pilote": "UTTEWILLER Nicolas",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7",
+     "t": 68779,
+     "temps": "1:08,779",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 374,
+     "pilote": "PIERREL Jean-Yves",
+     "voiture": "BMW 535i",
+     "grp": "2",
+     "cla": "C8",
+     "t": 70032,
+     "temps": "1:10,032",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 373,
+     "pilote": "POPPE Thomas",
+     "voiture": "Mercedes 450 SLC",
+     "grp": "2",
+     "cla": "C8",
+     "t": 71221,
+     "temps": "1:11,221",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": []
+    },
+    {
+     "pos": 5,
+     "num": 324,
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4",
+     "t": 74571,
+     "temps": "1:14,571",
+     "serie": "Groupe 2: Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 372,
+     "pilote": "KIENERT Francis",
+     "voiture": "Porsche 911 2.7 RS",
+     "grp": "3",
+     "cla": "B8",
+     "t": 71995,
+     "temps": "1:11,995",
+     "serie": "Groupe 3: Grand Tourisme",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 304,
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8",
+     "t": 66626,
+     "temps": "1:06,626",
+     "serie": "Groupe 4: Grand Tourisme de Compétition",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 351,
+     "pilote": "ALMERAS Jean-Marie",
+     "voiture": "Porsche 935 Silhouette",
+     "grp": "5",
+     "cla": "C6",
+     "t": 66821,
+     "temps": "1:06,821",
+     "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "annexes": [
+      "CF"
+     ]
+    },
+    {
+     "pos": 1,
+     "num": 315,
+     "pilote": "BONNOT Jacky",
+     "voiture": "Dallara F390",
+     "grp": "DE",
+     "cla": "JD5",
+     "t": 63955,
+     "temps": "1:03,955",
+     "serie": "Groupes D/E: Course Monoplace",
+     "annexes": [
+      "CF"
+     ]
+    }
+   ]
+  }
+ ],
+ "final": {
+  "es": null,
+  "court": "Final",
+  "nom": "Final",
+  "statut": "final",
+  "km": 12.6,
+  "heure": null,
+  "jour": null,
+  "lignes": [
+   {
+    "pos": 1,
+    "num": 313,
+    "pilote": "DEBAUDE Jean",
+    "voiture": "Chrysler Hemicuda",
+    "grp": "1",
+    "cla": "B8",
+    "t": 178188,
+    "temps": "2:58,188",
+    "serie": "Groupe 1: Tourisme de Série",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 302,
+    "pilote": "CHAMAGNE Alexandre",
+    "voiture": "Ford Escort RS 1600",
+    "grp": "2",
+    "cla": "B5",
+    "t": 133014,
+    "temps": "2:13,014",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 2,
+    "num": 375,
+    "pilote": "UTTEWILLER Nicolas",
+    "voiture": "BMW 323i E21",
+    "grp": "2",
+    "cla": "C7",
+    "t": 136789,
+    "temps": "2:16,789",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": []
+   },
+   {
+    "pos": 3,
+    "num": 373,
+    "pilote": "POPPE Thomas",
+    "voiture": "Mercedes 450 SLC",
+    "grp": "2",
+    "cla": "C8",
+    "t": 141330,
+    "temps": "2:21,330",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": []
+   },
+   {
+    "pos": 4,
+    "num": 374,
+    "pilote": "PIERREL Jean-Yves",
+    "voiture": "BMW 535i",
+    "grp": "2",
+    "cla": "C8",
+    "t": 142409,
+    "temps": "2:22,409",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": []
+   },
+   {
+    "pos": 5,
+    "num": 324,
+    "pilote": "GODET Jean-Michel",
+    "voiture": "Volkswagen Scirocco",
+    "grp": "2",
+    "cla": "C4",
+    "t": 147305,
+    "temps": "2:27,305",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 6,
+    "num": 320,
+    "pilote": "GINEL Philippe",
+    "voiture": "Talbot Simca Rallye",
+    "grp": "2",
+    "cla": "C3",
+    "t": 160763,
+    "temps": "2:40,763",
+    "serie": "Groupe 2: Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 372,
+    "pilote": "KIENERT Francis",
+    "voiture": "Porsche 911 2.7 RS",
+    "grp": "3",
+    "cla": "B8",
+    "t": 144765,
+    "temps": "2:24,765",
+    "serie": "Groupe 3: Grand Tourisme",
+    "annexes": []
+   },
+   {
+    "pos": 1,
+    "num": 304,
+    "pilote": "ROLLAND Michel",
+    "voiture": "Porsche 911 SC",
+    "grp": "4",
+    "cla": "C8",
+    "t": 134411,
+    "temps": "2:14,411",
+    "serie": "Groupe 4: Grand Tourisme de Compétition",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 351,
+    "pilote": "ALMERAS Jean-Marie",
+    "voiture": "Porsche 935 Silhouette",
+    "grp": "5",
+    "cla": "C6",
+    "t": 131930,
+    "temps": "2:11,930",
+    "serie": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+    "annexes": [
+     "CF"
+    ]
+   },
+   {
+    "pos": 1,
+    "num": 315,
+    "pilote": "BONNOT Jacky",
+    "voiture": "Dallara F390",
+    "grp": "DE",
+    "cla": "JD5",
+    "t": 126837,
+    "temps": "2:06,837",
+    "serie": "Groupes D/E: Course Monoplace",
+    "annexes": [
+     "CF"
+    ]
+   }
+  ]
+ },
+ "departs": [
+  {
+   "l": 100,
+   "nom": "LISTE DES 12 CONCURRENTS AUTORISES A PRENDRE PART AUX ESSAIS",
+   "ordre": [
+    {
+     "num": 313,
+     "groupe": "Groupe 1: Tourisme de Série",
+     "pilote": "DEBAUDE Jean",
+     "voiture": "Chrysler Hemicuda",
+     "grp": "1",
+     "cla": "B8"
+    },
+    {
+     "num": 320,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "GINEL Philippe",
+     "voiture": "Talbot Simca Rallye",
+     "grp": "2",
+     "cla": "C3"
+    },
+    {
+     "num": 324,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4"
+    },
+    {
+     "num": 375,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "UTTEWILLER Nicolas",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7"
+    },
+    {
+     "num": 374,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "PIERREL Jean-Yves",
+     "voiture": "BMW 535i",
+     "grp": "2",
+     "cla": "C8"
+    },
+    {
+     "num": 373,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "POPPE Thomas",
+     "voiture": "Mercedes 450 SLC",
+     "grp": "2",
+     "cla": "C8"
+    },
+    {
+     "num": 372,
+     "groupe": "Groupe 3: Grand Tourisme",
+     "pilote": "KIENERT Francis",
+     "voiture": "Porsche 911 2.7 RS",
+     "grp": "3",
+     "cla": "B8"
+    },
+    {
+     "num": 351,
+     "groupe": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "pilote": "ALMERAS Jean-Marie",
+     "voiture": "Porsche 935 Silhouette",
+     "grp": "5",
+     "cla": "C6"
+    },
+    {
+     "num": 315,
+     "groupe": "Groupes D/E: Course Monoplace",
+     "pilote": "BONNOT Jacky",
+     "voiture": "Dallara F390",
+     "grp": "DE",
+     "cla": "JD5"
+    },
+    {
+     "num": 302,
+     "groupe": "Les champions de France et vainqueurs de groupe 2024",
+     "pilote": "CHAMAGNE Alexandre",
+     "voiture": "Ford Escort RS 1600",
+     "grp": "2",
+     "cla": "B5"
+    },
+    {
+     "num": 304,
+     "groupe": "Les champions de France et vainqueurs de groupe 2024",
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8"
+    },
+    {
+     "num": 307,
+     "groupe": "Les champions de France et vainqueurs de groupe 2024",
+     "pilote": "BRISARD Sébastien",
+     "voiture": "Martini MK52",
+     "grp": "DE",
+     "cla": "JD5"
+    }
+   ]
+  },
+  {
+   "l": 200,
+   "nom": "LISTE DES 12 CONCURRENTS AUTORISES A PRENDRE PART A LA COURSE",
+   "ordre": [
+    {
+     "num": 313,
+     "groupe": "Groupe 1: Tourisme de Série",
+     "pilote": "DEBAUDE Jean",
+     "voiture": "Chrysler Hemicuda",
+     "grp": "1",
+     "cla": "B8"
+    },
+    {
+     "num": 374,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "PIERREL Jean-Yves",
+     "voiture": "BMW 535i",
+     "grp": "2",
+     "cla": "C8"
+    },
+    {
+     "num": 320,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "GINEL Philippe",
+     "voiture": "Talbot Simca Rallye",
+     "grp": "2",
+     "cla": "C3"
+    },
+    {
+     "num": 324,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "GODET Jean-Michel",
+     "voiture": "Volkswagen Scirocco",
+     "grp": "2",
+     "cla": "C4"
+    },
+    {
+     "num": 372,
+     "groupe": "Groupe 3: Grand Tourisme",
+     "pilote": "KIENERT Francis",
+     "voiture": "Porsche 911 2.7 RS",
+     "grp": "3",
+     "cla": "B8"
+    },
+    {
+     "num": 373,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "POPPE Thomas",
+     "voiture": "Mercedes 450 SLC",
+     "grp": "2",
+     "cla": "C8"
+    },
+    {
+     "num": 304,
+     "groupe": "Groupe 4: Grand Tourisme de Compétition",
+     "pilote": "ROLLAND Michel",
+     "voiture": "Porsche 911 SC",
+     "grp": "4",
+     "cla": "C8"
+    },
+    {
+     "num": 375,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "UTTEWILLER Nicolas",
+     "voiture": "BMW 323i E21",
+     "grp": "2",
+     "cla": "C7"
+    },
+    {
+     "num": 302,
+     "groupe": "Groupe 2: Tourisme de Compétition",
+     "pilote": "CHAMAGNE Alexandre",
+     "voiture": "Ford Escort RS 1600",
+     "grp": "2",
+     "cla": "B5"
+    },
+    {
+     "num": 351,
+     "groupe": "Groupe 5: Tourisme et Grand Tourisme Prototype",
+     "pilote": "ALMERAS Jean-Marie",
+     "voiture": "Porsche 935 Silhouette",
+     "grp": "5",
+     "cla": "C6"
+    },
+    {
+     "num": 315,
+     "groupe": "Groupes D/E: Course Monoplace",
+     "pilote": "BONNOT Jacky",
+     "voiture": "Dallara F390",
+     "grp": "DE",
+     "cla": "JD5"
+    },
+    {
+     "num": 307,
+     "groupe": "Groupes D/E: Course Monoplace",
+     "pilote": "BRISARD Sébastien",
+     "voiture": "Martini MK52",
+     "grp": "DE",
+     "cla": "JD5"
+    }
+   ]
+  }
+ ],
+ "maj": "2026-12-03T08:27:05.671Z",
+ "cfm": 2368
+}
