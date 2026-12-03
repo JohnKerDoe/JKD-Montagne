@@ -4544,5 +4544,9 @@
    ]
   }
  },
- "abandons": "2026-12-03"
+ "abandons": "2026-12-03",
+ "motifs": {
+  "124": "Problème mécanique",
+  "140": "Problème mécanique"
+ }
 }
