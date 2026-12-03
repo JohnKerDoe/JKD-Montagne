@@ -30,6 +30,10 @@ jobs:
         env:
           JKD_MAX_EPREUVES: ${{ inputs.max || '6' }}
         run: node scripts/heures.mjs ${{ inputs.annees }}
+      - name: Départs des abandons (épreuves déjà traitées)
+        env:
+          JKD_MAX_EPREUVES: "80"
+        run: node scripts/heures.mjs --abandons || true
       - name: Enregistrer
         run: |
           git config user.name "jkd-montagne-bot"

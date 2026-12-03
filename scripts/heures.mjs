@@ -22,6 +22,16 @@ function dateDuJour(jour, annee) {
   return `${annee}-${String(MOIS[m[2]]).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
 }
 
+// Passage d'un abandon : départ seul. Son jour est celui où le départ tombe au milieu des autres passages
+// de la montée (une montée peut être à cheval sur deux jours).
+function abandon(num, depart, passages, jour) {
+  const sd = pk.secondesDuJour(depart), hs = passages.flatMap((p) => [p.depart, p.heure]).filter(Boolean);
+  const a = Math.min(...hs), b = Math.max(...hs);
+  const cands = [-1, 0, 1].map((k) => pk.parisVersInstant(iso(new Date(Date.parse(jour + "T12:00:00Z") + k * 864e5)), sd));
+  const ecart = (x) => (x < a ? a - x : x > b ? x - b : 0);
+  return { num, t: null, depart: cands.sort((x, y) => ecart(x) - ecart(y))[0], heure: null, abandon: true };
+}
+
 async function heuresEpreuve(ep) {
   const nums = new Set([...ep.departs.flatMap((d) => d.ordre.map((o) => o.num)), ...ep.montees.flatMap((m) => m.lignes.map((l) => l.num))]);
   const parPilote = new Map();
@@ -45,19 +55,51 @@ async function heuresEpreuve(ep) {
       if (jour < mini) jour = mini;
     }
     jourPrec = jour; debutPrec = debut;
-    montees[m.nom] = {
-      es: m.es, nom: m.nom, jour,
-      passages: lignes.map(({ num, l }) => {
-        const sd = pk.secondesDuJour(l.depart), sa = pk.secondesDuJour(l.arrivee);
-        const jourArr = sd != null && sa < sd ? plusUnJour(jour) : jour; // passage de minuit (improbable)
-        return { num, t: l.t, depart: sd != null ? pk.parisVersInstant(jour, sd) : null, heure: pk.parisVersInstant(jourArr, sa) };
-      }).sort((a, b) => a.heure - b.heure),
-    };
+    const passages = lignes.map(({ num, l }) => {
+      const sd = pk.secondesDuJour(l.depart), sa = pk.secondesDuJour(l.arrivee);
+      const jourArr = sd != null && sa < sd ? plusUnJour(jour) : jour; // passage de minuit (improbable)
+      return { num, t: l.t, depart: sd != null ? pk.parisVersInstant(jour, sd) : null, heure: pk.parisVersInstant(jourArr, sa) };
+    }).sort((a, b) => a.heure - b.heure);
+    // Abandons (sortie de route, problème mécanique) : départ sans arrivée
+    for (const [num, ls] of parPilote) {
+      const l = ls.find((x) => norm(x.nom) === norm(m.nom));
+      if (l?.depart && !l.arrivee && !passages.some((p) => p.num === num)) passages.push(abandon(num, l.depart, passages, jour));
+    }
+    montees[m.nom] = { es: m.es, nom: m.nom, jour, passages };
   }
   return montees;
 }
 
 const args = process.argv.slice(2);
+// Mode « abandons » : relit seulement les fiches des pilotes sans arrivée sur une montée, pour les
+// épreuves déjà traitées, et ajoute leur heure de départ.
+if (args[0] === "--abandons") {
+  let n = 0;
+  for (const an of fs.readdirSync(DATA).filter((d) => /^\d{4}$/.test(d))) {
+    const cal = lireJson(path.join(DATA, an, "calendrier.json"), { epreuves: [] });
+    for (const id of cal.epreuves.flatMap((e) => (e.vhc ? [e.id, e.vhc] : [e.id]))) {
+      const fCh = path.join(DATA, an, `${id}-chrono.json`), ch = lireJson(fCh), ep = lireJson(path.join(DATA, an, `${id}.json`));
+      if (!ep || ch?.source !== "pksoft" || ch.abandons || n >= MAX_EPREUVES) continue;
+      n++;
+      console.log(ep.titre);
+      const inscrits = new Set(ep.departs.flatMap((d) => d.ordre.map((o) => o.num)));
+      const fiches = new Map(); let ajout = 0;
+      for (const m of Object.values(ch.montees)) {
+        const vus = new Set(m.passages.map((p) => p.num));
+        for (const num of inscrits) {
+          if (vus.has(num)) continue;
+          if (!fiches.has(num)) { await pk.pause(DELAI); const r = await pk.telecharger(`/meeting/${ep.base}/${ep.id}/pilote/${num}`).catch(() => null); fiches.set(num, r?.texte ? pk.lirePilote(r.texte) : []); }
+          const l = fiches.get(num).find((x) => norm(x.nom) === norm(m.nom));
+          if (l?.depart && !l.arrivee && m.passages.length) { m.passages.push(abandon(num, l.depart, m.passages, m.jour || ep.debut)); ajout++; }
+        }
+      }
+      ch.abandons = new Date().toISOString().slice(0, 10);
+      fs.writeFileSync(fCh, JSON.stringify(ch, null, 1));
+      console.log(`  ✓ ${ajout} abandon(s) ajouté(s), ${fiches.size} fiches lues`);
+    }
+  }
+  process.exit(0);
+}
 let cibles = [];
 if (args[0] === "--epreuve") {
   const id = +args[1];
@@ -86,6 +128,6 @@ for (const ep of cibles) {
   if (!n) { console.log("  aucune heure trouvée"); continue; }
   const fichier = path.join(DATA, ep.debut.slice(0, 4), `${ep.id}-chrono.json`);
   const ancien = lireJson(fichier, {});
-  fs.writeFileSync(fichier, JSON.stringify({ id: ep.id, titre: ep.titre, source: "pksoft", direct: ancien.source === "pksoft" ? ancien.direct : ancien.montees, montees }, null, 1));
+  fs.writeFileSync(fichier, JSON.stringify({ id: ep.id, titre: ep.titre, source: "pksoft", abandons: new Date().toISOString().slice(0, 10), direct: ancien.source === "pksoft" ? ancien.direct : ancien.montees, montees }, null, 1));
   console.log(`  ✓ ${Object.keys(montees).length} montées, ${n} passages`);
 }

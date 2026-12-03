@@ -408,3 +408,15 @@ button.lien { background: none; border: 0; padding: 0; color: inherit; text-deco
 .incrust.vhc { --jaune: #3d9bff; }
 .incrust.vhc .inc-num { background: rgba(37, 120, 220, .95); color: #fff; }
 .incrust.vhc .inc-tab li.moi { color: #fff; }
+
+/* Abandon : rubalise rouge et blanche qui défile, « Sortie de route / Problème mécanique » qui clignote */
+.incrust.abandon { padding: 5px; background: repeating-linear-gradient(45deg, #e01e1e 0 7px, #fff 7px 14px); background-size: 28px 28px; animation: rubalise .5s linear infinite; }
+.incrust.abandon .inc-haut, .incrust.abandon .inc-bas { background: rgba(24, 28, 32, .96); }
+.incrust.abandon .inc-bas { border-top-color: var(--rouge); }
+.incrust.abandon .inc-num { background: rgba(215, 38, 43, .95); color: #fff; }
+.incrust.abandon .inc-ref .lab { color: #ff8a80; }
+.incrust.abandon .inc-ref .tps.sortie { font-size: max(12px, calc(1.7 * var(--u))); line-height: 1.15; color: #fff; }
+.incrust.abandon .tps.sortie, .incrust.abandon .inc-num { animation: clignote-sortie .6s ease-in-out infinite; }
+@keyframes rubalise { to { background-position: 28px 0; } }
+@keyframes clignote-sortie { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+@media (prefers-reduced-motion: reduce) { .incrust.abandon, .incrust.abandon .tps.sortie, .incrust.abandon .inc-num { animation: none; } }

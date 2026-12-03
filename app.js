@@ -2,7 +2,7 @@
 "use strict";
 
 // Version de l'appli (à augmenter à chaque mise à jour, comme VERSION dans sw.js)
-const VERSION_APP = "1.42";
+const VERSION_APP = "1.43";
 const DATE_VERSION = "2 décembre 2026";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -318,9 +318,16 @@ function fusionnerVhc(ep, ch, ev, cv, vids) {
     return { m, cm, w: v.length ? v : hs.length ? [[Math.min(...hs) - 12e5, Math.max(...hs) + 12e5]] : [] };
   }).filter((x) => x.cm && x.w.length);
   let n = 0;
+  // infos des pilotes VHC (pour un abandon, absent des classements)
+  ep.departs = [...ep.departs.filter((d) => d.nom !== "VHC"), { nom: "VHC", ordre: ev.departs.flatMap((d) => d.ordre).map((o) => ({ ...o, grp: grpsCfm.has(o.grp) ? o.grp + " VHC" : o.grp, vhc: true })) }];
   for (const vm of Object.values(cv.montees || {})) {
     const mv = ev.montees.find((x) => x.es === vm.es || x.nom === vm.nom); if (!mv) continue;
     for (const p of vm.passages || []) {
+      if (p.abandon && p.depart) {
+        const f = fen.find((x) => x.w.some(([a, b]) => p.depart >= a && p.depart <= b));
+        if (f && !f.cm.passages.some((x) => x.num === p.num)) f.cm.passages.push({ ...p, vhcCourt: mv.court });
+        continue;
+      }
       if (!p.heure) continue;
       const f = fen.find((x) => x.w.some(([a, b]) => p.heure >= a && p.heure <= b));
       const l = mv.lignes.find((x) => x.num === p.num);
@@ -525,7 +532,7 @@ async function vueVideo(annee, id, esDemande) {
       vt = dec + tempsVideo() - decalUtil();
     }
     const datees = passagesDates().filter((p) => p.heure <= vt);
-    const sansHeure = datees.length ? passages().filter((p) => !p.heure).map((p) => p.num) : [];
+    const sansHeure = datees.length ? passages().filter((p) => !p.heure && !p.abandon).map((p) => p.num) : [];
     return { nums: [...sansHeure, ...datees.map((p) => p.num)], dernier: datees.at(-1)?.num ?? null };
   }
 
@@ -567,8 +574,8 @@ async function vueVideo(annee, id, esDemande) {
       return depart <= vt ? { num: c.n, ecoule: (vt - depart) * 1000, depart, unite: "s", t: c.t } : null;
     }
     const ps = passages().filter((p) => p.heure && p.t);
-    // 1) connu exactement : arrivée enregistrée mais pas encore affichée
-    const ex = ps.filter((p) => p.heure > vt).sort((a, b) => a.heure - b.heure)[0];
+    // 1) connu exactement : arrivée enregistrée (ou prévue, pour un abandon) mais pas encore affichée
+    const ex = [...ps, ...(mode() === "auto" ? abandonsPrevus() : [])].filter((p) => p.heure > vt).sort((a, b) => a.heure - b.heure)[0];
     if (ex) { const depart = ex.depart ?? ex.heure - ex.t; return depart <= vt ? { num: ex.num, ecoule: vt - depart, depart, unite: "ms", t: ex.t } : null; }
     // 2) sinon (direct) : départ estimé = départs connus + intervalle moyen entre deux départs
     const deps = ps.map((p) => ({ k: ordre.indexOf(p.num), d: p.heure - p.t })).filter((x) => x.k >= 0).sort((a, b) => a.k - b.k);
@@ -583,6 +590,29 @@ async function vueVideo(annee, id, esDemande) {
     if (n == null) return null;
     const depart = der.d + (ordre.indexOf(n) - der.k) * D;
     return depart <= vt ? { num: n, ecoule: vt - depart, depart, unite: "ms", t: null } : null;
+  }
+  // ----- Abandons : départ connu, pas d'arrivée -----
+  // Arrivée « prévue » = son départ + le temps de la voiture partie juste avant lui (mêmes conditions de piste).
+  let abandonsCache = null;
+  function abandonsPrevus() {
+    const ps = passages(), k = es + "|" + ps.length;
+    if (abandonsCache?.k === k) return abandonsCache.v;
+    const avecT = ps.filter((p) => p.depart && p.t).sort((a, b) => a.depart - b.depart);
+    const v = ps.filter((p) => p.abandon && p.depart).map((p) => {
+      const t = avecT.filter((x) => x.depart < p.depart).at(-1)?.t ?? avecT[0]?.t;
+      return t ? { num: p.num, depart: p.depart, heure: p.depart + t, t, abandon: true, vhcCourt: p.vhcCourt } : null;
+    }).filter(Boolean);
+    abandonsCache = { k, v };
+    return v;
+  }
+  function bandeauAbandon(a) {
+    const box = $("#incrust"), f = infoPilote(a.num);
+    box.className = "incrust inc-piste abandon" + (f.vhc ? " vhc" : "");
+    box.innerHTML = `<div class="inc-principal"><div class="inc-haut"><span class="inc-num ${f.vhc ? "vhc" : ""}">${a.num}${f.vhc ? "<small>VHC</small>" : ""}</span><span class="inc-nom">${esc(f.pilote)} <small class="inline">${esc(f.voiture)}</small></span></div>
+      <div class="inc-bas"><span class="inc-temps rg"><span>–</span><small class="sous">${f.grp ? "groupe " + esc(f.grp) : ""}</small></span>
+      <span class="inc-ref"><small class="lab">${esc(a.vhcCourt || f.vhcCourt || montee().court)}</small><b class="tps sortie">Sortie de route<br>Problème mécanique</b></span></div></div>`;
+    box.hidden = false;
+    void box.offsetWidth; box.classList.add("entre");
   }
   // ----- Avancement de la montée (coin bas gauche) -----
   function intervalleDeparts() {
@@ -655,7 +685,9 @@ async function vueVideo(annee, id, esDemande) {
   function majCoupure() {
     const b = $("#saut-coupure"); if (!b) return;
     const inst = sautPossible() ? instantCourant(tempsVideo()) : null;
-    const c = inst == null ? null : coupures().find((x) => inst > x.debut + 20000 && inst < x.reprise - 30000);
+    // on attend aussi l'arrivée prévue d'une voiture sortie de la route, pour ne rien dévoiler avant l'image
+    const finAttendue = (x) => Math.max(x.debut, ...abandonsPrevus().filter((a) => a.depart < x.reprise && a.heure > x.debut).map((a) => a.heure + dureeResultat()));
+    const c = inst == null ? null : coupures().find((x) => inst > finAttendue(x) + 20000 && inst < x.reprise - 30000);
     if (!c) { b.hidden = true; return; }
     $("#arret-reste").textContent = `· reprise dans ${Math.max(1, Math.round((c.reprise - inst) / 60000))} min`;
     $("#arret-passer").onclick = () => allerA(c.reprise - 15000);
@@ -665,6 +697,10 @@ async function vueVideo(annee, id, esDemande) {
   function majEnPiste() {
     const box = $("#incrust");
     if (Date.now() < resultatJusqua || mode() === "tout") return;
+    // Abandon : à son heure d'arrivée prévue, bandeau « Sortie de route / Problème mécanique »
+    const vtA = mode() === "auto" ? instantCourant() : null;
+    const ab = vtA == null ? null : abandonsPrevus().find((a) => vtA >= a.heure && vtA < a.heure + dureeResultat());
+    if (ab) { if (pisteNum !== "x" + ab.num) { pisteNum = "x" + ab.num; bandeauAbandon(ab); } return; }
     const p = prochainEnPiste();
     if (!p) { if (pisteNum != null) { box.hidden = true; pisteNum = null; } return; }
     if (p.num !== pisteNum) {
@@ -798,7 +834,7 @@ async function vueVideo(annee, id, esDemande) {
     };
     const classe = l.cla ? groupe.filter((x) => x.cla === l.cla) : [];
     const tables = l.t ? tableau("Groupe " + l.grp, groupe) + (classe.length ? tableau(`Classe ${l.grp}-${l.cla}`, classe) : "") : "";
-    box.classList.remove("inc-piste");
+    box.classList.remove("inc-piste", "abandon");
     box.classList.toggle("large", !!tables);
     // Infos en plus : écart avec la montée précédente, cumul provisoire, vitesse moyenne
     const prec = l.t ? reference(l.num) : null;
