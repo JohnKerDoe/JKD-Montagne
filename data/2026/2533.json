@@ -5,7 +5,7 @@
  "sousTitre": "6 décembre 2026",
  "statut": "En direct",
  "etat": 1,
- "version": "639321592828800000",
+ "version": "639321605080000000",
  "debut": "2026-12-05",
  "fin": "2026-12-06",
  "programme": [
@@ -2005,8 +2005,8 @@
     },
     {
      "pos": 6,
-     "num": 2129,
-     "pilote": "DIEBOLD Tom",
+     "num": 129,
+     "pilote": "DIEBOLD David",
      "voiture": "Tatuus Formula Master",
      "grp": "DE",
      "cla": "8",
@@ -2113,6 +2113,18 @@
     },
     {
      "pos": 15,
+     "num": 29,
+     "pilote": "CAMPI Pascal",
+     "voiture": "Osella PA 21S",
+     "grp": "CN",
+     "cla": "2",
+     "t": 70671,
+     "temps": "1:10,671",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 16,
      "num": 21,
      "pilote": "DAUGA Kévin",
      "voiture": "Tatuus Formula Renault 2.0",
@@ -2124,7 +2136,7 @@
      "annexes": []
     },
     {
-     "pos": 16,
+     "pos": 17,
      "num": 36,
      "pilote": "BASSET Maxime",
      "voiture": "Merlin MP 23",
@@ -2136,7 +2148,7 @@
      "annexes": []
     },
     {
-     "pos": 17,
+     "pos": 18,
      "num": 19,
      "pilote": "LUGARDON Laurent",
      "voiture": "Dallara F303",
@@ -2148,7 +2160,7 @@
      "annexes": []
     },
     {
-     "pos": 18,
+     "pos": 19,
      "num": 205,
      "pilote": "VERDIER Nicolas",
      "voiture": "Osella PA27",
@@ -2160,7 +2172,7 @@
      "annexes": []
     },
     {
-     "pos": 19,
+     "pos": 20,
      "num": 35,
      "pilote": "BASSET Quentin",
      "voiture": "Norma M20 FC",
@@ -2172,7 +2184,7 @@
      "annexes": []
     },
     {
-     "pos": 20,
+     "pos": 21,
      "num": 5,
      "pilote": "BELLIERES Franck",
      "voiture": "Osella PA27",
@@ -2184,7 +2196,7 @@
      "annexes": []
     },
     {
-     "pos": 21,
+     "pos": 22,
      "num": 31,
      "pilote": "BOUCHE Lucas",
      "voiture": "Norma M20 FC",
@@ -2196,7 +2208,7 @@
      "annexes": []
     },
     {
-     "pos": 22,
+     "pos": 23,
      "num": 16,
      "pilote": "GELLY Romain",
      "voiture": "Dallara F308",
@@ -2208,7 +2220,7 @@
      "annexes": []
     },
     {
-     "pos": 23,
+     "pos": 24,
      "num": 11,
      "pilote": "TOSETTO Frédéric",
      "voiture": "Wolf Thunder GB08",
@@ -2220,7 +2232,7 @@
      "annexes": []
     },
     {
-     "pos": 24,
+     "pos": 25,
      "num": 27,
      "pilote": "GARCIN Lucas",
      "voiture": "Tatuus Formula Renault",
@@ -2232,7 +2244,7 @@
      "annexes": []
     },
     {
-     "pos": 25,
+     "pos": 26,
      "num": 49,
      "pilote": "DHUGUES Pierre",
      "voiture": "Silver Car S3",
@@ -2244,7 +2256,7 @@
      "annexes": []
     },
     {
-     "pos": 26,
+     "pos": 27,
      "num": 41,
      "pilote": "LINGUET Clément",
      "voiture": "BRC 05 Evo",
@@ -2256,7 +2268,7 @@
      "annexes": []
     },
     {
-     "pos": 27,
+     "pos": 28,
      "num": 34,
      "pilote": "HUBERT Tony",
      "voiture": "Norma M20 FC",
@@ -2268,7 +2280,7 @@
      "annexes": []
     },
     {
-     "pos": 28,
+     "pos": 29,
      "num": 48,
      "pilote": "REBOUL Michel",
      "voiture": "BRC 05 Evo",
@@ -2280,7 +2292,19 @@
      "annexes": []
     },
     {
-     "pos": 29,
+     "pos": 30,
+     "num": 37,
+     "pilote": "POTHIN Enzo",
+     "voiture": "Norma M20 B",
+     "grp": "CN",
+     "cla": "2",
+     "t": 79337,
+     "temps": "1:19,337",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 31,
      "num": 234,
      "pilote": "SAINTMARD Antonin",
      "voiture": "Norma M20 FC",
@@ -2292,7 +2316,7 @@
      "annexes": []
     },
     {
-     "pos": 30,
+     "pos": 32,
      "num": 22,
      "pilote": "MEJAK Romain",
      "voiture": "Tatuus Formula Renault",
@@ -2304,7 +2328,19 @@
      "annexes": []
     },
     {
-     "pos": 31,
+     "pos": 33,
+     "num": 43,
+     "pilote": "MIAZGOWSKI Gilles",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": "",
+     "t": 80330,
+     "temps": "1:20,330",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 34,
      "num": 38,
      "pilote": "VAUTRIN Eric",
      "voiture": "Norma M20 F Evo",
@@ -2316,7 +2352,7 @@
      "annexes": []
     },
     {
-     "pos": 32,
+     "pos": 35,
      "num": 224,
      "pilote": "ARVET Patrice",
      "voiture": "Tatuus Formula Renault 2.0",
@@ -2328,7 +2364,7 @@
      "annexes": []
     },
     {
-     "pos": 33,
+     "pos": 36,
      "num": 45,
      "pilote": "RECORDIER Jean-Marie",
      "voiture": "BRC B59",
@@ -2340,7 +2376,7 @@
      "annexes": []
     },
     {
-     "pos": 34,
+     "pos": 37,
      "num": 47,
      "pilote": "THOMAS Baptiste",
      "voiture": "Speedcar GTR",
@@ -2352,7 +2388,7 @@
      "annexes": []
     },
     {
-     "pos": 35,
+     "pos": 38,
      "num": 237,
      "pilote": "PEREZ Michaël",
      "voiture": "Norma M20 B",
@@ -2364,7 +2400,7 @@
      "annexes": []
     },
     {
-     "pos": 36,
+     "pos": 39,
      "num": 28,
      "pilote": "BRUN Didier",
      "voiture": "Schuebel FormulaBMW",
@@ -2376,7 +2412,7 @@
      "annexes": []
     },
     {
-     "pos": 37,
+     "pos": 40,
      "num": 44,
      "pilote": "MONZIOLS Johan",
      "voiture": "BRC B49",
@@ -2388,7 +2424,7 @@
      "annexes": []
     },
     {
-     "pos": 38,
+     "pos": 41,
      "num": 23,
      "pilote": "PITTON Anais",
      "voiture": "Tatuus Formula Renault 2.0",
@@ -2400,7 +2436,7 @@
      "annexes": []
     },
     {
-     "pos": 39,
+     "pos": 42,
      "num": 415,
      "pilote": "CAMBIAGGI Stefan",
      "voiture": "Tatuus Formule Renault",
@@ -2412,7 +2448,7 @@
      "annexes": []
     },
     {
-     "pos": 40,
+     "pos": 43,
      "num": 50,
      "pilote": "CHATANAY Eric",
      "voiture": "Tracking RC 02B",
@@ -2424,7 +2460,7 @@
      "annexes": []
     },
     {
-     "pos": 41,
+     "pos": 44,
      "num": 250,
      "pilote": "CHATANAY Eva",
      "voiture": "Tracking RC 02B",
@@ -2436,7 +2472,7 @@
      "annexes": []
     },
     {
-     "pos": 42,
+     "pos": 45,
      "num": 24,
      "pilote": "LAFOSSE Elodie",
      "voiture": "Tatuus Formula Renault 2.0",
@@ -2448,7 +2484,7 @@
      "annexes": []
     },
     {
-     "pos": 43,
+     "pos": 46,
      "num": 241,
      "pilote": "ROSTAING Geoffray",
      "voiture": "BRC 05 Evo",
@@ -6301,5 +6337,5 @@
    ]
   }
  ],
- "maj": "2026-12-06T12:08:17.565Z"
+ "maj": "2026-12-06T12:28:40.742Z"
 }
