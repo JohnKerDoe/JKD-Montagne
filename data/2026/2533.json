@@ -5,7 +5,7 @@
  "sousTitre": "6 décembre 2026",
  "statut": "En direct",
  "etat": 1,
- "version": "639321501707533333",
+ "version": "639321518579733333",
  "debut": "2026-12-05",
  "fin": "2026-12-06",
  "programme": [
@@ -21,13 +21,13 @@
   },
   {
    "jour": "Dimanche 6 Décembre",
-   "es": null,
+   "es": 2,
    "final": false,
    "court": "Course 1",
    "nom": "1ère Montée de Course",
    "km": 2.12,
    "heure": "10:30",
-   "statut": "Non courue"
+   "statut": "En cours"
   },
   {
    "jour": "Dimanche 6 Décembre",
@@ -1927,10 +1927,155 @@
    "court": "Course 1",
    "nom": "1ère Montée de Course",
    "statut": "encours",
-   "km": null,
-   "heure": null,
-   "jour": null,
-   "lignes": []
+   "km": 2.115,
+   "heure": "10:30",
+   "jour": "Dimanche 6 Décembre",
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 270,
+     "pilote": "GAILLARDON Yannick",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1",
+     "t": 79330,
+     "temps": "1:19,330",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 2103,
+     "pilote": "RIVES Sacha",
+     "voiture": "BMW M3 E36",
+     "grp": "FN",
+     "cla": "4",
+     "t": 85489,
+     "temps": "1:25,489",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 265,
+     "pilote": "LATREILLE Matilde",
+     "voiture": "Matra Bagheera",
+     "grp": "FC",
+     "cla": "3",
+     "t": 86594,
+     "temps": "1:26,594",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 2102,
+     "pilote": "ROUVEIROL Yoris",
+     "voiture": "Citroën Saxo VTS",
+     "grp": "FA",
+     "cla": "2",
+     "t": 88038,
+     "temps": "1:28,038",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 5,
+     "num": 2108,
+     "pilote": "PEREZ Bruno",
+     "voiture": "Honda Civic Type R",
+     "grp": "FN",
+     "cla": "3",
+     "t": 88687,
+     "temps": "1:28,687",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 6,
+     "num": 2104,
+     "pilote": "PIEYRE Alban",
+     "voiture": "BMW M3 E36",
+     "grp": "FN",
+     "cla": "4",
+     "t": 88886,
+     "temps": "1:28,886",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 7,
+     "num": 2100,
+     "pilote": "DOS SANTOS Tristan",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2",
+     "t": 89331,
+     "temps": "1:29,331",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 8,
+     "num": 2127,
+     "pilote": "CONTE Nicolas",
+     "voiture": "Peugeot 106 XSI",
+     "grp": "F2",
+     "cla": "1",
+     "t": 90171,
+     "temps": "1:30,171",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 9,
+     "num": 267,
+     "pilote": "GATT William",
+     "voiture": "Simca Rally 2",
+     "grp": "FC",
+     "cla": "1",
+     "t": 90611,
+     "temps": "1:30,611",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 10,
+     "num": 2109,
+     "pilote": "DELOS David",
+     "voiture": "Citroën Saxo",
+     "grp": "FN",
+     "cla": "2",
+     "t": 102713,
+     "temps": "1:42,713",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 11,
+     "num": 2117,
+     "pilote": "CAZALENS Laurie",
+     "voiture": "Alpine A110",
+     "grp": "F2",
+     "cla": "3",
+     "t": 129979,
+     "temps": "2:09,979",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 12,
+     "num": 2101,
+     "pilote": "DUSSERE Axel",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2",
+     "t": 178978,
+     "temps": "2:58,978",
+     "serie": "Voitures de Production",
+     "annexes": []
+    }
+   ]
   },
   {
    "es": 902,
@@ -4512,5 +4657,5 @@
    ]
   }
  ],
- "maj": "2026-12-06T09:54:25.239Z"
+ "maj": "2026-12-06T10:04:34.216Z"
 }
