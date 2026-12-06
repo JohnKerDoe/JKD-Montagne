@@ -5,7 +5,7 @@
  "sousTitre": "6 décembre 2026",
  "statut": "En direct",
  "etat": 1,
- "version": "639321518579733333",
+ "version": "639321520978700000",
  "debut": "2026-12-05",
  "fin": "2026-12-06",
  "programme": [
@@ -1945,6 +1945,18 @@
     },
     {
      "pos": 2,
+     "num": 282,
+     "pilote": "LOMBARDI Enzo",
+     "voiture": "Volkswagen Polo",
+     "grp": "A",
+     "cla": "4",
+     "t": 81402,
+     "temps": "1:21,402",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 3,
      "num": 2103,
      "pilote": "RIVES Sacha",
      "voiture": "BMW M3 E36",
@@ -1956,7 +1968,19 @@
      "annexes": []
     },
     {
-     "pos": 3,
+     "pos": 4,
+     "num": 291,
+     "pilote": "CAILLOT Thierry",
+     "voiture": "Renault Clio",
+     "grp": "A",
+     "cla": "3",
+     "t": 85795,
+     "temps": "1:25,795",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 5,
      "num": 265,
      "pilote": "LATREILLE Matilde",
      "voiture": "Matra Bagheera",
@@ -1968,7 +1992,19 @@
      "annexes": []
     },
     {
-     "pos": 4,
+     "pos": 6,
+     "num": 278,
+     "pilote": "PLAN Jean-Louis",
+     "voiture": "Mitsubishi Lancer Evo VIII",
+     "grp": "FA",
+     "cla": "5",
+     "t": 86625,
+     "temps": "1:26,625",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 7,
      "num": 2102,
      "pilote": "ROUVEIROL Yoris",
      "voiture": "Citroën Saxo VTS",
@@ -1980,7 +2016,19 @@
      "annexes": []
     },
     {
-     "pos": 5,
+     "pos": 8,
+     "num": 287,
+     "pilote": "FRONTIER Bryan",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4",
+     "t": 88677,
+     "temps": "1:28,677",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 9,
      "num": 2108,
      "pilote": "PEREZ Bruno",
      "voiture": "Honda Civic Type R",
@@ -1992,7 +2040,19 @@
      "annexes": []
     },
     {
-     "pos": 6,
+     "pos": 10,
+     "num": 298,
+     "pilote": "MAUROY Matthieu",
+     "voiture": "Renault Twingo",
+     "grp": "A",
+     "cla": "2",
+     "t": 88709,
+     "temps": "1:28,709",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 11,
      "num": 2104,
      "pilote": "PIEYRE Alban",
      "voiture": "BMW M3 E36",
@@ -2004,7 +2064,19 @@
      "annexes": []
     },
     {
-     "pos": 7,
+     "pos": 12,
+     "num": 290,
+     "pilote": "GARCIA Melvyn",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4",
+     "t": 89045,
+     "temps": "1:29,045",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 13,
      "num": 2100,
      "pilote": "DOS SANTOS Tristan",
      "voiture": "Peugeot 208",
@@ -2016,7 +2088,7 @@
      "annexes": []
     },
     {
-     "pos": 8,
+     "pos": 14,
      "num": 2127,
      "pilote": "CONTE Nicolas",
      "voiture": "Peugeot 106 XSI",
@@ -2028,7 +2100,7 @@
      "annexes": []
     },
     {
-     "pos": 9,
+     "pos": 15,
      "num": 267,
      "pilote": "GATT William",
      "voiture": "Simca Rally 2",
@@ -2040,7 +2112,19 @@
      "annexes": []
     },
     {
-     "pos": 10,
+     "pos": 16,
+     "num": 295,
+     "pilote": "COUTAUD Sébastien",
+     "voiture": "Peugeot 206 RPS",
+     "grp": "A",
+     "cla": "3",
+     "t": 95915,
+     "temps": "1:35,915",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 17,
      "num": 2109,
      "pilote": "DELOS David",
      "voiture": "Citroën Saxo",
@@ -2052,7 +2136,7 @@
      "annexes": []
     },
     {
-     "pos": 11,
+     "pos": 18,
      "num": 2117,
      "pilote": "CAZALENS Laurie",
      "voiture": "Alpine A110",
@@ -2064,7 +2148,7 @@
      "annexes": []
     },
     {
-     "pos": 12,
+     "pos": 19,
      "num": 2101,
      "pilote": "DUSSERE Axel",
      "voiture": "Peugeot 208",
@@ -4657,5 +4741,5 @@
    ]
   }
  ],
- "maj": "2026-12-06T10:04:34.216Z"
+ "maj": "2026-12-06T10:14:56.850Z"
 }
