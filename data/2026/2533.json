@@ -5,7 +5,7 @@
  "sousTitre": "6 décembre 2026",
  "statut": "En direct",
  "etat": 1,
- "version": "639321624083500000",
+ "version": "639321637285900000",
  "debut": "2026-12-05",
  "fin": "2026-12-06",
  "programme": [
@@ -3780,6 +3780,66 @@
    "lignes": [
     {
      "pos": 1,
+     "num": 201,
+     "pilote": "ROUX Guillem",
+     "voiture": "Nova Proto NP01",
+     "grp": "E2SC",
+     "cla": "2A",
+     "t": 61126,
+     "temps": "1:01,126",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 208,
+     "pilote": "ROSSEL Leo",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A",
+     "t": 65657,
+     "temps": "1:05,657",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 209,
+     "pilote": "PEZOT Romain",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A",
+     "t": 68396,
+     "temps": "1:08,396",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 205,
+     "pilote": "VERDIER Nicolas",
+     "voiture": "Osella PA27",
+     "grp": "E2SC",
+     "cla": "3A",
+     "t": 69812,
+     "temps": "1:09,812",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 5,
+     "num": 234,
+     "pilote": "SAINTMARD Antonin",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2",
+     "t": 76762,
+     "temps": "1:16,762",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 6,
      "num": 241,
      "pilote": "ROSTAING Geoffray",
      "voiture": "BRC 05 Evo",
@@ -3791,7 +3851,7 @@
      "annexes": []
     },
     {
-     "pos": 2,
+     "pos": 7,
      "num": 237,
      "pilote": "PEREZ Michaël",
      "voiture": "Norma M20 B",
@@ -3803,19 +3863,7 @@
      "annexes": []
     },
     {
-     "pos": 3,
-     "num": 2129,
-     "pilote": "DIEBOLD Tom",
-     "voiture": "Tatuus Formula Master",
-     "grp": "DE",
-     "cla": "8",
-     "t": 80953,
-     "temps": "1:20,953",
-     "serie": "Voitures de Sport",
-     "annexes": []
-    },
-    {
-     "pos": 4,
+     "pos": 8,
      "num": 250,
      "pilote": "CHATANAY Eva",
      "voiture": "Tracking RC 02B",
@@ -3827,14 +3875,14 @@
      "annexes": []
     },
     {
-     "pos": 5,
+     "pos": 9,
      "num": 224,
      "pilote": "ARVET Patrice",
      "voiture": "Tatuus Formula Renault 2.0",
      "grp": "DE",
      "cla": "7",
-     "t": 107047,
-     "temps": "1:47,047",
+     "t": 112998,
+     "temps": "1:52,998",
      "serie": "Voitures de Sport",
      "annexes": []
     },
@@ -6758,5 +6806,5 @@
    ]
   }
  ],
- "maj": "2026-12-06T13:00:18.847Z"
+ "maj": "2026-12-06T13:22:20.637Z"
 }
