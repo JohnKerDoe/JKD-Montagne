@@ -1923,13 +1923,13 @@
    ]
   },
   {
-   "es": 901,
+   "es": 2,
    "court": "Course 1",
    "nom": "1ère Montée de Course",
-   "statut": "avenir",
-   "km": 2.12,
-   "heure": "10:30",
-   "jour": "Dimanche 6 Décembre",
+   "statut": "encours",
+   "km": null,
+   "heure": null,
+   "jour": null,
    "lignes": []
   },
   {
@@ -4512,5 +4512,5 @@
    ]
   }
  ],
- "maj": "2026-12-06T09:43:15.171Z"
+ "maj": "2026-12-06T09:54:25.239Z"
 }
