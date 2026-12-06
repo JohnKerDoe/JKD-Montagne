@@ -139,6 +139,12 @@ for (const ep of cibles) {
   const montees = await heuresEpreuve(ep);
   const n = Object.values(montees).reduce((a, m) => a + m.passages.length, 0);
   if (!n) { console.log("  aucune heure trouvée"); continue; }
+  // JKD_SORTIE=fiches : écrit à côté (ex. 2533-fiches.json) sans toucher au chrono du direct en cours
+  if (process.env.JKD_SORTIE) {
+    fs.writeFileSync(path.join(DATA, ep.debut.slice(0, 4), `${ep.id}-${process.env.JKD_SORTIE}.json`), JSON.stringify({ id: ep.id, titre: ep.titre, source: "pksoft", lu: new Date().toISOString(), montees }, null, 1));
+    console.log(`  ✓ ${Object.keys(montees).length} montées, ${n} passages (fichier ${process.env.JKD_SORTIE})`);
+    continue;
+  }
   const fichier = path.join(DATA, ep.debut.slice(0, 4), `${ep.id}-chrono.json`);
   const ancien = lireJson(fichier, {});
   fs.writeFileSync(fichier, JSON.stringify({ id: ep.id, titre: ep.titre, source: "pksoft", abandons: new Date().toISOString().slice(0, 10), direct: ancien.source === "pksoft" ? ancien.direct : ancien.montees, montees }, null, 1));

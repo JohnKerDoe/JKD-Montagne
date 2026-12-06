@@ -12,6 +12,9 @@ on:
         description: "Nombre maximum d'épreuves"
         required: false
         default: "6"
+      sortie:
+        description: "Fichier séparé (ex : fiches) au lieu du chrono"
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -29,6 +32,7 @@ jobs:
       - name: Lire les fiches pilotes
         env:
           JKD_MAX_EPREUVES: ${{ inputs.max || '6' }}
+          JKD_SORTIE: ${{ inputs.sortie }}
         run: node scripts/heures.mjs ${{ inputs.annees }}
       - name: Départs des abandons (épreuves déjà traitées)
         env:
