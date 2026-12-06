@@ -5,7 +5,7 @@
  "sousTitre": "6 décembre 2026",
  "statut": "En direct",
  "etat": 1,
- "version": "639321693886233333",
+ "version": "639321700047000000",
  "debut": "2026-12-05",
  "fin": "2026-12-06",
  "programme": [
@@ -5795,6 +5795,30 @@
     },
     {
      "pos": 2,
+     "num": 70,
+     "pilote": "GAILLARDON Brice",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1",
+     "t": 76270,
+     "temps": "1:16,270",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 84,
+     "pilote": "SIMON Richard",
+     "voiture": "Peugeot 308 Cup",
+     "grp": "A",
+     "cla": "4",
+     "t": 76940,
+     "temps": "1:16,940",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 4,
      "num": 2130,
      "pilote": "NOUHEN Kévin",
      "voiture": "Porsche 991 Cup",
@@ -5806,7 +5830,7 @@
      "annexes": []
     },
     {
-     "pos": 3,
+     "pos": 5,
      "num": 270,
      "pilote": "GAILLARDON Yannick",
      "voiture": "Caterham 420 R",
@@ -5818,7 +5842,7 @@
      "annexes": []
     },
     {
-     "pos": 4,
+     "pos": 6,
      "num": 282,
      "pilote": "LOMBARDI Enzo",
      "voiture": "Volkswagen Polo",
@@ -5830,7 +5854,19 @@
      "annexes": []
     },
     {
-     "pos": 5,
+     "pos": 7,
+     "num": 251,
+     "pilote": "KRAFFT Stéphane",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4",
+     "t": 81231,
+     "temps": "1:21,231",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 8,
      "num": 259,
      "pilote": "CORDONNIER Antoine",
      "voiture": "Volkswagen Golf GTI TCR",
@@ -5842,7 +5878,19 @@
      "annexes": []
     },
     {
-     "pos": 6,
+     "pos": 9,
+     "num": 91,
+     "pilote": "ROY Jeyson",
+     "voiture": "Renault Clio 3 Cup",
+     "grp": "A",
+     "cla": "3",
+     "t": 82297,
+     "temps": "1:22,297",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 10,
      "num": 275,
      "pilote": "KIPPER Ludovic",
      "voiture": "Caterham Roadsport",
@@ -5854,7 +5902,7 @@
      "annexes": []
     },
     {
-     "pos": 7,
+     "pos": 11,
      "num": 278,
      "pilote": "PLAN Jean-Louis",
      "voiture": "Mitsubishi Lancer Evo VIII",
@@ -5866,7 +5914,7 @@
      "annexes": []
     },
     {
-     "pos": 8,
+     "pos": 12,
      "num": 2104,
      "pilote": "PIEYRE Alban",
      "voiture": "BMW M3 E36",
@@ -5878,7 +5926,19 @@
      "annexes": []
     },
     {
-     "pos": 9,
+     "pos": 13,
+     "num": 103,
+     "pilote": "RIVES Jean-Francois",
+     "voiture": "BMW M3 E36",
+     "grp": "FN",
+     "cla": "4",
+     "t": 84297,
+     "temps": "1:24,297",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 14,
      "num": 291,
      "pilote": "CAILLOT Thierry",
      "voiture": "Renault Clio",
@@ -5890,7 +5950,19 @@
      "annexes": []
     },
     {
-     "pos": 10,
+     "pos": 15,
+     "num": 107,
+     "pilote": "CECILLON Nicolas",
+     "voiture": "Renault Clio Williams",
+     "grp": "FN",
+     "cla": "3",
+     "t": 84901,
+     "temps": "1:24,901",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 16,
      "num": 274,
      "pilote": "MOURIER Henry",
      "voiture": "Caterham Roadsport",
@@ -5902,7 +5974,7 @@
      "annexes": []
     },
     {
-     "pos": 11,
+     "pos": 17,
      "num": 106,
      "pilote": "AUDIGIER Florian",
      "voiture": "Renault Clio 2 RS",
@@ -5914,7 +5986,7 @@
      "annexes": []
     },
     {
-     "pos": 12,
+     "pos": 18,
      "num": 265,
      "pilote": "LATREILLE Matilde",
      "voiture": "Matra Bagheera",
@@ -5926,7 +5998,43 @@
      "annexes": []
     },
     {
-     "pos": 13,
+     "pos": 19,
+     "num": 64,
+     "pilote": "CHOQUET Arnaud",
+     "voiture": "Renault Clio V6 Trophy",
+     "grp": "FC",
+     "cla": "4",
+     "t": 86123,
+     "temps": "1:26,123",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 20,
+     "num": 100,
+     "pilote": "LALLEMAND Corentin",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2",
+     "t": 86124,
+     "temps": "1:26,124",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 21,
+     "num": 115,
+     "pilote": "ROQUIER Bastien",
+     "voiture": "Renault 11 Turbo",
+     "grp": "F2",
+     "cla": "3",
+     "t": 86342,
+     "temps": "1:26,342",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 22,
      "num": 2100,
      "pilote": "DOS SANTOS Tristan",
      "voiture": "Peugeot 208",
@@ -5938,7 +6046,7 @@
      "annexes": []
     },
     {
-     "pos": 14,
+     "pos": 23,
      "num": 2127,
      "pilote": "CONTE Nicolas",
      "voiture": "Peugeot 106 XSI",
@@ -5950,7 +6058,7 @@
      "annexes": []
     },
     {
-     "pos": 15,
+     "pos": 24,
      "num": 298,
      "pilote": "MAUROY Matthieu",
      "voiture": "Renault Twingo",
@@ -5962,7 +6070,31 @@
      "annexes": []
     },
     {
-     "pos": 16,
+     "pos": 25,
+     "num": 114,
+     "pilote": "GRES Philippe",
+     "voiture": "Renault 5 Turbo 1",
+     "grp": "F2",
+     "cla": "3",
+     "t": 86865,
+     "temps": "1:26,865",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 26,
+     "num": 66,
+     "pilote": "BABY Rémi",
+     "voiture": "Simca Rally 2",
+     "grp": "FC",
+     "cla": "2",
+     "t": 87036,
+     "temps": "1:27,036",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 27,
      "num": 102,
      "pilote": "ROUVEIROL Jérôme",
      "voiture": "Citroën Saxo VTS",
@@ -5974,7 +6106,19 @@
      "annexes": []
     },
     {
-     "pos": 17,
+     "pos": 28,
+     "num": 118,
+     "pilote": "ANDRIEU Sylvain",
+     "voiture": "Renault Clio 2 RS",
+     "grp": "F2",
+     "cla": "3",
+     "t": 87884,
+     "temps": "1:27,884",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 29,
      "num": 433,
      "pilote": "MAHIEU Philippe",
      "voiture": "Renault Clio Maxi",
@@ -5986,7 +6130,7 @@
      "annexes": []
     },
     {
-     "pos": 18,
+     "pos": 30,
      "num": 267,
      "pilote": "GATT William",
      "voiture": "Simca Rally 2",
@@ -5998,7 +6142,7 @@
      "annexes": []
     },
     {
-     "pos": 19,
+     "pos": 31,
      "num": 2103,
      "pilote": "RIVES Sacha",
      "voiture": "BMW M3 E36",
@@ -6010,7 +6154,43 @@
      "annexes": []
     },
     {
-     "pos": 20,
+     "pos": 32,
+     "num": 99,
+     "pilote": "FERRUS Raphaël",
+     "voiture": "Peugeot 206 XS",
+     "grp": "A",
+     "cla": "2",
+     "t": 88408,
+     "temps": "1:28,408",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 33,
+     "num": 93,
+     "pilote": "ANDRE David",
+     "voiture": "Renault Clio Williams",
+     "grp": "FA",
+     "cla": "3",
+     "t": 88460,
+     "temps": "1:28,460",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 34,
+     "num": 98,
+     "pilote": "BRAHIC Laurent",
+     "voiture": "Renault Twingo",
+     "grp": "A",
+     "cla": "2",
+     "t": 88607,
+     "temps": "1:28,607",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 35,
      "num": 263,
      "pilote": "CHAMBOREDON Matheo",
      "voiture": "Funcup",
@@ -6022,7 +6202,19 @@
      "annexes": []
     },
     {
-     "pos": 21,
+     "pos": 36,
+     "num": 97,
+     "pilote": "VALLIN Guillaume",
+     "voiture": "Citroën Saxo VTS",
+     "grp": "FA",
+     "cla": "2",
+     "t": 88853,
+     "temps": "1:28,853",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 37,
      "num": 2102,
      "pilote": "ROUVEIROL Yoris",
      "voiture": "Citroën Saxo VTS",
@@ -6034,7 +6226,19 @@
      "annexes": []
     },
     {
-     "pos": 22,
+     "pos": 38,
+     "num": 101,
+     "pilote": "LOMBARDI Hugo",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2",
+     "t": 89011,
+     "temps": "1:29,011",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 39,
      "num": 2108,
      "pilote": "PEREZ Bruno",
      "voiture": "Honda Civic Type R",
@@ -6046,7 +6250,7 @@
      "annexes": []
     },
     {
-     "pos": 23,
+     "pos": 40,
      "num": 126,
      "pilote": "IBANEZ Florian",
      "voiture": "Peugeot 106",
@@ -6058,7 +6262,19 @@
      "annexes": []
     },
     {
-     "pos": 24,
+     "pos": 41,
+     "num": 292,
+     "pilote": "COLLAVIZZA Benjamin",
+     "voiture": "Renault Clio 3 Cup",
+     "grp": "A",
+     "cla": "3",
+     "t": 89373,
+     "temps": "1:29,373",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 42,
      "num": 302,
      "pilote": "ROUX-SABLIER Frédéric",
      "voiture": "Reynard 903",
@@ -6070,7 +6286,7 @@
      "annexes": []
     },
     {
-     "pos": 25,
+     "pos": 43,
      "num": 121,
      "pilote": "MABILON Rémi",
      "voiture": "Citroën Saxo",
@@ -6082,7 +6298,7 @@
      "annexes": []
     },
     {
-     "pos": 26,
+     "pos": 44,
      "num": 2109,
      "pilote": "DELOS David",
      "voiture": "Citroën Saxo",
@@ -6094,7 +6310,7 @@
      "annexes": []
     },
     {
-     "pos": 27,
+     "pos": 45,
      "num": 2101,
      "pilote": "DUSSERE Axel",
      "voiture": "Peugeot 208",
@@ -6106,7 +6322,7 @@
      "annexes": []
     },
     {
-     "pos": 28,
+     "pos": 46,
      "num": 262,
      "pilote": "GARNIER Christophe",
      "voiture": "Funcup",
@@ -6118,7 +6334,7 @@
      "annexes": []
     },
     {
-     "pos": 29,
+     "pos": 47,
      "num": 123,
      "pilote": "PANTEL-NIEL Enzo",
      "voiture": "Peugeot 206",
@@ -6130,7 +6346,7 @@
      "annexes": []
     },
     {
-     "pos": 30,
+     "pos": 48,
      "num": 128,
      "pilote": "DELOY Cédric",
      "voiture": "Citroën AX GTI",
@@ -6142,7 +6358,19 @@
      "annexes": []
     },
     {
-     "pos": 31,
+     "pos": 49,
+     "num": 119,
+     "pilote": "THIERRY Alain",
+     "voiture": "Peugeot 205",
+     "grp": "F2",
+     "cla": "2",
+     "t": 91609,
+     "temps": "1:31,609",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 50,
      "num": 303,
      "pilote": "MASSU Lauriane",
      "voiture": "Tiga SC81",
@@ -6154,7 +6382,19 @@
      "annexes": []
     },
     {
-     "pos": 32,
+     "pos": 51,
+     "num": 105,
+     "pilote": "SEGOND Benoît",
+     "voiture": "Renault Mégane 3 RS",
+     "grp": "FN",
+     "cla": "4",
+     "t": 91983,
+     "temps": "1:31,983",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 52,
      "num": 287,
      "pilote": "FRONTIER Bryan",
      "voiture": "Peugeot 208 GT Line",
@@ -6166,7 +6406,31 @@
      "annexes": []
     },
     {
-     "pos": 33,
+     "pos": 53,
+     "num": 113,
+     "pilote": "BELUGOU Eric",
+     "voiture": "Peugeot 106",
+     "grp": "FN",
+     "cla": "1",
+     "t": 92522,
+     "temps": "1:32,522",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 54,
+     "num": 117,
+     "pilote": "CAZALENS Joël",
+     "voiture": "Alpine A110",
+     "grp": "F2",
+     "cla": "3",
+     "t": 93073,
+     "temps": "1:33,073",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 55,
      "num": 4120,
      "pilote": "DUMAS Dominique",
      "voiture": "Peugeot 206 CC",
@@ -6178,7 +6442,7 @@
      "annexes": []
     },
     {
-     "pos": 34,
+     "pos": 56,
      "num": 124,
      "pilote": "BONTEMPELLI Florian",
      "voiture": "Peugeot 106 S16",
@@ -6190,7 +6454,19 @@
      "annexes": []
     },
     {
-     "pos": 35,
+     "pos": 57,
+     "num": 420,
+     "pilote": "DOMERGUE Thomas",
+     "voiture": "Peugeot 106 Rallye",
+     "grp": "A",
+     "cla": "1",
+     "t": 94254,
+     "temps": "1:34,254",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 58,
      "num": 295,
      "pilote": "COUTAUD Sébastien",
      "voiture": "Peugeot 206 RPS",
@@ -6202,7 +6478,7 @@
      "annexes": []
     },
     {
-     "pos": 36,
+     "pos": 59,
      "num": 127,
      "pilote": "DHAEYER Alisson",
      "voiture": "Peugeot 106 XSI",
@@ -6214,7 +6490,19 @@
      "annexes": []
     },
     {
-     "pos": 37,
+     "pos": 60,
+     "num": 109,
+     "pilote": "ENJALBERT Thierry",
+     "voiture": "Citroën Saxo",
+     "grp": "FN",
+     "cla": "2",
+     "t": 97374,
+     "temps": "1:37,374",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 61,
      "num": 125,
      "pilote": "BUTTAFOGHI Dominique",
      "voiture": "Peugeot 106",
@@ -6226,7 +6514,31 @@
      "annexes": []
     },
     {
-     "pos": 38,
+     "pos": 62,
+     "num": 95,
+     "pilote": "COUDERT Gérard",
+     "voiture": "Peugeot 206 RPS",
+     "grp": "A",
+     "cla": "3",
+     "t": 99808,
+     "temps": "1:39,808",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 63,
+     "num": 111,
+     "pilote": "CROZE René",
+     "voiture": "Peugeot 106 S16",
+     "grp": "N",
+     "cla": "2S",
+     "t": 99968,
+     "temps": "1:39,968",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 64,
      "num": 261,
      "pilote": "NEULAT Alexandre",
      "voiture": "Funcup",
@@ -6238,19 +6550,19 @@
      "annexes": []
     },
     {
-     "pos": 39,
-     "num": 292,
-     "pilote": "COLLAVIZZA Benjamin",
-     "voiture": "Renault Clio 3 Cup",
-     "grp": "A",
-     "cla": "3",
-     "t": 102874,
-     "temps": "1:42,874",
+     "pos": 65,
+     "num": 110,
+     "pilote": "DIEUDONNE Samuel",
+     "voiture": "Peugeot 106 S16",
+     "grp": "FN",
+     "cla": "2",
+     "t": 105413,
+     "temps": "1:45,413",
      "serie": "Voitures de Production",
      "annexes": []
     },
     {
-     "pos": 40,
+     "pos": 66,
      "num": 112,
      "pilote": "BALANDRAT Philippe",
      "voiture": "Citroën AX Sport",
@@ -6262,7 +6574,19 @@
      "annexes": []
     },
     {
-     "pos": 41,
+     "pos": 67,
+     "num": 494,
+     "pilote": "MALZIEU Joris",
+     "voiture": "Renault Twingo RS",
+     "grp": "A",
+     "cla": "2",
+     "t": 116532,
+     "temps": "1:56,532",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 68,
      "num": 2117,
      "pilote": "CAZALENS Laurie",
      "voiture": "Alpine A110",
@@ -6959,6 +7283,18 @@
    },
    {
     "pos": 8,
+    "num": 84,
+    "pilote": "SIMON Richard",
+    "voiture": "Peugeot 308 Cup",
+    "grp": "A",
+    "cla": "4",
+    "t": 154863,
+    "temps": "2:34,863",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 9,
     "num": 71,
     "pilote": "MALARTRE Rody",
     "voiture": "Caterham 420 R",
@@ -6970,19 +7306,19 @@
     "annexes": []
    },
    {
-    "pos": 9,
-    "num": 84,
-    "pilote": "SIMON Richard",
-    "voiture": "Peugeot 308 Cup",
-    "grp": "A",
+    "pos": 10,
+    "num": 251,
+    "pilote": "KRAFFT Stéphane",
+    "voiture": "Renault R.S.01",
+    "grp": "GTTS",
     "cla": "4",
-    "t": 156069,
-    "temps": "2:36,069",
+    "t": 156368,
+    "temps": "2:36,368",
     "serie": "Voitures de Production",
     "annexes": []
    },
    {
-    "pos": 10,
+    "pos": 11,
     "num": 130,
     "pilote": "MARION Philippe",
     "voiture": "Porsche 991 Cup",
@@ -6994,7 +7330,7 @@
     "annexes": []
    },
    {
-    "pos": 11,
+    "pos": 12,
     "num": 69,
     "pilote": "BELTOISE Vincent",
     "voiture": "Caterham 420 R",
@@ -7006,7 +7342,7 @@
     "annexes": []
    },
    {
-    "pos": 12,
+    "pos": 13,
     "num": 2130,
     "pilote": "NOUHEN Kévin",
     "voiture": "Porsche 991 Cup",
@@ -7018,7 +7354,7 @@
     "annexes": []
    },
    {
-    "pos": 13,
+    "pos": 14,
     "num": 270,
     "pilote": "GAILLARDON Yannick",
     "voiture": "Caterham 420 R",
@@ -7030,7 +7366,7 @@
     "annexes": []
    },
    {
-    "pos": 14,
+    "pos": 15,
     "num": 82,
     "pilote": "ASSENAT Emeric",
     "voiture": "Volkswagen Polo",
@@ -7042,7 +7378,7 @@
     "annexes": []
    },
    {
-    "pos": 15,
+    "pos": 16,
     "num": 282,
     "pilote": "LOMBARDI Enzo",
     "voiture": "Volkswagen Polo",
@@ -7054,7 +7390,7 @@
     "annexes": []
    },
    {
-    "pos": 16,
+    "pos": 17,
     "num": 59,
     "pilote": "MEKERKE Victor",
     "voiture": "Volkswagen Golf GTI TCR",
@@ -7066,7 +7402,7 @@
     "annexes": []
    },
    {
-    "pos": 17,
+    "pos": 18,
     "num": 302,
     "pilote": "ROUX-SABLIER Frédéric",
     "voiture": "Reynard 903",
@@ -7078,7 +7414,7 @@
     "annexes": []
    },
    {
-    "pos": 18,
+    "pos": 19,
     "num": 83,
     "pilote": "TOUBERT Frédéric",
     "voiture": "Peugeot 308 Cup",
@@ -7090,7 +7426,7 @@
     "annexes": []
    },
    {
-    "pos": 19,
+    "pos": 20,
     "num": 73,
     "pilote": "RODRIGUEZ Axel",
     "voiture": "Caterham 340 R",
@@ -7102,7 +7438,7 @@
     "annexes": []
    },
    {
-    "pos": 20,
+    "pos": 21,
     "num": 259,
     "pilote": "CORDONNIER Antoine",
     "voiture": "Volkswagen Golf GTI TCR",
@@ -7114,7 +7450,7 @@
     "annexes": []
    },
    {
-    "pos": 21,
+    "pos": 22,
     "num": 72,
     "pilote": "BASTIDE Adrien",
     "voiture": "Caterham 420 R",
@@ -7126,7 +7462,19 @@
     "annexes": []
    },
    {
-    "pos": 22,
+    "pos": 23,
+    "num": 91,
+    "pilote": "ROY Jeyson",
+    "voiture": "Renault Clio 3 Cup",
+    "grp": "A",
+    "cla": "3",
+    "t": 165981,
+    "temps": "2:45,981",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 24,
     "num": 78,
     "pilote": "PLAN Guillaume",
     "voiture": "Mitsubishi Lancer Evo 8",
@@ -7138,7 +7486,7 @@
     "annexes": []
    },
    {
-    "pos": 23,
+    "pos": 25,
     "num": 57,
     "pilote": "LAFONT Jean-Jacques",
     "voiture": "Porsche 997 GT3 Cup",
@@ -7150,7 +7498,7 @@
     "annexes": []
    },
    {
-    "pos": 24,
+    "pos": 26,
     "num": 75,
     "pilote": "CERET Jules",
     "voiture": "Caterham Roadsport",
@@ -7162,7 +7510,7 @@
     "annexes": []
    },
    {
-    "pos": 25,
+    "pos": 27,
     "num": 278,
     "pilote": "PLAN Jean-Louis",
     "voiture": "Mitsubishi Lancer Evo VIII",
@@ -7174,7 +7522,7 @@
     "annexes": []
    },
    {
-    "pos": 26,
+    "pos": 28,
     "num": 275,
     "pilote": "KIPPER Ludovic",
     "voiture": "Caterham Roadsport",
@@ -7186,19 +7534,19 @@
     "annexes": []
    },
    {
-    "pos": 27,
-    "num": 91,
-    "pilote": "ROY Jeyson",
-    "voiture": "Renault Clio 3 Cup",
-    "grp": "A",
-    "cla": "3",
-    "t": 168508,
-    "temps": "2:48,508",
+    "pos": 29,
+    "num": 103,
+    "pilote": "RIVES Jean-Francois",
+    "voiture": "BMW M3 E36",
+    "grp": "FN",
+    "cla": "4",
+    "t": 169387,
+    "temps": "2:49,387",
     "serie": "Voitures de Production",
     "annexes": []
    },
    {
-    "pos": 28,
+    "pos": 30,
     "num": 2104,
     "pilote": "PIEYRE Alban",
     "voiture": "BMW M3 E36",
@@ -7210,7 +7558,7 @@
     "annexes": []
    },
    {
-    "pos": 29,
+    "pos": 31,
     "num": 291,
     "pilote": "CAILLOT Thierry",
     "voiture": "Renault Clio",
@@ -7222,7 +7570,7 @@
     "annexes": []
    },
    {
-    "pos": 30,
+    "pos": 32,
     "num": 274,
     "pilote": "MOURIER Henry",
     "voiture": "Caterham Roadsport",
@@ -7234,19 +7582,19 @@
     "annexes": []
    },
    {
-    "pos": 31,
-    "num": 103,
-    "pilote": "RIVES Jean-Francois",
-    "voiture": "BMW M3 E36",
+    "pos": 33,
+    "num": 107,
+    "pilote": "CECILLON Nicolas",
+    "voiture": "Renault Clio Williams",
     "grp": "FN",
-    "cla": "4",
-    "t": 170785,
-    "temps": "2:50,785",
+    "cla": "3",
+    "t": 170689,
+    "temps": "2:50,689",
     "serie": "Voitures de Production",
     "annexes": []
    },
    {
-    "pos": 32,
+    "pos": 34,
     "num": 60,
     "pilote": "OTTAVI Bernard",
     "voiture": "Peugeot RCZ CUP Endurance",
@@ -7258,19 +7606,7 @@
     "annexes": []
    },
    {
-    "pos": 33,
-    "num": 107,
-    "pilote": "CECILLON Nicolas",
-    "voiture": "Renault Clio Williams",
-    "grp": "FN",
-    "cla": "3",
-    "t": 171718,
-    "temps": "2:51,718",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 34,
+    "pos": 35,
     "num": 106,
     "pilote": "AUDIGIER Florian",
     "voiture": "Renault Clio 2 RS",
@@ -7282,7 +7618,7 @@
     "annexes": []
    },
    {
-    "pos": 35,
+    "pos": 36,
     "num": 265,
     "pilote": "LATREILLE Matilde",
     "voiture": "Matra Bagheera",
@@ -7294,7 +7630,31 @@
     "annexes": []
    },
    {
-    "pos": 36,
+    "pos": 37,
+    "num": 114,
+    "pilote": "GRES Philippe",
+    "voiture": "Renault 5 Turbo 1",
+    "grp": "F2",
+    "cla": "3",
+    "t": 172731,
+    "temps": "2:52,731",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 38,
+    "num": 100,
+    "pilote": "LALLEMAND Corentin",
+    "voiture": "Peugeot 208",
+    "grp": "A",
+    "cla": "2",
+    "t": 172863,
+    "temps": "2:52,863",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 39,
     "num": 2100,
     "pilote": "DOS SANTOS Tristan",
     "voiture": "Peugeot 208",
@@ -7306,7 +7666,7 @@
     "annexes": []
    },
    {
-    "pos": 37,
+    "pos": 40,
     "num": 2103,
     "pilote": "RIVES Sacha",
     "voiture": "BMW M3 E36",
@@ -7318,7 +7678,7 @@
     "annexes": []
    },
    {
-    "pos": 38,
+    "pos": 41,
     "num": 298,
     "pilote": "MAUROY Matthieu",
     "voiture": "Renault Twingo",
@@ -7330,19 +7690,43 @@
     "annexes": []
    },
    {
-    "pos": 39,
-    "num": 100,
-    "pilote": "LALLEMAND Corentin",
-    "voiture": "Peugeot 208",
-    "grp": "A",
-    "cla": "2",
-    "t": 174120,
-    "temps": "2:54,120",
+    "pos": 42,
+    "num": 64,
+    "pilote": "CHOQUET Arnaud",
+    "voiture": "Renault Clio V6 Trophy",
+    "grp": "FC",
+    "cla": "4",
+    "t": 173933,
+    "temps": "2:53,933",
     "serie": "Voitures de Production",
     "annexes": []
    },
    {
-    "pos": 40,
+    "pos": 43,
+    "num": 115,
+    "pilote": "ROQUIER Bastien",
+    "voiture": "Renault 11 Turbo",
+    "grp": "F2",
+    "cla": "3",
+    "t": 174417,
+    "temps": "2:54,417",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 44,
+    "num": 66,
+    "pilote": "BABY Rémi",
+    "voiture": "Simca Rally 2",
+    "grp": "FC",
+    "cla": "2",
+    "t": 174996,
+    "temps": "2:54,996",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 45,
     "num": 267,
     "pilote": "GATT William",
     "voiture": "Simca Rally 2",
@@ -7354,7 +7738,7 @@
     "annexes": []
    },
    {
-    "pos": 41,
+    "pos": 46,
     "num": 2108,
     "pilote": "PEREZ Bruno",
     "voiture": "Honda Civic Type R",
@@ -7366,7 +7750,7 @@
     "annexes": []
    },
    {
-    "pos": 42,
+    "pos": 47,
     "num": 2102,
     "pilote": "ROUVEIROL Yoris",
     "voiture": "Citroën Saxo VTS",
@@ -7378,7 +7762,7 @@
     "annexes": []
    },
    {
-    "pos": 43,
+    "pos": 48,
     "num": 92,
     "pilote": "COLLAVIZZA Thierry",
     "voiture": "Renault Clio 3 Cup",
@@ -7390,7 +7774,7 @@
     "annexes": []
    },
    {
-    "pos": 44,
+    "pos": 49,
     "num": 102,
     "pilote": "ROUVEIROL Jérôme",
     "voiture": "Citroën Saxo VTS",
@@ -7402,7 +7786,7 @@
     "annexes": []
    },
    {
-    "pos": 45,
+    "pos": 50,
     "num": 433,
     "pilote": "MAHIEU Philippe",
     "voiture": "Renault Clio Maxi",
@@ -7414,7 +7798,7 @@
     "annexes": []
    },
    {
-    "pos": 46,
+    "pos": 51,
     "num": 2127,
     "pilote": "CONTE Nicolas",
     "voiture": "Peugeot 106 XSI",
@@ -7426,43 +7810,79 @@
     "annexes": []
    },
    {
-    "pos": 47,
-    "num": 66,
-    "pilote": "BABY Rémi",
-    "voiture": "Simca Rally 2",
-    "grp": "FC",
-    "cla": "2",
-    "t": 176817,
-    "temps": "2:56,817",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 48,
-    "num": 115,
-    "pilote": "ROQUIER Bastien",
-    "voiture": "Renault 11 Turbo",
+    "pos": 52,
+    "num": 118,
+    "pilote": "ANDRIEU Sylvain",
+    "voiture": "Renault Clio 2 RS",
     "grp": "F2",
     "cla": "3",
-    "t": 176834,
-    "temps": "2:56,834",
+    "t": 176820,
+    "temps": "2:56,820",
     "serie": "Voitures de Production",
     "annexes": []
    },
    {
-    "pos": 49,
+    "pos": 53,
+    "num": 292,
+    "pilote": "COLLAVIZZA Benjamin",
+    "voiture": "Renault Clio 3 Cup",
+    "grp": "A",
+    "cla": "3",
+    "t": 177058,
+    "temps": "2:57,058",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 54,
+    "num": 97,
+    "pilote": "VALLIN Guillaume",
+    "voiture": "Citroën Saxo VTS",
+    "grp": "FA",
+    "cla": "2",
+    "t": 177205,
+    "temps": "2:57,205",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 55,
     "num": 98,
     "pilote": "BRAHIC Laurent",
     "voiture": "Renault Twingo",
     "grp": "A",
     "cla": "2",
-    "t": 177911,
-    "temps": "2:57,911",
+    "t": 177313,
+    "temps": "2:57,313",
     "serie": "Voitures de Production",
     "annexes": []
    },
    {
-    "pos": 50,
+    "pos": 56,
+    "num": 93,
+    "pilote": "ANDRE David",
+    "voiture": "Renault Clio Williams",
+    "grp": "FA",
+    "cla": "3",
+    "t": 177325,
+    "temps": "2:57,325",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 57,
+    "num": 99,
+    "pilote": "FERRUS Raphaël",
+    "voiture": "Peugeot 206 XS",
+    "grp": "A",
+    "cla": "2",
+    "t": 177435,
+    "temps": "2:57,435",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 58,
     "num": 126,
     "pilote": "IBANEZ Florian",
     "voiture": "Peugeot 106",
@@ -7474,7 +7894,19 @@
     "annexes": []
    },
    {
-    "pos": 51,
+    "pos": 59,
+    "num": 101,
+    "pilote": "LOMBARDI Hugo",
+    "voiture": "Peugeot 208",
+    "grp": "A",
+    "cla": "2",
+    "t": 178043,
+    "temps": "2:58,043",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 60,
     "num": 76,
     "pilote": "REY ROBERT Guillaume",
     "voiture": "Caterham Roadsport",
@@ -7486,43 +7918,7 @@
     "annexes": []
    },
    {
-    "pos": 52,
-    "num": 93,
-    "pilote": "ANDRE David",
-    "voiture": "Renault Clio Williams",
-    "grp": "FA",
-    "cla": "3",
-    "t": 178325,
-    "temps": "2:58,325",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 53,
-    "num": 118,
-    "pilote": "ANDRIEU Sylvain",
-    "voiture": "Renault Clio 2 RS",
-    "grp": "F2",
-    "cla": "3",
-    "t": 178383,
-    "temps": "2:58,383",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 54,
-    "num": 97,
-    "pilote": "VALLIN Guillaume",
-    "voiture": "Citroën Saxo VTS",
-    "grp": "FA",
-    "cla": "2",
-    "t": 178430,
-    "temps": "2:58,430",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 55,
+    "pos": 61,
     "num": 287,
     "pilote": "FRONTIER Bryan",
     "voiture": "Peugeot 208 GT Line",
@@ -7534,7 +7930,7 @@
     "annexes": []
    },
    {
-    "pos": 56,
+    "pos": 62,
     "num": 263,
     "pilote": "CHAMBOREDON Matheo",
     "voiture": "Funcup",
@@ -7546,7 +7942,7 @@
     "annexes": []
    },
    {
-    "pos": 57,
+    "pos": 63,
     "num": 63,
     "pilote": "VLAHOVITCH Rémy",
     "voiture": "Funcup",
@@ -7558,19 +7954,7 @@
     "annexes": []
    },
    {
-    "pos": 58,
-    "num": 99,
-    "pilote": "FERRUS Raphaël",
-    "voiture": "Peugeot 206 XS",
-    "grp": "A",
-    "cla": "2",
-    "t": 179217,
-    "temps": "2:59,217",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 59,
+    "pos": 64,
     "num": 85,
     "pilote": "PASCAL Arnaud",
     "voiture": "Peugeot 208 GT Line",
@@ -7582,31 +7966,7 @@
     "annexes": []
    },
    {
-    "pos": 60,
-    "num": 101,
-    "pilote": "LOMBARDI Hugo",
-    "voiture": "Peugeot 208",
-    "grp": "A",
-    "cla": "2",
-    "t": 179591,
-    "temps": "2:59,591",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 61,
-    "num": 114,
-    "pilote": "GRES Philippe",
-    "voiture": "Renault 5 Turbo 1",
-    "grp": "F2",
-    "cla": "3",
-    "t": 179688,
-    "temps": "2:59,688",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 62,
+    "pos": 65,
     "num": 88,
     "pilote": "CURE Gérard",
     "voiture": "Citroën DS3",
@@ -7618,7 +7978,7 @@
     "annexes": []
    },
    {
-    "pos": 63,
+    "pos": 66,
     "num": 90,
     "pilote": "VIDAL Nicolas",
     "voiture": "Peugeot 208 GT Line",
@@ -7630,7 +7990,7 @@
     "annexes": []
    },
    {
-    "pos": 64,
+    "pos": 67,
     "num": 290,
     "pilote": "GARCIA Melvyn",
     "voiture": "Peugeot 208 GT Line",
@@ -7642,7 +8002,7 @@
     "annexes": []
    },
    {
-    "pos": 65,
+    "pos": 68,
     "num": 2109,
     "pilote": "DELOS David",
     "voiture": "Citroën Saxo",
@@ -7654,7 +8014,7 @@
     "annexes": []
    },
    {
-    "pos": 66,
+    "pos": 69,
     "num": 121,
     "pilote": "MABILON Rémi",
     "voiture": "Citroën Saxo",
@@ -7666,7 +8026,7 @@
     "annexes": []
    },
    {
-    "pos": 67,
+    "pos": 70,
     "num": 74,
     "pilote": "MARIN CUDRAZ Stéphane",
     "voiture": "Caterham Roadsport",
@@ -7678,7 +8038,7 @@
     "annexes": []
    },
    {
-    "pos": 68,
+    "pos": 71,
     "num": 262,
     "pilote": "GARNIER Christophe",
     "voiture": "Funcup",
@@ -7690,19 +8050,7 @@
     "annexes": []
    },
    {
-    "pos": 69,
-    "num": 64,
-    "pilote": "CHOQUET Arnaud",
-    "voiture": "Renault Clio V6 Trophy",
-    "grp": "FC",
-    "cla": "4",
-    "t": 182947,
-    "temps": "3:02,947",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 70,
+    "pos": 72,
     "num": 128,
     "pilote": "DELOY Cédric",
     "voiture": "Citroën AX GTI",
@@ -7714,7 +8062,19 @@
     "annexes": []
    },
    {
-    "pos": 71,
+    "pos": 73,
+    "num": 119,
+    "pilote": "THIERRY Alain",
+    "voiture": "Peugeot 205",
+    "grp": "F2",
+    "cla": "2",
+    "t": 183256,
+    "temps": "3:03,256",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 74,
     "num": 123,
     "pilote": "PANTEL-NIEL Enzo",
     "voiture": "Peugeot 206",
@@ -7726,7 +8086,7 @@
     "annexes": []
    },
    {
-    "pos": 72,
+    "pos": 75,
     "num": 62,
     "pilote": "MASSET Florent",
     "voiture": "Funcup",
@@ -7738,7 +8098,7 @@
     "annexes": []
    },
    {
-    "pos": 73,
+    "pos": 76,
     "num": 124,
     "pilote": "BONTEMPELLI Florian",
     "voiture": "Peugeot 106 S16",
@@ -7750,7 +8110,7 @@
     "annexes": []
    },
    {
-    "pos": 74,
+    "pos": 77,
     "num": 303,
     "pilote": "MASSU Lauriane",
     "voiture": "Tiga SC81",
@@ -7762,7 +8122,19 @@
     "annexes": []
    },
    {
-    "pos": 75,
+    "pos": 78,
+    "num": 105,
+    "pilote": "SEGOND Benoît",
+    "voiture": "Renault Mégane 3 RS",
+    "grp": "FN",
+    "cla": "4",
+    "t": 183593,
+    "temps": "3:03,593",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 79,
     "num": 87,
     "pilote": "JOLY Hugo",
     "voiture": "Renault Clio RS Line",
@@ -7774,19 +8146,7 @@
     "annexes": []
    },
    {
-    "pos": 76,
-    "num": 292,
-    "pilote": "COLLAVIZZA Benjamin",
-    "voiture": "Renault Clio 3 Cup",
-    "grp": "A",
-    "cla": "3",
-    "t": 184172,
-    "temps": "3:04,172",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 77,
+    "pos": 80,
     "num": 2101,
     "pilote": "DUSSERE Axel",
     "voiture": "Peugeot 208",
@@ -7798,19 +8158,7 @@
     "annexes": []
    },
    {
-    "pos": 78,
-    "num": 105,
-    "pilote": "SEGOND Benoît",
-    "voiture": "Renault Mégane 3 RS",
-    "grp": "FN",
-    "cla": "4",
-    "t": 184828,
-    "temps": "3:04,828",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 79,
+    "pos": 81,
     "num": 261,
     "pilote": "NEULAT Alexandre",
     "voiture": "Funcup",
@@ -7822,7 +8170,19 @@
     "annexes": []
    },
    {
-    "pos": 80,
+    "pos": 82,
+    "num": 113,
+    "pilote": "BELUGOU Eric",
+    "voiture": "Peugeot 106",
+    "grp": "FN",
+    "cla": "1",
+    "t": 185107,
+    "temps": "3:05,107",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 83,
     "num": 67,
     "pilote": "GATT Olivier",
     "voiture": "Simca Rally 2",
@@ -7834,7 +8194,7 @@
     "annexes": []
    },
    {
-    "pos": 81,
+    "pos": 84,
     "num": 4120,
     "pilote": "DUMAS Dominique",
     "voiture": "Peugeot 206 CC",
@@ -7846,19 +8206,19 @@
     "annexes": []
    },
    {
-    "pos": 82,
-    "num": 113,
-    "pilote": "BELUGOU Eric",
-    "voiture": "Peugeot 106",
-    "grp": "FN",
-    "cla": "1",
-    "t": 187929,
-    "temps": "3:07,929",
+    "pos": 85,
+    "num": 117,
+    "pilote": "CAZALENS Joël",
+    "voiture": "Alpine A110",
+    "grp": "F2",
+    "cla": "3",
+    "t": 188165,
+    "temps": "3:08,165",
     "serie": "Voitures de Production",
     "annexes": []
    },
    {
-    "pos": 83,
+    "pos": 86,
     "num": 295,
     "pilote": "COUTAUD Sébastien",
     "voiture": "Peugeot 206 RPS",
@@ -7870,7 +8230,19 @@
     "annexes": []
    },
    {
-    "pos": 84,
+    "pos": 87,
+    "num": 420,
+    "pilote": "DOMERGUE Thomas",
+    "voiture": "Peugeot 106 Rallye",
+    "grp": "A",
+    "cla": "1",
+    "t": 191130,
+    "temps": "3:11,130",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 88,
     "num": 68,
     "pilote": "SEGOND Brice",
     "voiture": "Porsche 997 GT3",
@@ -7882,19 +8254,7 @@
     "annexes": []
    },
    {
-    "pos": 85,
-    "num": 119,
-    "pilote": "THIERRY Alain",
-    "voiture": "Peugeot 205",
-    "grp": "F2",
-    "cla": "2",
-    "t": 193471,
-    "temps": "3:13,471",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 86,
+    "pos": 89,
     "num": 77,
     "pilote": "HAY Armand",
     "voiture": "Caterham Roadsport",
@@ -7906,19 +8266,7 @@
     "annexes": []
    },
    {
-    "pos": 87,
-    "num": 117,
-    "pilote": "CAZALENS Joël",
-    "voiture": "Alpine A110",
-    "grp": "F2",
-    "cla": "3",
-    "t": 194943,
-    "temps": "3:14,943",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 88,
+    "pos": 90,
     "num": 127,
     "pilote": "DHAEYER Alisson",
     "voiture": "Peugeot 106 XSI",
@@ -7930,7 +8278,7 @@
     "annexes": []
    },
    {
-    "pos": 89,
+    "pos": 91,
     "num": 61,
     "pilote": "COURTADE Grégory",
     "voiture": "Funcup",
@@ -7942,7 +8290,19 @@
     "annexes": []
    },
    {
-    "pos": 90,
+    "pos": 92,
+    "num": 109,
+    "pilote": "ENJALBERT Thierry",
+    "voiture": "Citroën Saxo",
+    "grp": "FN",
+    "cla": "2",
+    "t": 196926,
+    "temps": "3:16,926",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 93,
     "num": 304,
     "pilote": "CADEDDU Thierry",
     "voiture": "Ford Escort MK2",
@@ -7954,7 +8314,7 @@
     "annexes": []
    },
    {
-    "pos": 91,
+    "pos": 94,
     "num": 108,
     "pilote": "FLORES Alyson",
     "voiture": "Honda Civic Type R",
@@ -7966,7 +8326,7 @@
     "annexes": []
    },
    {
-    "pos": 92,
+    "pos": 95,
     "num": 125,
     "pilote": "BUTTAFOGHI Dominique",
     "voiture": "Peugeot 106",
@@ -7978,7 +8338,31 @@
     "annexes": []
    },
    {
-    "pos": 93,
+    "pos": 96,
+    "num": 95,
+    "pilote": "COUDERT Gérard",
+    "voiture": "Peugeot 206 RPS",
+    "grp": "A",
+    "cla": "3",
+    "t": 199687,
+    "temps": "3:19,687",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 97,
+    "num": 111,
+    "pilote": "CROZE René",
+    "voiture": "Peugeot 106 S16",
+    "grp": "N",
+    "cla": "2S",
+    "t": 199851,
+    "temps": "3:19,851",
+    "serie": "Voitures de Production",
+    "annexes": []
+   },
+   {
+    "pos": 98,
     "num": 65,
     "pilote": "LATREILLE Géraldine",
     "voiture": "Matra Bagheera",
@@ -7990,7 +8374,7 @@
     "annexes": []
    },
    {
-    "pos": 94,
+    "pos": 99,
     "num": 80,
     "pilote": "DUBRANA Karine",
     "voiture": "BMW M3 E36",
@@ -8002,43 +8386,7 @@
     "annexes": []
    },
    {
-    "pos": 95,
-    "num": 95,
-    "pilote": "COUDERT Gérard",
-    "voiture": "Peugeot 206 RPS",
-    "grp": "A",
-    "cla": "3",
-    "t": 202020,
-    "temps": "3:22,020",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 96,
-    "num": 420,
-    "pilote": "DOMERGUE Thomas",
-    "voiture": "Peugeot 106 Rallye",
-    "grp": "A",
-    "cla": "1",
-    "t": 203148,
-    "temps": "3:23,148",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 97,
-    "num": 109,
-    "pilote": "ENJALBERT Thierry",
-    "voiture": "Citroën Saxo",
-    "grp": "FN",
-    "cla": "2",
-    "t": 203889,
-    "temps": "3:23,889",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 98,
+    "pos": 100,
     "num": 494,
     "pilote": "MALZIEU Joris",
     "voiture": "Renault Twingo RS",
@@ -8050,7 +8398,7 @@
     "annexes": []
    },
    {
-    "pos": 99,
+    "pos": 101,
     "num": 112,
     "pilote": "BALANDRAT Philippe",
     "voiture": "Citroën AX Sport",
@@ -8062,19 +8410,19 @@
     "annexes": []
    },
    {
-    "pos": 100,
+    "pos": 102,
     "num": 110,
     "pilote": "DIEUDONNE Samuel",
     "voiture": "Peugeot 106 S16",
     "grp": "FN",
     "cla": "2",
-    "t": 212289,
-    "temps": "3:32,289",
+    "t": 211050,
+    "temps": "3:31,050",
     "serie": "Voitures de Production",
     "annexes": []
    },
    {
-    "pos": 101,
+    "pos": 103,
     "num": 86,
     "pilote": "MAGNY Pierre",
     "voiture": "Peugeot 208 GT Line",
@@ -8086,19 +8434,7 @@
     "annexes": []
    },
    {
-    "pos": 102,
-    "num": 111,
-    "pilote": "CROZE René",
-    "voiture": "Peugeot 106 S16",
-    "grp": "N",
-    "cla": "2S",
-    "t": 221989,
-    "temps": "3:41,989",
-    "serie": "Voitures de Production",
-    "annexes": []
-   },
-   {
-    "pos": 103,
+    "pos": 104,
     "num": 2117,
     "pilote": "CAZALENS Laurie",
     "voiture": "Alpine A110",
@@ -10669,5 +11005,5 @@
    ]
   }
  ],
- "maj": "2026-12-06T14:56:46.637Z"
+ "maj": "2026-12-06T15:06:56.423Z"
 }
