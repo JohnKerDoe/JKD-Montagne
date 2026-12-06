@@ -3,21 +3,21 @@
  "id": 2533,
  "titre": "Cévennes Race Track Hillclimb",
  "sousTitre": "6 décembre 2026",
- "statut": "À venir",
- "etat": 0,
- "version": "0",
- "debut": "2026-12-04",
+ "statut": "En direct",
+ "etat": 1,
+ "version": "639321501707533333",
+ "debut": "2026-12-05",
  "fin": "2026-12-06",
  "programme": [
   {
    "jour": "Dimanche 6 Décembre",
-   "es": null,
+   "es": 1,
    "final": false,
    "court": "Essai 1",
    "nom": "1ère Montée d'Essai",
    "km": 2.12,
    "heure": "08:30",
-   "statut": "Non courue"
+   "statut": "Officielle"
   },
   {
    "jour": "Dimanche 6 Décembre",
@@ -52,14 +52,1875 @@
  ],
  "montees": [
   {
-   "es": 900,
+   "es": 1,
    "court": "Essai 1",
    "nom": "1ère Montée d'Essai",
-   "statut": "avenir",
-   "km": 2.12,
+   "statut": "final",
+   "km": 2.115,
    "heure": "08:30",
    "jour": "Dimanche 6 Décembre",
-   "lignes": []
+   "lignes": [
+    {
+     "pos": 1,
+     "num": 301,
+     "pilote": "FERRETTI Pascal",
+     "voiture": "Dallara F300",
+     "grp": "VHC DEK",
+     "cla": "F5",
+     "t": 93319,
+     "temps": "1:33,319",
+     "serie": "",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 1,
+     "pilote": "DUMAS Romain",
+     "voiture": "Nova Proto NP01",
+     "grp": "E2SC",
+     "cla": "2A",
+     "t": 61247,
+     "temps": "1:01,247",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 3,
+     "pilote": "JACQMIN Sébastien",
+     "voiture": "Nova Proto NP01 Turbo Emap",
+     "grp": "E2SC",
+     "cla": "3A",
+     "t": 61603,
+     "temps": "1:01,603",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 7,
+     "pilote": "JEAN Guillaume",
+     "voiture": "Nova Proto NP01",
+     "grp": "E2SC",
+     "cla": "3B",
+     "t": 62074,
+     "temps": "1:02,074",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 4,
+     "pilote": "TORSELLINI Mirko",
+     "voiture": "Nova Proto NP01 1.7 Turbo",
+     "grp": "E2SC",
+     "cla": "3B",
+     "t": 63764,
+     "temps": "1:03,764",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 5,
+     "num": 201,
+     "pilote": "ROUX Guillem",
+     "voiture": "Nova Proto NP01",
+     "grp": "E2SC",
+     "cla": "2A",
+     "t": 65014,
+     "temps": "1:05,014",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 6,
+     "num": 208,
+     "pilote": "ROSSEL Leo",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A",
+     "t": 66820,
+     "temps": "1:06,820",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 7,
+     "num": 8,
+     "pilote": "MARCILLAC Arnaud",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A",
+     "t": 67684,
+     "temps": "1:07,684",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 8,
+     "num": 129,
+     "pilote": "DIEBOLD David",
+     "voiture": "Tatuus Formula Master",
+     "grp": "DE",
+     "cla": "8",
+     "t": 68843,
+     "temps": "1:08,843",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 9,
+     "num": 6,
+     "pilote": "GUTH Samuel",
+     "voiture": "Nova Proto NP01 Mugen",
+     "grp": "E2SC",
+     "cla": "3B",
+     "t": 68940,
+     "temps": "1:08,940",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 10,
+     "num": 30,
+     "pilote": "GUILLAUMARD David",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2",
+     "t": 69577,
+     "temps": "1:09,577",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 11,
+     "num": 17,
+     "pilote": "FIERRO Nicolas",
+     "voiture": "Dallara F311",
+     "grp": "DE",
+     "cla": "5S",
+     "t": 71062,
+     "temps": "1:11,062",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 12,
+     "num": 9,
+     "pilote": "JACQUOT Jérôme",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A",
+     "t": 71077,
+     "temps": "1:11,077",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 13,
+     "num": 12,
+     "pilote": "BOUCHE Julien",
+     "voiture": "Reynard 99 L",
+     "grp": "DE",
+     "cla": "6",
+     "t": 71783,
+     "temps": "1:11,783",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 14,
+     "num": 2129,
+     "pilote": "DIEBOLD Tom",
+     "voiture": "Tatuus Formula Master",
+     "grp": "DE",
+     "cla": "8",
+     "t": 72422,
+     "temps": "1:12,422",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 15,
+     "num": 29,
+     "pilote": "CAMPI Pascal",
+     "voiture": "Osella PA 21S",
+     "grp": "CN",
+     "cla": "2",
+     "t": 72994,
+     "temps": "1:12,994",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 16,
+     "num": 21,
+     "pilote": "DAUGA Kévin",
+     "voiture": "Tatuus Formula Renault 2.0",
+     "grp": "DE",
+     "cla": "7",
+     "t": 74081,
+     "temps": "1:14,081",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 17,
+     "num": 5,
+     "pilote": "BELLIERES Franck",
+     "voiture": "Osella PA27",
+     "grp": "E2SC",
+     "cla": "3A",
+     "t": 74393,
+     "temps": "1:14,393",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 18,
+     "num": 36,
+     "pilote": "BASSET Maxime",
+     "voiture": "Merlin MP 23",
+     "grp": "CN",
+     "cla": "2",
+     "t": 75020,
+     "temps": "1:15,020",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 19,
+     "num": 209,
+     "pilote": "PEZOT Romain",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A",
+     "t": 75740,
+     "temps": "1:15,740",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 20,
+     "num": 18,
+     "pilote": "FORNY Lilian",
+     "voiture": "Dallara F302",
+     "grp": "DE",
+     "cla": "5S",
+     "t": 76106,
+     "temps": "1:16,106",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 21,
+     "num": 41,
+     "pilote": "LINGUET Clément",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": "",
+     "t": 77357,
+     "temps": "1:17,357",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 22,
+     "num": 40,
+     "pilote": "SECHI Theo",
+     "voiture": "BRC 05",
+     "grp": "CM",
+     "cla": "",
+     "t": 77502,
+     "temps": "1:17,502",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 23,
+     "num": 35,
+     "pilote": "BASSET Quentin",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2",
+     "t": 77595,
+     "temps": "1:17,595",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 24,
+     "num": 31,
+     "pilote": "BOUCHE Lucas",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2",
+     "t": 78163,
+     "temps": "1:18,163",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 25,
+     "num": 49,
+     "pilote": "DHUGUES Pierre",
+     "voiture": "Silver Car S3",
+     "grp": "CM",
+     "cla": "",
+     "t": 78370,
+     "temps": "1:18,370",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 26,
+     "num": 27,
+     "pilote": "GARCIN Lucas",
+     "voiture": "Tatuus Formula Renault",
+     "grp": "DE",
+     "cla": "7",
+     "t": 80171,
+     "temps": "1:20,171",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 27,
+     "num": 16,
+     "pilote": "GELLY Romain",
+     "voiture": "Dallara F308",
+     "grp": "DE",
+     "cla": "5S",
+     "t": 80216,
+     "temps": "1:20,216",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 28,
+     "num": 19,
+     "pilote": "LUGARDON Laurent",
+     "voiture": "Dallara F303",
+     "grp": "DE",
+     "cla": "5S",
+     "t": 80869,
+     "temps": "1:20,869",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 29,
+     "num": 43,
+     "pilote": "MIAZGOWSKI Gilles",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": "",
+     "t": 82070,
+     "temps": "1:22,070",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 30,
+     "num": 241,
+     "pilote": "ROSTAING Geoffray",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": "",
+     "t": 82647,
+     "temps": "1:22,647",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 31,
+     "num": 242,
+     "pilote": "LINGUET Cyril",
+     "voiture": "Speedcar GTR",
+     "grp": "CM",
+     "cla": "",
+     "t": 83234,
+     "temps": "1:23,234",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 32,
+     "num": 37,
+     "pilote": "POTHIN Enzo",
+     "voiture": "Norma M20 B",
+     "grp": "CN",
+     "cla": "2",
+     "t": 83297,
+     "temps": "1:23,297",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 33,
+     "num": 48,
+     "pilote": "REBOUL Michel",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": "",
+     "t": 83500,
+     "temps": "1:23,500",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 34,
+     "num": 234,
+     "pilote": "SAINTMARD Antonin",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2",
+     "t": 84408,
+     "temps": "1:24,408",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 35,
+     "num": 42,
+     "pilote": "OLIVIER Quentin",
+     "voiture": "Speedcar GTR",
+     "grp": "CM",
+     "cla": "",
+     "t": 85503,
+     "temps": "1:25,503",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 36,
+     "num": 34,
+     "pilote": "HUBERT Tony",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2",
+     "t": 86191,
+     "temps": "1:26,191",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 37,
+     "num": 11,
+     "pilote": "TOSETTO Frédéric",
+     "voiture": "Wolf Thunder GB08",
+     "grp": "E2SC",
+     "cla": "1A",
+     "t": 86587,
+     "temps": "1:26,587",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 38,
+     "num": 38,
+     "pilote": "VAUTRIN Eric",
+     "voiture": "Norma M20 F Evo",
+     "grp": "CN",
+     "cla": "2",
+     "t": 87365,
+     "temps": "1:27,365",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 39,
+     "num": 45,
+     "pilote": "RECORDIER Jean-Marie",
+     "voiture": "BRC B59",
+     "grp": "CM",
+     "cla": "",
+     "t": 87848,
+     "temps": "1:27,848",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 40,
+     "num": 22,
+     "pilote": "MEJAK Romain",
+     "voiture": "Tatuus Formula Renault",
+     "grp": "DE",
+     "cla": "7",
+     "t": 89988,
+     "temps": "1:29,988",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 41,
+     "num": 28,
+     "pilote": "BRUN Didier",
+     "voiture": "Schuebel FormulaBMW",
+     "grp": "DE",
+     "cla": "1",
+     "t": 91884,
+     "temps": "1:31,884",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 42,
+     "num": 47,
+     "pilote": "THOMAS Baptiste",
+     "voiture": "Speedcar GTR",
+     "grp": "CM",
+     "cla": "",
+     "t": 92012,
+     "temps": "1:32,012",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 43,
+     "num": 23,
+     "pilote": "PITTON Anais",
+     "voiture": "Tatuus Formula Renault 2.0",
+     "grp": "DE",
+     "cla": "7",
+     "t": 93712,
+     "temps": "1:33,712",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 44,
+     "num": 24,
+     "pilote": "LAFOSSE Elodie",
+     "voiture": "Tatuus Formula Renault 2.0",
+     "grp": "DE",
+     "cla": "7",
+     "t": 97084,
+     "temps": "1:37,084",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 45,
+     "num": 50,
+     "pilote": "CHATANAY Eric",
+     "voiture": "Tracking RC 02B",
+     "grp": "CM",
+     "cla": "",
+     "t": 105253,
+     "temps": "1:45,253",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 46,
+     "num": 250,
+     "pilote": "CHATANAY Eva",
+     "voiture": "Tracking RC 02B",
+     "grp": "CM",
+     "cla": "",
+     "t": 105445,
+     "temps": "1:45,445",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 47,
+     "num": 415,
+     "pilote": "CAMBIAGGI Stefan",
+     "voiture": "Tatuus Formule Renault",
+     "grp": "DE",
+     "cla": "7",
+     "t": 105945,
+     "temps": "1:45,945",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 48,
+     "num": 237,
+     "pilote": "PEREZ Michaël",
+     "voiture": "Norma M20 B",
+     "grp": "CN",
+     "cla": "2",
+     "t": 106018,
+     "temps": "1:46,018",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 49,
+     "num": 44,
+     "pilote": "MONZIOLS Johan",
+     "voiture": "BRC B49",
+     "grp": "CM",
+     "cla": "",
+     "t": 111436,
+     "temps": "1:51,436",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 50,
+     "num": 224,
+     "pilote": "ARVET Patrice",
+     "voiture": "Tatuus Formula Renault 2.0",
+     "grp": "DE",
+     "cla": "7",
+     "t": 117867,
+     "temps": "1:57,867",
+     "serie": "Voitures de Sport",
+     "annexes": []
+    },
+    {
+     "pos": 1,
+     "num": 54,
+     "pilote": "GIALDINI Ethan",
+     "voiture": "Ginetta GT2",
+     "grp": "GTTS",
+     "cla": "4",
+     "t": 70271,
+     "temps": "1:10,271",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 2,
+     "num": 10,
+     "pilote": "CABIROU Loris",
+     "voiture": "Lamborghini Huracan Super Trofeo",
+     "grp": "GTTS",
+     "cla": "4",
+     "t": 72169,
+     "temps": "1:12,169",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 3,
+     "num": 51,
+     "pilote": "SIMONET Valentin",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4",
+     "t": 73833,
+     "temps": "1:13,833",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 4,
+     "num": 52,
+     "pilote": "GARCES Ronald",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4",
+     "t": 77077,
+     "temps": "1:17,077",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 5,
+     "num": 252,
+     "pilote": "THOMASSET Baptiste",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4",
+     "t": 77259,
+     "temps": "1:17,259",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 6,
+     "num": 70,
+     "pilote": "GAILLARDON Brice",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1",
+     "t": 77515,
+     "temps": "1:17,515",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 7,
+     "num": 82,
+     "pilote": "ASSENAT Emeric",
+     "voiture": "Volkswagen Polo",
+     "grp": "A",
+     "cla": "4",
+     "t": 79651,
+     "temps": "1:19,651",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 8,
+     "num": 58,
+     "pilote": "MALLET Evann",
+     "voiture": "Hyundai Elantra TCR",
+     "grp": "GTTS",
+     "cla": "3",
+     "t": 80121,
+     "temps": "1:20,121",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 9,
+     "num": 270,
+     "pilote": "GAILLARDON Yannick",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1",
+     "t": 80818,
+     "temps": "1:20,818",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 10,
+     "num": 251,
+     "pilote": "KRAFFT Stéphane",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4",
+     "t": 81017,
+     "temps": "1:21,017",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 11,
+     "num": 282,
+     "pilote": "LOMBARDI Enzo",
+     "voiture": "Volkswagen Polo",
+     "grp": "A",
+     "cla": "4",
+     "t": 83408,
+     "temps": "1:23,408",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 12,
+     "num": 130,
+     "pilote": "MARION Philippe",
+     "voiture": "Porsche 991 Cup",
+     "grp": "GTTS",
+     "cla": "4",
+     "t": 83423,
+     "temps": "1:23,423",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 13,
+     "num": 73,
+     "pilote": "RODRIGUEZ Axel",
+     "voiture": "Caterham 340 R",
+     "grp": "GT",
+     "cla": "1",
+     "t": 84626,
+     "temps": "1:24,626",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 14,
+     "num": 91,
+     "pilote": "ROY Jeyson",
+     "voiture": "Renault Clio 3 Cup",
+     "grp": "A",
+     "cla": "3",
+     "t": 84917,
+     "temps": "1:24,917",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 15,
+     "num": 59,
+     "pilote": "MEKERKE Victor",
+     "voiture": "Volkswagen Golf GTI TCR",
+     "grp": "GTTS",
+     "cla": "3",
+     "t": 85091,
+     "temps": "1:25,091",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 16,
+     "num": 71,
+     "pilote": "MALARTRE Rody",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1",
+     "t": 85421,
+     "temps": "1:25,421",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 17,
+     "num": 83,
+     "pilote": "TOUBERT Frédéric",
+     "voiture": "Peugeot 308 Cup",
+     "grp": "A",
+     "cla": "4",
+     "t": 85569,
+     "temps": "1:25,569",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 18,
+     "num": 75,
+     "pilote": "CERET Jules",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1",
+     "t": 86539,
+     "temps": "1:26,539",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 19,
+     "num": 72,
+     "pilote": "BASTIDE Adrien",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1",
+     "t": 86971,
+     "temps": "1:26,971",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 20,
+     "num": 103,
+     "pilote": "RIVES Jean-Francois",
+     "voiture": "BMW M3 E36",
+     "grp": "FN",
+     "cla": "4",
+     "t": 87333,
+     "temps": "1:27,333",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 21,
+     "num": 2103,
+     "pilote": "RIVES Sacha",
+     "voiture": "BMW M3 E36",
+     "grp": "FN",
+     "cla": "4",
+     "t": 87556,
+     "temps": "1:27,556",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 22,
+     "num": 107,
+     "pilote": "CECILLON Nicolas",
+     "voiture": "Renault Clio Williams",
+     "grp": "FN",
+     "cla": "3",
+     "t": 87605,
+     "temps": "1:27,605",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 23,
+     "num": 290,
+     "pilote": "GARCIA Melvyn",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4",
+     "t": 88596,
+     "temps": "1:28,596",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 24,
+     "num": 291,
+     "pilote": "CAILLOT Thierry",
+     "voiture": "Renault Clio",
+     "grp": "A",
+     "cla": "3",
+     "t": 88749,
+     "temps": "1:28,749",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 25,
+     "num": 78,
+     "pilote": "PLAN Guillaume",
+     "voiture": "Mitsubishi Lancer Evo 8",
+     "grp": "FA",
+     "cla": "5",
+     "t": 88909,
+     "temps": "1:28,909",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 26,
+     "num": 265,
+     "pilote": "LATREILLE Matilde",
+     "voiture": "Matra Bagheera",
+     "grp": "FC",
+     "cla": "3",
+     "t": 88966,
+     "temps": "1:28,966",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 27,
+     "num": 69,
+     "pilote": "BELTOISE Vincent",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1",
+     "t": 89200,
+     "temps": "1:29,200",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 28,
+     "num": 100,
+     "pilote": "LALLEMAND Corentin",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2",
+     "t": 89233,
+     "temps": "1:29,233",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 29,
+     "num": 275,
+     "pilote": "KIPPER Ludovic",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1",
+     "t": 89751,
+     "temps": "1:29,751",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 30,
+     "num": 274,
+     "pilote": "MOURIER Henry",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1",
+     "t": 89790,
+     "temps": "1:29,790",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 31,
+     "num": 2130,
+     "pilote": "NOUHEN Kévin",
+     "voiture": "Porsche 991 Cup",
+     "grp": "GTTS",
+     "cla": "4",
+     "t": 89807,
+     "temps": "1:29,807",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 32,
+     "num": 90,
+     "pilote": "VIDAL Nicolas",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4",
+     "t": 89923,
+     "temps": "1:29,923",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 33,
+     "num": 57,
+     "pilote": "LAFONT Jean-Jacques",
+     "voiture": "Porsche 997 GT3 Cup",
+     "grp": "GTTS",
+     "cla": "4",
+     "t": 90092,
+     "temps": "1:30,092",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 34,
+     "num": 118,
+     "pilote": "ANDRIEU Sylvain",
+     "voiture": "Renault Clio 2 RS",
+     "grp": "F2",
+     "cla": "3",
+     "t": 90374,
+     "temps": "1:30,374",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 35,
+     "num": 102,
+     "pilote": "ROUVEIROL Jérôme",
+     "voiture": "Citroën Saxo VTS",
+     "grp": "FA",
+     "cla": "2",
+     "t": 90442,
+     "temps": "1:30,442",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 36,
+     "num": 76,
+     "pilote": "REY ROBERT Guillaume",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1",
+     "t": 90485,
+     "temps": "1:30,485",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 37,
+     "num": 64,
+     "pilote": "CHOQUET Arnaud",
+     "voiture": "Renault Clio V6 Trophy",
+     "grp": "FC",
+     "cla": "4",
+     "t": 91460,
+     "temps": "1:31,460",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 38,
+     "num": 2102,
+     "pilote": "ROUVEIROL Yoris",
+     "voiture": "Citroën Saxo VTS",
+     "grp": "FA",
+     "cla": "2",
+     "t": 91555,
+     "temps": "1:31,555",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 39,
+     "num": 65,
+     "pilote": "LATREILLE Géraldine",
+     "voiture": "Matra Bagheera",
+     "grp": "FC",
+     "cla": "3",
+     "t": 91640,
+     "temps": "1:31,640",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 40,
+     "num": 278,
+     "pilote": "PLAN Jean-Louis",
+     "voiture": "Mitsubishi Lancer Evo VIII",
+     "grp": "FA",
+     "cla": "5",
+     "t": 91811,
+     "temps": "1:31,811",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 41,
+     "num": 292,
+     "pilote": "COLLAVIZZA Benjamin",
+     "voiture": "Renault Clio 3 Cup",
+     "grp": "A",
+     "cla": "3",
+     "t": 92054,
+     "temps": "1:32,054",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 42,
+     "num": 101,
+     "pilote": "LOMBARDI Hugo",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2",
+     "t": 92088,
+     "temps": "1:32,088",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 43,
+     "num": 128,
+     "pilote": "DELOY Cédric",
+     "voiture": "Citroën AX GTI",
+     "grp": "F2",
+     "cla": "1",
+     "t": 92579,
+     "temps": "1:32,579",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 44,
+     "num": 99,
+     "pilote": "FERRUS Raphaël",
+     "voiture": "Peugeot 206 XS",
+     "grp": "A",
+     "cla": "2",
+     "t": 92597,
+     "temps": "1:32,597",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 45,
+     "num": 2100,
+     "pilote": "DOS SANTOS Tristan",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2",
+     "t": 92873,
+     "temps": "1:32,873",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 46,
+     "num": 126,
+     "pilote": "IBANEZ Florian",
+     "voiture": "Peugeot 106",
+     "grp": "F2",
+     "cla": "1",
+     "t": 93098,
+     "temps": "1:33,098",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 47,
+     "num": 60,
+     "pilote": "OTTAVI Bernard",
+     "voiture": "Peugeot RCZ CUP Endurance",
+     "grp": "GTTS",
+     "cla": "2",
+     "t": 93884,
+     "temps": "1:33,884",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 48,
+     "num": 86,
+     "pilote": "MAGNY Pierre",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4",
+     "t": 94049,
+     "temps": "1:34,049",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 49,
+     "num": 287,
+     "pilote": "FRONTIER Bryan",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4",
+     "t": 94080,
+     "temps": "1:34,080",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 50,
+     "num": 2108,
+     "pilote": "PEREZ Bruno",
+     "voiture": "Honda Civic Type R",
+     "grp": "FN",
+     "cla": "3",
+     "t": 94208,
+     "temps": "1:34,208",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 51,
+     "num": 63,
+     "pilote": "VLAHOVITCH Rémy",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2",
+     "t": 94448,
+     "temps": "1:34,448",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 52,
+     "num": 77,
+     "pilote": "HAY Armand",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1",
+     "t": 95664,
+     "temps": "1:35,664",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 53,
+     "num": 66,
+     "pilote": "BABY Rémi",
+     "voiture": "Simca Rally 2",
+     "grp": "FC",
+     "cla": "2",
+     "t": 95823,
+     "temps": "1:35,823",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 54,
+     "num": 124,
+     "pilote": "BONTEMPELLI Florian",
+     "voiture": "Peugeot 106 S16",
+     "grp": "F2",
+     "cla": "2",
+     "t": 96061,
+     "temps": "1:36,061",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 55,
+     "num": 298,
+     "pilote": "MAUROY Matthieu",
+     "voiture": "Renault Twingo",
+     "grp": "A",
+     "cla": "2",
+     "t": 96093,
+     "temps": "1:36,093",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 56,
+     "num": 97,
+     "pilote": "VALLIN Guillaume",
+     "voiture": "Citroën Saxo VTS",
+     "grp": "FA",
+     "cla": "2",
+     "t": 96106,
+     "temps": "1:36,106",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 57,
+     "num": 88,
+     "pilote": "CURE Gérard",
+     "voiture": "Citroën DS3",
+     "grp": "A",
+     "cla": "4",
+     "t": 96825,
+     "temps": "1:36,825",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 58,
+     "num": 302,
+     "pilote": "ROUX-SABLIER Frédéric",
+     "voiture": "Reynard 903",
+     "grp": "VHC DE",
+     "cla": "JD5",
+     "t": 97116,
+     "temps": "1:37,116",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 59,
+     "num": 114,
+     "pilote": "GRES Philippe",
+     "voiture": "Renault 5 Turbo 1",
+     "grp": "F2",
+     "cla": "3",
+     "t": 97221,
+     "temps": "1:37,221",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 60,
+     "num": 113,
+     "pilote": "BELUGOU Eric",
+     "voiture": "Peugeot 106",
+     "grp": "FN",
+     "cla": "1",
+     "t": 97414,
+     "temps": "1:37,414",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 61,
+     "num": 2104,
+     "pilote": "PIEYRE Alban",
+     "voiture": "BMW M3 E36",
+     "grp": "FN",
+     "cla": "4",
+     "t": 97714,
+     "temps": "1:37,714",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 62,
+     "num": 87,
+     "pilote": "JOLY Hugo",
+     "voiture": "Renault Clio RS Line",
+     "grp": "A",
+     "cla": "4",
+     "t": 97741,
+     "temps": "1:37,741",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 63,
+     "num": 263,
+     "pilote": "CHAMBOREDON Matheo",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2",
+     "t": 97825,
+     "temps": "1:37,825",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 64,
+     "num": 105,
+     "pilote": "SEGOND Benoît",
+     "voiture": "Renault Mégane 3 RS",
+     "grp": "FN",
+     "cla": "4",
+     "t": 97909,
+     "temps": "1:37,909",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 65,
+     "num": 62,
+     "pilote": "MASSET Florent",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2",
+     "t": 98270,
+     "temps": "1:38,270",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 66,
+     "num": 2127,
+     "pilote": "CONTE Nicolas",
+     "voiture": "Peugeot 106 XSI",
+     "grp": "F2",
+     "cla": "1",
+     "t": 98692,
+     "temps": "1:38,692",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 67,
+     "num": 85,
+     "pilote": "PASCAL Arnaud",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4",
+     "t": 98875,
+     "temps": "1:38,875",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 68,
+     "num": 262,
+     "pilote": "GARNIER Christophe",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2",
+     "t": 98960,
+     "temps": "1:38,960",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 69,
+     "num": 433,
+     "pilote": "MAHIEU Philippe",
+     "voiture": "Renault Clio Maxi",
+     "grp": "F2",
+     "cla": "3",
+     "t": 98965,
+     "temps": "1:38,965",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 70,
+     "num": 420,
+     "pilote": "DOMERGUE Thomas",
+     "voiture": "Peugeot 106 Rallye",
+     "grp": "A",
+     "cla": "1",
+     "t": 99040,
+     "temps": "1:39,040",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 71,
+     "num": 261,
+     "pilote": "NEULAT Alexandre",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2",
+     "t": 99081,
+     "temps": "1:39,081",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 72,
+     "num": 268,
+     "pilote": "SEGOND Francis",
+     "voiture": "Porsche 996 GT3",
+     "grp": "GT",
+     "cla": "2",
+     "t": 99177,
+     "temps": "1:39,177",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 73,
+     "num": 74,
+     "pilote": "MARIN CUDRAZ Stéphane",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1",
+     "t": 99368,
+     "temps": "1:39,368",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 74,
+     "num": 295,
+     "pilote": "COUTAUD Sébastien",
+     "voiture": "Peugeot 206 RPS",
+     "grp": "A",
+     "cla": "3",
+     "t": 99452,
+     "temps": "1:39,452",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 75,
+     "num": 267,
+     "pilote": "GATT William",
+     "voiture": "Simca Rally 2",
+     "grp": "FC",
+     "cla": "1",
+     "t": 99641,
+     "temps": "1:39,641",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 76,
+     "num": 2109,
+     "pilote": "DELOS David",
+     "voiture": "Citroën Saxo",
+     "grp": "FN",
+     "cla": "2",
+     "t": 100052,
+     "temps": "1:40,052",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 77,
+     "num": 67,
+     "pilote": "GATT Olivier",
+     "voiture": "Simca Rally 2",
+     "grp": "FC",
+     "cla": "1",
+     "t": 100646,
+     "temps": "1:40,646",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 78,
+     "num": 61,
+     "pilote": "COURTADE Grégory",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2",
+     "t": 103264,
+     "temps": "1:43,264",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 79,
+     "num": 93,
+     "pilote": "ANDRE David",
+     "voiture": "Renault Clio Williams",
+     "grp": "FA",
+     "cla": "3",
+     "t": 104450,
+     "temps": "1:44,450",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 80,
+     "num": 53,
+     "pilote": "BRUNET Manuel",
+     "voiture": "Lamborghini Huracan Super Trofeo Evo",
+     "grp": "GTTS",
+     "cla": "4",
+     "t": 104602,
+     "temps": "1:44,602",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 81,
+     "num": 4120,
+     "pilote": "DUMAS Dominique",
+     "voiture": "Peugeot 206 CC",
+     "grp": "F2",
+     "cla": "3",
+     "t": 105419,
+     "temps": "1:45,419",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 82,
+     "num": 115,
+     "pilote": "ROQUIER Bastien",
+     "voiture": "Renault 11 Turbo",
+     "grp": "F2",
+     "cla": "3",
+     "t": 105808,
+     "temps": "1:45,808",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 83,
+     "num": 80,
+     "pilote": "DUBRANA Karine",
+     "voiture": "BMW M3 E36",
+     "grp": "A",
+     "cla": "5",
+     "t": 105977,
+     "temps": "1:45,977",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 84,
+     "num": 304,
+     "pilote": "CADEDDU Thierry",
+     "voiture": "Ford Escort MK2",
+     "grp": "4",
+     "cla": "C5",
+     "t": 106370,
+     "temps": "1:46,370",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 85,
+     "num": 2101,
+     "pilote": "DUSSERE Axel",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2",
+     "t": 106457,
+     "temps": "1:46,457",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 86,
+     "num": 108,
+     "pilote": "FLORES Alyson",
+     "voiture": "Honda Civic Type R",
+     "grp": "FN",
+     "cla": "3",
+     "t": 106713,
+     "temps": "1:46,713",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 87,
+     "num": 125,
+     "pilote": "BUTTAFOGHI Dominique",
+     "voiture": "Peugeot 106",
+     "grp": "F2",
+     "cla": "1",
+     "t": 107415,
+     "temps": "1:47,415",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 88,
+     "num": 117,
+     "pilote": "CAZALENS Joël",
+     "voiture": "Alpine A110",
+     "grp": "F2",
+     "cla": "3",
+     "t": 107808,
+     "temps": "1:47,808",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 89,
+     "num": 494,
+     "pilote": "MALZIEU Joris",
+     "voiture": "Renault Twingo RS",
+     "grp": "A",
+     "cla": "2",
+     "t": 107811,
+     "temps": "1:47,811",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 90,
+     "num": 98,
+     "pilote": "BRAHIC Laurent",
+     "voiture": "Renault Twingo",
+     "grp": "A",
+     "cla": "2",
+     "t": 107872,
+     "temps": "1:47,872",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 91,
+     "num": 68,
+     "pilote": "SEGOND Brice",
+     "voiture": "Porsche 997 GT3",
+     "grp": "GT",
+     "cla": "2",
+     "t": 108043,
+     "temps": "1:48,043",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 92,
+     "num": 112,
+     "pilote": "BALANDRAT Philippe",
+     "voiture": "Citroën AX Sport",
+     "grp": "FN",
+     "cla": "1",
+     "t": 108880,
+     "temps": "1:48,880",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 93,
+     "num": 109,
+     "pilote": "ENJALBERT Thierry",
+     "voiture": "Citroën Saxo",
+     "grp": "FN",
+     "cla": "2",
+     "t": 111336,
+     "temps": "1:51,336",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 94,
+     "num": 123,
+     "pilote": "PANTEL-NIEL Enzo",
+     "voiture": "Peugeot 206",
+     "grp": "F2",
+     "cla": "2",
+     "t": 112101,
+     "temps": "1:52,101",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 95,
+     "num": 127,
+     "pilote": "DHAEYER Alisson",
+     "voiture": "Peugeot 106 XSI",
+     "grp": "F2",
+     "cla": "1",
+     "t": 112325,
+     "temps": "1:52,325",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 96,
+     "num": 106,
+     "pilote": "AUDIGIER Florian",
+     "voiture": "Renault Clio 2 RS",
+     "grp": "FN",
+     "cla": "3",
+     "t": 114446,
+     "temps": "1:54,446",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 97,
+     "num": 92,
+     "pilote": "COLLAVIZZA Thierry",
+     "voiture": "Renault Clio 3 Cup",
+     "grp": "A",
+     "cla": "3",
+     "t": 116128,
+     "temps": "1:56,128",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 98,
+     "num": 111,
+     "pilote": "CROZE René",
+     "voiture": "Peugeot 106 S16",
+     "grp": "N",
+     "cla": "2S",
+     "t": 118833,
+     "temps": "1:58,833",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 99,
+     "num": 84,
+     "pilote": "SIMON Richard",
+     "voiture": "Peugeot 308 Cup",
+     "grp": "A",
+     "cla": "4",
+     "t": 120269,
+     "temps": "2:00,269",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 100,
+     "num": 95,
+     "pilote": "COUDERT Gérard",
+     "voiture": "Peugeot 206 RPS",
+     "grp": "A",
+     "cla": "3",
+     "t": 122161,
+     "temps": "2:02,161",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 101,
+     "num": 110,
+     "pilote": "DIEUDONNE Samuel",
+     "voiture": "Peugeot 106 S16",
+     "grp": "FN",
+     "cla": "2",
+     "t": 122622,
+     "temps": "2:02,622",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 102,
+     "num": 259,
+     "pilote": "CORDONNIER Antoine",
+     "voiture": "Volkswagen Golf GTI TCR",
+     "grp": "GTTS",
+     "cla": "3",
+     "t": 123839,
+     "temps": "2:03,839",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 103,
+     "num": 119,
+     "pilote": "THIERRY Alain",
+     "voiture": "Peugeot 205",
+     "grp": "F2",
+     "cla": "2",
+     "t": 135571,
+     "temps": "2:15,571",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 104,
+     "num": 2117,
+     "pilote": "CAZALENS Laurie",
+     "voiture": "Alpine A110",
+     "grp": "F2",
+     "cla": "3",
+     "t": 154778,
+     "temps": "2:34,778",
+     "serie": "Voitures de Production",
+     "annexes": []
+    }
+   ]
   },
   {
    "es": 901,
@@ -93,6 +1954,2563 @@
   }
  ],
  "final": null,
- "departs": [],
- "maj": "2026-11-29T15:53:39.023Z"
+ "departs": [
+  {
+   "l": 100,
+   "nom": "LISTE DES 159 CONCURRENTS AUTORISES A PRENDRE PART AUX ESSAIS",
+   "ordre": [
+    {
+     "num": 2127,
+     "groupe": "Double monte",
+     "pilote": "CONTE Nicolas",
+     "voiture": "Peugeot 106 XSI",
+     "grp": "F2",
+     "cla": "1"
+    },
+    {
+     "num": 4120,
+     "groupe": "Double monte",
+     "pilote": "DUMAS Dominique",
+     "voiture": "Peugeot 206 CC",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 2117,
+     "groupe": "Double monte",
+     "pilote": "CAZALENS Laurie",
+     "voiture": "Alpine A110",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 267,
+     "groupe": "Double monte",
+     "pilote": "GATT William",
+     "voiture": "Simca Rally 2",
+     "grp": "FC",
+     "cla": "1"
+    },
+    {
+     "num": 265,
+     "groupe": "Double monte",
+     "pilote": "LATREILLE Matilde",
+     "voiture": "Matra Bagheera",
+     "grp": "FC",
+     "cla": "3"
+    },
+    {
+     "num": 2109,
+     "groupe": "Double monte",
+     "pilote": "DELOS David",
+     "voiture": "Citroën Saxo",
+     "grp": "FN",
+     "cla": "2"
+    },
+    {
+     "num": 2108,
+     "groupe": "Double monte",
+     "pilote": "PEREZ Bruno",
+     "voiture": "Honda Civic Type R",
+     "grp": "FN",
+     "cla": "3"
+    },
+    {
+     "num": 2104,
+     "groupe": "Double monte",
+     "pilote": "PIEYRE Alban",
+     "voiture": "BMW M3 E36",
+     "grp": "FN",
+     "cla": "4"
+    },
+    {
+     "num": 2103,
+     "groupe": "Double monte",
+     "pilote": "RIVES Sacha",
+     "voiture": "BMW M3 E36",
+     "grp": "FN",
+     "cla": "4"
+    },
+    {
+     "num": 2102,
+     "groupe": "Double monte",
+     "pilote": "ROUVEIROL Yoris",
+     "voiture": "Citroën Saxo VTS",
+     "grp": "FA",
+     "cla": "2"
+    },
+    {
+     "num": 2101,
+     "groupe": "Double monte",
+     "pilote": "DUSSERE Axel",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 2100,
+     "groupe": "Double monte",
+     "pilote": "DOS SANTOS Tristan",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 298,
+     "groupe": "Double monte",
+     "pilote": "MAUROY Matthieu",
+     "voiture": "Renault Twingo",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 295,
+     "groupe": "Double monte",
+     "pilote": "COUTAUD Sébastien",
+     "voiture": "Peugeot 206 RPS",
+     "grp": "A",
+     "cla": "3"
+    },
+    {
+     "num": 292,
+     "groupe": "Double monte",
+     "pilote": "COLLAVIZZA Benjamin",
+     "voiture": "Renault Clio 3 Cup",
+     "grp": "A",
+     "cla": "3"
+    },
+    {
+     "num": 291,
+     "groupe": "Double monte",
+     "pilote": "CAILLOT Thierry",
+     "voiture": "Renault Clio",
+     "grp": "A",
+     "cla": "3"
+    },
+    {
+     "num": 290,
+     "groupe": "Double monte",
+     "pilote": "GARCIA Melvyn",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 287,
+     "groupe": "Double monte",
+     "pilote": "FRONTIER Bryan",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 282,
+     "groupe": "Double monte",
+     "pilote": "LOMBARDI Enzo",
+     "voiture": "Volkswagen Polo",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 278,
+     "groupe": "Double monte",
+     "pilote": "PLAN Jean-Louis",
+     "voiture": "Mitsubishi Lancer Evo VIII",
+     "grp": "FA",
+     "cla": "5"
+    },
+    {
+     "num": 275,
+     "groupe": "Double monte",
+     "pilote": "KIPPER Ludovic",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 274,
+     "groupe": "Double monte",
+     "pilote": "MOURIER Henry",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 270,
+     "groupe": "Double monte",
+     "pilote": "GAILLARDON Yannick",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 268,
+     "groupe": "Double monte",
+     "pilote": "SEGOND Francis",
+     "voiture": "Porsche 996 GT3",
+     "grp": "GT",
+     "cla": "2"
+    },
+    {
+     "num": 263,
+     "groupe": "Double monte",
+     "pilote": "CHAMBOREDON Matheo",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 262,
+     "groupe": "Double monte",
+     "pilote": "GARNIER Christophe",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 261,
+     "groupe": "Double monte",
+     "pilote": "NEULAT Alexandre",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 259,
+     "groupe": "Double monte",
+     "pilote": "CORDONNIER Antoine",
+     "voiture": "Volkswagen Golf GTI TCR",
+     "grp": "GTTS",
+     "cla": "3"
+    },
+    {
+     "num": 2130,
+     "groupe": "Double monte",
+     "pilote": "NOUHEN Kévin",
+     "voiture": "Porsche 991 Cup",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 252,
+     "groupe": "Double monte",
+     "pilote": "THOMASSET Baptiste",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 251,
+     "groupe": "Double monte",
+     "pilote": "KRAFFT Stéphane",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 250,
+     "groupe": "Double monte",
+     "pilote": "CHATANAY Eva",
+     "voiture": "Tracking RC 02B",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 242,
+     "groupe": "Double monte",
+     "pilote": "LINGUET Cyril",
+     "voiture": "Speedcar GTR",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 241,
+     "groupe": "Double monte",
+     "pilote": "ROSTAING Geoffray",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 237,
+     "groupe": "Double monte",
+     "pilote": "PEREZ Michaël",
+     "voiture": "Norma M20 B",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 234,
+     "groupe": "Double monte",
+     "pilote": "SAINTMARD Antonin",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 224,
+     "groupe": "Double monte",
+     "pilote": "ARVET Patrice",
+     "voiture": "Tatuus Formula Renault 2.0",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 2129,
+     "groupe": "Double monte",
+     "pilote": "DIEBOLD Tom",
+     "voiture": "Tatuus Formula Master",
+     "grp": "DE",
+     "cla": "8"
+    },
+    {
+     "num": 209,
+     "groupe": "Double monte",
+     "pilote": "PEZOT Romain",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A"
+    },
+    {
+     "num": 208,
+     "groupe": "Double monte",
+     "pilote": "ROSSEL Leo",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A"
+    },
+    {
+     "num": 201,
+     "groupe": "Double monte",
+     "pilote": "ROUX Guillem",
+     "voiture": "Nova Proto NP01",
+     "grp": "E2SC",
+     "cla": "2A"
+    },
+    {
+     "num": 205,
+     "groupe": "Double monte",
+     "pilote": "VERDIER Nicolas",
+     "voiture": "Osella PA27",
+     "grp": "E2SC",
+     "cla": "3A"
+    },
+    {
+     "num": 304,
+     "groupe": "VHC : Groupe 4: Grand Tourisme de Compétition",
+     "pilote": "CADEDDU Thierry",
+     "voiture": "Ford Escort MK2",
+     "grp": "4",
+     "cla": "C5"
+    },
+    {
+     "num": 303,
+     "groupe": "VHC Groupes 6/7: Course Biplace",
+     "pilote": "MASSU Lauriane",
+     "voiture": "Tiga SC81",
+     "grp": "6/7",
+     "cla": "C5"
+    },
+    {
+     "num": 302,
+     "groupe": "VHC : Groupes D/E: Course Monoplace",
+     "pilote": "ROUX-SABLIER Frédéric",
+     "voiture": "Reynard 903",
+     "grp": "VHC DE",
+     "cla": "JD5"
+    },
+    {
+     "num": 301,
+     "groupe": "VHC : Groupes D/EK: Course Monoplace Période K",
+     "pilote": "FERRETTI Pascal",
+     "voiture": "Dallara F300",
+     "grp": "VHC DEK",
+     "cla": "F5"
+    },
+    {
+     "num": 128,
+     "groupe": "Groupe F2000",
+     "pilote": "DELOY Cédric",
+     "voiture": "Citroën AX GTI",
+     "grp": "F2",
+     "cla": "1"
+    },
+    {
+     "num": 127,
+     "groupe": "Groupe F2000",
+     "pilote": "DHAEYER Alisson",
+     "voiture": "Peugeot 106 XSI",
+     "grp": "F2",
+     "cla": "1"
+    },
+    {
+     "num": 126,
+     "groupe": "Groupe F2000",
+     "pilote": "IBANEZ Florian",
+     "voiture": "Peugeot 106",
+     "grp": "F2",
+     "cla": "1"
+    },
+    {
+     "num": 125,
+     "groupe": "Groupe F2000",
+     "pilote": "BUTTAFOGHI Dominique",
+     "voiture": "Peugeot 106",
+     "grp": "F2",
+     "cla": "1"
+    },
+    {
+     "num": 124,
+     "groupe": "Groupe F2000",
+     "pilote": "BONTEMPELLI Florian",
+     "voiture": "Peugeot 106 S16",
+     "grp": "F2",
+     "cla": "2"
+    },
+    {
+     "num": 123,
+     "groupe": "Groupe F2000",
+     "pilote": "PANTEL-NIEL Enzo",
+     "voiture": "Peugeot 206",
+     "grp": "F2",
+     "cla": "2"
+    },
+    {
+     "num": 121,
+     "groupe": "Groupe F2000",
+     "pilote": "MABILON Rémi",
+     "voiture": "Citroën Saxo",
+     "grp": "F2",
+     "cla": "2"
+    },
+    {
+     "num": 119,
+     "groupe": "Groupe F2000",
+     "pilote": "THIERRY Alain",
+     "voiture": "Peugeot 205",
+     "grp": "F2",
+     "cla": "2"
+    },
+    {
+     "num": 433,
+     "groupe": "Groupe F2000",
+     "pilote": "MAHIEU Philippe",
+     "voiture": "Renault Clio Maxi",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 432,
+     "groupe": "Groupe F2000",
+     "pilote": "GODART Damien",
+     "voiture": "Renault Mégane",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 118,
+     "groupe": "Groupe F2000",
+     "pilote": "ANDRIEU Sylvain",
+     "voiture": "Renault Clio 2 RS",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 117,
+     "groupe": "Groupe F2000",
+     "pilote": "CAZALENS Joël",
+     "voiture": "Alpine A110",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 115,
+     "groupe": "Groupe F2000",
+     "pilote": "ROQUIER Bastien",
+     "voiture": "Renault 11 Turbo",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 114,
+     "groupe": "Groupe F2000",
+     "pilote": "GRES Philippe",
+     "voiture": "Renault 5 Turbo 1",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 67,
+     "groupe": "Groupe FC",
+     "pilote": "GATT Olivier",
+     "voiture": "Simca Rally 2",
+     "grp": "FC",
+     "cla": "1"
+    },
+    {
+     "num": 66,
+     "groupe": "Groupe FC",
+     "pilote": "BABY Rémi",
+     "voiture": "Simca Rally 2",
+     "grp": "FC",
+     "cla": "2"
+    },
+    {
+     "num": 65,
+     "groupe": "Groupe FC",
+     "pilote": "LATREILLE Géraldine",
+     "voiture": "Matra Bagheera",
+     "grp": "FC",
+     "cla": "3"
+    },
+    {
+     "num": 64,
+     "groupe": "Groupe FC",
+     "pilote": "CHOQUET Arnaud",
+     "voiture": "Renault Clio V6 Trophy",
+     "grp": "FC",
+     "cla": "4"
+    },
+    {
+     "num": 113,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "BELUGOU Eric",
+     "voiture": "Peugeot 106",
+     "grp": "FN",
+     "cla": "1"
+    },
+    {
+     "num": 112,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "BALANDRAT Philippe",
+     "voiture": "Citroën AX Sport",
+     "grp": "FN",
+     "cla": "1"
+    },
+    {
+     "num": 110,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "DIEUDONNE Samuel",
+     "voiture": "Peugeot 106 S16",
+     "grp": "FN",
+     "cla": "2"
+    },
+    {
+     "num": 109,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "ENJALBERT Thierry",
+     "voiture": "Citroën Saxo",
+     "grp": "FN",
+     "cla": "2"
+    },
+    {
+     "num": 111,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "CROZE René",
+     "voiture": "Peugeot 106 S16",
+     "grp": "N",
+     "cla": "2S"
+    },
+    {
+     "num": 108,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "FLORES Alyson",
+     "voiture": "Honda Civic Type R",
+     "grp": "FN",
+     "cla": "3"
+    },
+    {
+     "num": 107,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "CECILLON Nicolas",
+     "voiture": "Renault Clio Williams",
+     "grp": "FN",
+     "cla": "3"
+    },
+    {
+     "num": 106,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "AUDIGIER Florian",
+     "voiture": "Renault Clio 2 RS",
+     "grp": "FN",
+     "cla": "3"
+    },
+    {
+     "num": 105,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "SEGOND Benoît",
+     "voiture": "Renault Mégane 3 RS",
+     "grp": "FN",
+     "cla": "4"
+    },
+    {
+     "num": 103,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "RIVES Jean-Francois",
+     "voiture": "BMW M3 E36",
+     "grp": "FN",
+     "cla": "4"
+    },
+    {
+     "num": 420,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "DOMERGUE Thomas",
+     "voiture": "Peugeot 106 Rallye",
+     "grp": "A",
+     "cla": "1"
+    },
+    {
+     "num": 494,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "MALZIEU Joris",
+     "voiture": "Renault Twingo RS",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 102,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "ROUVEIROL Jérôme",
+     "voiture": "Citroën Saxo VTS",
+     "grp": "FA",
+     "cla": "2"
+    },
+    {
+     "num": 101,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "LOMBARDI Hugo",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 100,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "LALLEMAND Corentin",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 99,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "FERRUS Raphaël",
+     "voiture": "Peugeot 206 XS",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 98,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "BRAHIC Laurent",
+     "voiture": "Renault Twingo",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 97,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "VALLIN Guillaume",
+     "voiture": "Citroën Saxo VTS",
+     "grp": "FA",
+     "cla": "2"
+    },
+    {
+     "num": 95,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "COUDERT Gérard",
+     "voiture": "Peugeot 206 RPS",
+     "grp": "A",
+     "cla": "3"
+    },
+    {
+     "num": 93,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "ANDRE David",
+     "voiture": "Renault Clio Williams",
+     "grp": "FA",
+     "cla": "3"
+    },
+    {
+     "num": 92,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "COLLAVIZZA Thierry",
+     "voiture": "Renault Clio 3 Cup",
+     "grp": "A",
+     "cla": "3"
+    },
+    {
+     "num": 91,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "ROY Jeyson",
+     "voiture": "Renault Clio 3 Cup",
+     "grp": "A",
+     "cla": "3"
+    },
+    {
+     "num": 90,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "VIDAL Nicolas",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 88,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "CURE Gérard",
+     "voiture": "Citroën DS3",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 87,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "JOLY Hugo",
+     "voiture": "Renault Clio RS Line",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 86,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "MAGNY Pierre",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 85,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "PASCAL Arnaud",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 84,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "SIMON Richard",
+     "voiture": "Peugeot 308 Cup",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 83,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "TOUBERT Frédéric",
+     "voiture": "Peugeot 308 Cup",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 82,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "ASSENAT Emeric",
+     "voiture": "Volkswagen Polo",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 80,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "DUBRANA Karine",
+     "voiture": "BMW M3 E36",
+     "grp": "A",
+     "cla": "5"
+    },
+    {
+     "num": 78,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "PLAN Guillaume",
+     "voiture": "Mitsubishi Lancer Evo 8",
+     "grp": "FA",
+     "cla": "5"
+    },
+    {
+     "num": 77,
+     "groupe": "Groupe GT Sport",
+     "pilote": "HAY Armand",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 76,
+     "groupe": "Groupe GT Sport",
+     "pilote": "REY ROBERT Guillaume",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 75,
+     "groupe": "Groupe GT Sport",
+     "pilote": "CERET Jules",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 74,
+     "groupe": "Groupe GT Sport",
+     "pilote": "MARIN CUDRAZ Stéphane",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 73,
+     "groupe": "Groupe GT Sport",
+     "pilote": "RODRIGUEZ Axel",
+     "voiture": "Caterham 340 R",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 72,
+     "groupe": "Groupe GT Sport",
+     "pilote": "BASTIDE Adrien",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 71,
+     "groupe": "Groupe GT Sport",
+     "pilote": "MALARTRE Rody",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 70,
+     "groupe": "Groupe GT Sport",
+     "pilote": "GAILLARDON Brice",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 69,
+     "groupe": "Groupe GT Sport",
+     "pilote": "BELTOISE Vincent",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 68,
+     "groupe": "Groupe GT Sport",
+     "pilote": "SEGOND Brice",
+     "voiture": "Porsche 997 GT3",
+     "grp": "GT",
+     "cla": "2"
+    },
+    {
+     "num": 63,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "VLAHOVITCH Rémy",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 62,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "MASSET Florent",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 61,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "COURTADE Grégory",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 60,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "OTTAVI Bernard",
+     "voiture": "Peugeot RCZ CUP Endurance",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 59,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "MEKERKE Victor",
+     "voiture": "Volkswagen Golf GTI TCR",
+     "grp": "GTTS",
+     "cla": "3"
+    },
+    {
+     "num": 58,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "MALLET Evann",
+     "voiture": "Hyundai Elantra TCR",
+     "grp": "GTTS",
+     "cla": "3"
+    },
+    {
+     "num": 130,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "MARION Philippe",
+     "voiture": "Porsche 991 Cup",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 57,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "LAFONT Jean-Jacques",
+     "voiture": "Porsche 997 GT3 Cup",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 54,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "GIALDINI Ethan",
+     "voiture": "Ginetta GT2",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 53,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "BRUNET Manuel",
+     "voiture": "Lamborghini Huracan Super Trofeo Evo",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 52,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "GARCES Ronald",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 51,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "SIMONET Valentin",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 10,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "CABIROU Loris",
+     "voiture": "Lamborghini Huracan Super Trofeo",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 50,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "CHATANAY Eric",
+     "voiture": "Tracking RC 02B",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 49,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "DHUGUES Pierre",
+     "voiture": "Silver Car S3",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 48,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "REBOUL Michel",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 47,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "THOMAS Baptiste",
+     "voiture": "Speedcar GTR",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 45,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "RECORDIER Jean-Marie",
+     "voiture": "BRC B59",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 44,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "MONZIOLS Johan",
+     "voiture": "BRC B49",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 43,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "MIAZGOWSKI Gilles",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 42,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "OLIVIER Quentin",
+     "voiture": "Speedcar GTR",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 41,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "LINGUET Clément",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 40,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "SECHI Theo",
+     "voiture": "BRC 05",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 38,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "VAUTRIN Eric",
+     "voiture": "Norma M20 F Evo",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 37,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "POTHIN Enzo",
+     "voiture": "Norma M20 B",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 36,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "BASSET Maxime",
+     "voiture": "Merlin MP 23",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 35,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "BASSET Quentin",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 34,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "HUBERT Tony",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 31,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "BOUCHE Lucas",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 30,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "GUILLAUMARD David",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 29,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "CAMPI Pascal",
+     "voiture": "Osella PA 21S",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 28,
+     "groupe": "Groupe DE",
+     "pilote": "BRUN Didier",
+     "voiture": "Schuebel FormulaBMW",
+     "grp": "DE",
+     "cla": "1"
+    },
+    {
+     "num": 415,
+     "groupe": "Groupe DE",
+     "pilote": "CAMBIAGGI Stefan",
+     "voiture": "Tatuus Formule Renault",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 27,
+     "groupe": "Groupe DE",
+     "pilote": "GARCIN Lucas",
+     "voiture": "Tatuus Formula Renault",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 24,
+     "groupe": "Groupe DE",
+     "pilote": "LAFOSSE Elodie",
+     "voiture": "Tatuus Formula Renault 2.0",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 23,
+     "groupe": "Groupe DE",
+     "pilote": "PITTON Anais",
+     "voiture": "Tatuus Formula Renault 2.0",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 22,
+     "groupe": "Groupe DE",
+     "pilote": "MEJAK Romain",
+     "voiture": "Tatuus Formula Renault",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 21,
+     "groupe": "Groupe DE",
+     "pilote": "DAUGA Kévin",
+     "voiture": "Tatuus Formula Renault 2.0",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 19,
+     "groupe": "Groupe DE",
+     "pilote": "LUGARDON Laurent",
+     "voiture": "Dallara F303",
+     "grp": "DE",
+     "cla": "5S"
+    },
+    {
+     "num": 18,
+     "groupe": "Groupe DE",
+     "pilote": "FORNY Lilian",
+     "voiture": "Dallara F302",
+     "grp": "DE",
+     "cla": "5S"
+    },
+    {
+     "num": 17,
+     "groupe": "Groupe DE",
+     "pilote": "FIERRO Nicolas",
+     "voiture": "Dallara F311",
+     "grp": "DE",
+     "cla": "5S"
+    },
+    {
+     "num": 16,
+     "groupe": "Groupe DE",
+     "pilote": "GELLY Romain",
+     "voiture": "Dallara F308",
+     "grp": "DE",
+     "cla": "5S"
+    },
+    {
+     "num": 12,
+     "groupe": "Groupe DE",
+     "pilote": "BOUCHE Julien",
+     "voiture": "Reynard 99 L",
+     "grp": "DE",
+     "cla": "6"
+    },
+    {
+     "num": 129,
+     "groupe": "Groupe DE",
+     "pilote": "DIEBOLD David",
+     "voiture": "Tatuus Formula Master",
+     "grp": "DE",
+     "cla": "8"
+    },
+    {
+     "num": 11,
+     "groupe": "Groupe E2SC",
+     "pilote": "TOSETTO Frédéric",
+     "voiture": "Wolf Thunder GB08",
+     "grp": "E2SC",
+     "cla": "1A"
+    },
+    {
+     "num": 9,
+     "groupe": "Groupe E2SC",
+     "pilote": "JACQUOT Jérôme",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A"
+    },
+    {
+     "num": 8,
+     "groupe": "Groupe E2SC",
+     "pilote": "MARCILLAC Arnaud",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A"
+    },
+    {
+     "num": 1,
+     "groupe": "Groupe E2SC",
+     "pilote": "DUMAS Romain",
+     "voiture": "Nova Proto NP01",
+     "grp": "E2SC",
+     "cla": "2A"
+    },
+    {
+     "num": 5,
+     "groupe": "Groupe E2SC",
+     "pilote": "BELLIERES Franck",
+     "voiture": "Osella PA27",
+     "grp": "E2SC",
+     "cla": "3A"
+    },
+    {
+     "num": 3,
+     "groupe": "Groupe E2SC",
+     "pilote": "JACQMIN Sébastien",
+     "voiture": "Nova Proto NP01 Turbo Emap",
+     "grp": "E2SC",
+     "cla": "3A"
+    },
+    {
+     "num": 7,
+     "groupe": "Groupe E2SC",
+     "pilote": "JEAN Guillaume",
+     "voiture": "Nova Proto NP01",
+     "grp": "E2SC",
+     "cla": "3B"
+    },
+    {
+     "num": 6,
+     "groupe": "Groupe E2SC",
+     "pilote": "GUTH Samuel",
+     "voiture": "Nova Proto NP01 Mugen",
+     "grp": "E2SC",
+     "cla": "3B"
+    },
+    {
+     "num": 4,
+     "groupe": "Groupe E2SC",
+     "pilote": "TORSELLINI Mirko",
+     "voiture": "Nova Proto NP01 1.7 Turbo",
+     "grp": "E2SC",
+     "cla": "3B"
+    }
+   ]
+  },
+  {
+   "l": 200,
+   "nom": "LISTE DES 159 CONCURRENTS AUTORISES A PRENDRE PART A LA COURSE",
+   "ordre": [
+    {
+     "num": 2127,
+     "groupe": "Double monte",
+     "pilote": "CONTE Nicolas",
+     "voiture": "Peugeot 106 XSI",
+     "grp": "F2",
+     "cla": "1"
+    },
+    {
+     "num": 4120,
+     "groupe": "Double monte",
+     "pilote": "DUMAS Dominique",
+     "voiture": "Peugeot 206 CC",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 2117,
+     "groupe": "Double monte",
+     "pilote": "CAZALENS Laurie",
+     "voiture": "Alpine A110",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 267,
+     "groupe": "Double monte",
+     "pilote": "GATT William",
+     "voiture": "Simca Rally 2",
+     "grp": "FC",
+     "cla": "1"
+    },
+    {
+     "num": 265,
+     "groupe": "Double monte",
+     "pilote": "LATREILLE Matilde",
+     "voiture": "Matra Bagheera",
+     "grp": "FC",
+     "cla": "3"
+    },
+    {
+     "num": 2109,
+     "groupe": "Double monte",
+     "pilote": "DELOS David",
+     "voiture": "Citroën Saxo",
+     "grp": "FN",
+     "cla": "2"
+    },
+    {
+     "num": 2108,
+     "groupe": "Double monte",
+     "pilote": "PEREZ Bruno",
+     "voiture": "Honda Civic Type R",
+     "grp": "FN",
+     "cla": "3"
+    },
+    {
+     "num": 2104,
+     "groupe": "Double monte",
+     "pilote": "PIEYRE Alban",
+     "voiture": "BMW M3 E36",
+     "grp": "FN",
+     "cla": "4"
+    },
+    {
+     "num": 2103,
+     "groupe": "Double monte",
+     "pilote": "RIVES Sacha",
+     "voiture": "BMW M3 E36",
+     "grp": "FN",
+     "cla": "4"
+    },
+    {
+     "num": 2102,
+     "groupe": "Double monte",
+     "pilote": "ROUVEIROL Yoris",
+     "voiture": "Citroën Saxo VTS",
+     "grp": "FA",
+     "cla": "2"
+    },
+    {
+     "num": 2101,
+     "groupe": "Double monte",
+     "pilote": "DUSSERE Axel",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 2100,
+     "groupe": "Double monte",
+     "pilote": "DOS SANTOS Tristan",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 298,
+     "groupe": "Double monte",
+     "pilote": "MAUROY Matthieu",
+     "voiture": "Renault Twingo",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 295,
+     "groupe": "Double monte",
+     "pilote": "COUTAUD Sébastien",
+     "voiture": "Peugeot 206 RPS",
+     "grp": "A",
+     "cla": "3"
+    },
+    {
+     "num": 292,
+     "groupe": "Double monte",
+     "pilote": "COLLAVIZZA Benjamin",
+     "voiture": "Renault Clio 3 Cup",
+     "grp": "A",
+     "cla": "3"
+    },
+    {
+     "num": 291,
+     "groupe": "Double monte",
+     "pilote": "CAILLOT Thierry",
+     "voiture": "Renault Clio",
+     "grp": "A",
+     "cla": "3"
+    },
+    {
+     "num": 290,
+     "groupe": "Double monte",
+     "pilote": "GARCIA Melvyn",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 287,
+     "groupe": "Double monte",
+     "pilote": "FRONTIER Bryan",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 282,
+     "groupe": "Double monte",
+     "pilote": "LOMBARDI Enzo",
+     "voiture": "Volkswagen Polo",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 278,
+     "groupe": "Double monte",
+     "pilote": "PLAN Jean-Louis",
+     "voiture": "Mitsubishi Lancer Evo VIII",
+     "grp": "FA",
+     "cla": "5"
+    },
+    {
+     "num": 275,
+     "groupe": "Double monte",
+     "pilote": "KIPPER Ludovic",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 274,
+     "groupe": "Double monte",
+     "pilote": "MOURIER Henry",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 270,
+     "groupe": "Double monte",
+     "pilote": "GAILLARDON Yannick",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 268,
+     "groupe": "Double monte",
+     "pilote": "SEGOND Francis",
+     "voiture": "Porsche 996 GT3",
+     "grp": "GT",
+     "cla": "2"
+    },
+    {
+     "num": 263,
+     "groupe": "Double monte",
+     "pilote": "CHAMBOREDON Matheo",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 262,
+     "groupe": "Double monte",
+     "pilote": "GARNIER Christophe",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 261,
+     "groupe": "Double monte",
+     "pilote": "NEULAT Alexandre",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 259,
+     "groupe": "Double monte",
+     "pilote": "CORDONNIER Antoine",
+     "voiture": "Volkswagen Golf GTI TCR",
+     "grp": "GTTS",
+     "cla": "3"
+    },
+    {
+     "num": 2130,
+     "groupe": "Double monte",
+     "pilote": "NOUHEN Kévin",
+     "voiture": "Porsche 991 Cup",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 252,
+     "groupe": "Double monte",
+     "pilote": "THOMASSET Baptiste",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 251,
+     "groupe": "Double monte",
+     "pilote": "KRAFFT Stéphane",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 250,
+     "groupe": "Double monte",
+     "pilote": "CHATANAY Eva",
+     "voiture": "Tracking RC 02B",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 242,
+     "groupe": "Double monte",
+     "pilote": "LINGUET Cyril",
+     "voiture": "Speedcar GTR",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 241,
+     "groupe": "Double monte",
+     "pilote": "ROSTAING Geoffray",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 237,
+     "groupe": "Double monte",
+     "pilote": "PEREZ Michaël",
+     "voiture": "Norma M20 B",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 234,
+     "groupe": "Double monte",
+     "pilote": "SAINTMARD Antonin",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 224,
+     "groupe": "Double monte",
+     "pilote": "ARVET Patrice",
+     "voiture": "Tatuus Formula Renault 2.0",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 2129,
+     "groupe": "Double monte",
+     "pilote": "DIEBOLD Tom",
+     "voiture": "Tatuus Formula Master",
+     "grp": "DE",
+     "cla": "8"
+    },
+    {
+     "num": 209,
+     "groupe": "Double monte",
+     "pilote": "PEZOT Romain",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A"
+    },
+    {
+     "num": 208,
+     "groupe": "Double monte",
+     "pilote": "ROSSEL Leo",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A"
+    },
+    {
+     "num": 201,
+     "groupe": "Double monte",
+     "pilote": "ROUX Guillem",
+     "voiture": "Nova Proto NP01",
+     "grp": "E2SC",
+     "cla": "2A"
+    },
+    {
+     "num": 205,
+     "groupe": "Double monte",
+     "pilote": "VERDIER Nicolas",
+     "voiture": "Osella PA27",
+     "grp": "E2SC",
+     "cla": "3A"
+    },
+    {
+     "num": 304,
+     "groupe": "VHC : Groupe 4: Grand Tourisme de Compétition",
+     "pilote": "CADEDDU Thierry",
+     "voiture": "Ford Escort MK2",
+     "grp": "4",
+     "cla": "C5"
+    },
+    {
+     "num": 303,
+     "groupe": "VHC Groupes 6/7: Course Biplace",
+     "pilote": "MASSU Lauriane",
+     "voiture": "Tiga SC81",
+     "grp": "6/7",
+     "cla": "C5"
+    },
+    {
+     "num": 302,
+     "groupe": "VHC : Groupes D/E: Course Monoplace",
+     "pilote": "ROUX-SABLIER Frédéric",
+     "voiture": "Reynard 903",
+     "grp": "VHC DE",
+     "cla": "JD5"
+    },
+    {
+     "num": 301,
+     "groupe": "VHC : Groupes D/EK: Course Monoplace Période K",
+     "pilote": "FERRETTI Pascal",
+     "voiture": "Dallara F300",
+     "grp": "VHC DEK",
+     "cla": "F5"
+    },
+    {
+     "num": 128,
+     "groupe": "Groupe F2000",
+     "pilote": "DELOY Cédric",
+     "voiture": "Citroën AX GTI",
+     "grp": "F2",
+     "cla": "1"
+    },
+    {
+     "num": 127,
+     "groupe": "Groupe F2000",
+     "pilote": "DHAEYER Alisson",
+     "voiture": "Peugeot 106 XSI",
+     "grp": "F2",
+     "cla": "1"
+    },
+    {
+     "num": 126,
+     "groupe": "Groupe F2000",
+     "pilote": "IBANEZ Florian",
+     "voiture": "Peugeot 106",
+     "grp": "F2",
+     "cla": "1"
+    },
+    {
+     "num": 125,
+     "groupe": "Groupe F2000",
+     "pilote": "BUTTAFOGHI Dominique",
+     "voiture": "Peugeot 106",
+     "grp": "F2",
+     "cla": "1"
+    },
+    {
+     "num": 124,
+     "groupe": "Groupe F2000",
+     "pilote": "BONTEMPELLI Florian",
+     "voiture": "Peugeot 106 S16",
+     "grp": "F2",
+     "cla": "2"
+    },
+    {
+     "num": 123,
+     "groupe": "Groupe F2000",
+     "pilote": "PANTEL-NIEL Enzo",
+     "voiture": "Peugeot 206",
+     "grp": "F2",
+     "cla": "2"
+    },
+    {
+     "num": 121,
+     "groupe": "Groupe F2000",
+     "pilote": "MABILON Rémi",
+     "voiture": "Citroën Saxo",
+     "grp": "F2",
+     "cla": "2"
+    },
+    {
+     "num": 119,
+     "groupe": "Groupe F2000",
+     "pilote": "THIERRY Alain",
+     "voiture": "Peugeot 205",
+     "grp": "F2",
+     "cla": "2"
+    },
+    {
+     "num": 433,
+     "groupe": "Groupe F2000",
+     "pilote": "MAHIEU Philippe",
+     "voiture": "Renault Clio Maxi",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 432,
+     "groupe": "Groupe F2000",
+     "pilote": "GODART Damien",
+     "voiture": "Renault Mégane",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 118,
+     "groupe": "Groupe F2000",
+     "pilote": "ANDRIEU Sylvain",
+     "voiture": "Renault Clio 2 RS",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 117,
+     "groupe": "Groupe F2000",
+     "pilote": "CAZALENS Joël",
+     "voiture": "Alpine A110",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 115,
+     "groupe": "Groupe F2000",
+     "pilote": "ROQUIER Bastien",
+     "voiture": "Renault 11 Turbo",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 114,
+     "groupe": "Groupe F2000",
+     "pilote": "GRES Philippe",
+     "voiture": "Renault 5 Turbo 1",
+     "grp": "F2",
+     "cla": "3"
+    },
+    {
+     "num": 67,
+     "groupe": "Groupe FC",
+     "pilote": "GATT Olivier",
+     "voiture": "Simca Rally 2",
+     "grp": "FC",
+     "cla": "1"
+    },
+    {
+     "num": 66,
+     "groupe": "Groupe FC",
+     "pilote": "BABY Rémi",
+     "voiture": "Simca Rally 2",
+     "grp": "FC",
+     "cla": "2"
+    },
+    {
+     "num": 65,
+     "groupe": "Groupe FC",
+     "pilote": "LATREILLE Géraldine",
+     "voiture": "Matra Bagheera",
+     "grp": "FC",
+     "cla": "3"
+    },
+    {
+     "num": 64,
+     "groupe": "Groupe FC",
+     "pilote": "CHOQUET Arnaud",
+     "voiture": "Renault Clio V6 Trophy",
+     "grp": "FC",
+     "cla": "4"
+    },
+    {
+     "num": 113,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "BELUGOU Eric",
+     "voiture": "Peugeot 106",
+     "grp": "FN",
+     "cla": "1"
+    },
+    {
+     "num": 112,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "BALANDRAT Philippe",
+     "voiture": "Citroën AX Sport",
+     "grp": "FN",
+     "cla": "1"
+    },
+    {
+     "num": 110,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "DIEUDONNE Samuel",
+     "voiture": "Peugeot 106 S16",
+     "grp": "FN",
+     "cla": "2"
+    },
+    {
+     "num": 109,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "ENJALBERT Thierry",
+     "voiture": "Citroën Saxo",
+     "grp": "FN",
+     "cla": "2"
+    },
+    {
+     "num": 111,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "CROZE René",
+     "voiture": "Peugeot 106 S16",
+     "grp": "N",
+     "cla": "2S"
+    },
+    {
+     "num": 108,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "FLORES Alyson",
+     "voiture": "Honda Civic Type R",
+     "grp": "FN",
+     "cla": "3"
+    },
+    {
+     "num": 107,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "CECILLON Nicolas",
+     "voiture": "Renault Clio Williams",
+     "grp": "FN",
+     "cla": "3"
+    },
+    {
+     "num": 106,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "AUDIGIER Florian",
+     "voiture": "Renault Clio 2 RS",
+     "grp": "FN",
+     "cla": "3"
+    },
+    {
+     "num": 105,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "SEGOND Benoît",
+     "voiture": "Renault Mégane 3 RS",
+     "grp": "FN",
+     "cla": "4"
+    },
+    {
+     "num": 103,
+     "groupe": "Groupes N et FN confondus",
+     "pilote": "RIVES Jean-Francois",
+     "voiture": "BMW M3 E36",
+     "grp": "FN",
+     "cla": "4"
+    },
+    {
+     "num": 420,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "DOMERGUE Thomas",
+     "voiture": "Peugeot 106 Rallye",
+     "grp": "A",
+     "cla": "1"
+    },
+    {
+     "num": 494,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "MALZIEU Joris",
+     "voiture": "Renault Twingo RS",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 102,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "ROUVEIROL Jérôme",
+     "voiture": "Citroën Saxo VTS",
+     "grp": "FA",
+     "cla": "2"
+    },
+    {
+     "num": 101,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "LOMBARDI Hugo",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 100,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "LALLEMAND Corentin",
+     "voiture": "Peugeot 208",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 99,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "FERRUS Raphaël",
+     "voiture": "Peugeot 206 XS",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 98,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "BRAHIC Laurent",
+     "voiture": "Renault Twingo",
+     "grp": "A",
+     "cla": "2"
+    },
+    {
+     "num": 97,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "VALLIN Guillaume",
+     "voiture": "Citroën Saxo VTS",
+     "grp": "FA",
+     "cla": "2"
+    },
+    {
+     "num": 95,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "COUDERT Gérard",
+     "voiture": "Peugeot 206 RPS",
+     "grp": "A",
+     "cla": "3"
+    },
+    {
+     "num": 93,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "ANDRE David",
+     "voiture": "Renault Clio Williams",
+     "grp": "FA",
+     "cla": "3"
+    },
+    {
+     "num": 92,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "COLLAVIZZA Thierry",
+     "voiture": "Renault Clio 3 Cup",
+     "grp": "A",
+     "cla": "3"
+    },
+    {
+     "num": 91,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "ROY Jeyson",
+     "voiture": "Renault Clio 3 Cup",
+     "grp": "A",
+     "cla": "3"
+    },
+    {
+     "num": 90,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "VIDAL Nicolas",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 88,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "CURE Gérard",
+     "voiture": "Citroën DS3",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 87,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "JOLY Hugo",
+     "voiture": "Renault Clio RS Line",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 86,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "MAGNY Pierre",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 85,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "PASCAL Arnaud",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 84,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "SIMON Richard",
+     "voiture": "Peugeot 308 Cup",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 83,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "TOUBERT Frédéric",
+     "voiture": "Peugeot 308 Cup",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 82,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "ASSENAT Emeric",
+     "voiture": "Volkswagen Polo",
+     "grp": "A",
+     "cla": "4"
+    },
+    {
+     "num": 80,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "DUBRANA Karine",
+     "voiture": "BMW M3 E36",
+     "grp": "A",
+     "cla": "5"
+    },
+    {
+     "num": 78,
+     "groupe": "Groupes A et FA confondus",
+     "pilote": "PLAN Guillaume",
+     "voiture": "Mitsubishi Lancer Evo 8",
+     "grp": "FA",
+     "cla": "5"
+    },
+    {
+     "num": 77,
+     "groupe": "Groupe GT Sport",
+     "pilote": "HAY Armand",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 76,
+     "groupe": "Groupe GT Sport",
+     "pilote": "REY ROBERT Guillaume",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 75,
+     "groupe": "Groupe GT Sport",
+     "pilote": "CERET Jules",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 74,
+     "groupe": "Groupe GT Sport",
+     "pilote": "MARIN CUDRAZ Stéphane",
+     "voiture": "Caterham Roadsport",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 73,
+     "groupe": "Groupe GT Sport",
+     "pilote": "RODRIGUEZ Axel",
+     "voiture": "Caterham 340 R",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 72,
+     "groupe": "Groupe GT Sport",
+     "pilote": "BASTIDE Adrien",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 71,
+     "groupe": "Groupe GT Sport",
+     "pilote": "MALARTRE Rody",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 70,
+     "groupe": "Groupe GT Sport",
+     "pilote": "GAILLARDON Brice",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 69,
+     "groupe": "Groupe GT Sport",
+     "pilote": "BELTOISE Vincent",
+     "voiture": "Caterham 420 R",
+     "grp": "GT",
+     "cla": "1"
+    },
+    {
+     "num": 68,
+     "groupe": "Groupe GT Sport",
+     "pilote": "SEGOND Brice",
+     "voiture": "Porsche 997 GT3",
+     "grp": "GT",
+     "cla": "2"
+    },
+    {
+     "num": 63,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "VLAHOVITCH Rémy",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 62,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "MASSET Florent",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 61,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "COURTADE Grégory",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 60,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "OTTAVI Bernard",
+     "voiture": "Peugeot RCZ CUP Endurance",
+     "grp": "GTTS",
+     "cla": "2"
+    },
+    {
+     "num": 59,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "MEKERKE Victor",
+     "voiture": "Volkswagen Golf GTI TCR",
+     "grp": "GTTS",
+     "cla": "3"
+    },
+    {
+     "num": 58,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "MALLET Evann",
+     "voiture": "Hyundai Elantra TCR",
+     "grp": "GTTS",
+     "cla": "3"
+    },
+    {
+     "num": 130,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "MARION Philippe",
+     "voiture": "Porsche 991 Cup",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 57,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "LAFONT Jean-Jacques",
+     "voiture": "Porsche 997 GT3 Cup",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 54,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "GIALDINI Ethan",
+     "voiture": "Ginetta GT2",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 53,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "BRUNET Manuel",
+     "voiture": "Lamborghini Huracan Super Trofeo Evo",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 52,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "GARCES Ronald",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 51,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "SIMONET Valentin",
+     "voiture": "Renault R.S.01",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 10,
+     "groupe": "GT & Tourisme Spéciales",
+     "pilote": "CABIROU Loris",
+     "voiture": "Lamborghini Huracan Super Trofeo",
+     "grp": "GTTS",
+     "cla": "4"
+    },
+    {
+     "num": 50,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "CHATANAY Eric",
+     "voiture": "Tracking RC 02B",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 49,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "DHUGUES Pierre",
+     "voiture": "Silver Car S3",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 48,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "REBOUL Michel",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 47,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "THOMAS Baptiste",
+     "voiture": "Speedcar GTR",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 45,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "RECORDIER Jean-Marie",
+     "voiture": "BRC B59",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 44,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "MONZIOLS Johan",
+     "voiture": "BRC B49",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 43,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "MIAZGOWSKI Gilles",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 42,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "OLIVIER Quentin",
+     "voiture": "Speedcar GTR",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 41,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "LINGUET Clément",
+     "voiture": "BRC 05 Evo",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 40,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "SECHI Theo",
+     "voiture": "BRC 05",
+     "grp": "CM",
+     "cla": ""
+    },
+    {
+     "num": 38,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "VAUTRIN Eric",
+     "voiture": "Norma M20 F Evo",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 37,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "POTHIN Enzo",
+     "voiture": "Norma M20 B",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 36,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "BASSET Maxime",
+     "voiture": "Merlin MP 23",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 35,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "BASSET Quentin",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 34,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "HUBERT Tony",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 31,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "BOUCHE Lucas",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 30,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "GUILLAUMARD David",
+     "voiture": "Norma M20 FC",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 29,
+     "groupe": "Groupes CM CNF et CN confondus",
+     "pilote": "CAMPI Pascal",
+     "voiture": "Osella PA 21S",
+     "grp": "CN",
+     "cla": "2"
+    },
+    {
+     "num": 28,
+     "groupe": "Groupe DE",
+     "pilote": "BRUN Didier",
+     "voiture": "Schuebel FormulaBMW",
+     "grp": "DE",
+     "cla": "1"
+    },
+    {
+     "num": 415,
+     "groupe": "Groupe DE",
+     "pilote": "CAMBIAGGI Stefan",
+     "voiture": "Tatuus Formule Renault",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 27,
+     "groupe": "Groupe DE",
+     "pilote": "GARCIN Lucas",
+     "voiture": "Tatuus Formula Renault",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 24,
+     "groupe": "Groupe DE",
+     "pilote": "LAFOSSE Elodie",
+     "voiture": "Tatuus Formula Renault 2.0",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 23,
+     "groupe": "Groupe DE",
+     "pilote": "PITTON Anais",
+     "voiture": "Tatuus Formula Renault 2.0",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 22,
+     "groupe": "Groupe DE",
+     "pilote": "MEJAK Romain",
+     "voiture": "Tatuus Formula Renault",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 21,
+     "groupe": "Groupe DE",
+     "pilote": "DAUGA Kévin",
+     "voiture": "Tatuus Formula Renault 2.0",
+     "grp": "DE",
+     "cla": "7"
+    },
+    {
+     "num": 19,
+     "groupe": "Groupe DE",
+     "pilote": "LUGARDON Laurent",
+     "voiture": "Dallara F303",
+     "grp": "DE",
+     "cla": "5S"
+    },
+    {
+     "num": 18,
+     "groupe": "Groupe DE",
+     "pilote": "FORNY Lilian",
+     "voiture": "Dallara F302",
+     "grp": "DE",
+     "cla": "5S"
+    },
+    {
+     "num": 17,
+     "groupe": "Groupe DE",
+     "pilote": "FIERRO Nicolas",
+     "voiture": "Dallara F311",
+     "grp": "DE",
+     "cla": "5S"
+    },
+    {
+     "num": 16,
+     "groupe": "Groupe DE",
+     "pilote": "GELLY Romain",
+     "voiture": "Dallara F308",
+     "grp": "DE",
+     "cla": "5S"
+    },
+    {
+     "num": 12,
+     "groupe": "Groupe DE",
+     "pilote": "BOUCHE Julien",
+     "voiture": "Reynard 99 L",
+     "grp": "DE",
+     "cla": "6"
+    },
+    {
+     "num": 129,
+     "groupe": "Groupe DE",
+     "pilote": "DIEBOLD David",
+     "voiture": "Tatuus Formula Master",
+     "grp": "DE",
+     "cla": "8"
+    },
+    {
+     "num": 11,
+     "groupe": "Groupe E2SC",
+     "pilote": "TOSETTO Frédéric",
+     "voiture": "Wolf Thunder GB08",
+     "grp": "E2SC",
+     "cla": "1A"
+    },
+    {
+     "num": 9,
+     "groupe": "Groupe E2SC",
+     "pilote": "JACQUOT Jérôme",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A"
+    },
+    {
+     "num": 8,
+     "groupe": "Groupe E2SC",
+     "pilote": "MARCILLAC Arnaud",
+     "voiture": "Nova Proto NP03",
+     "grp": "E2SC",
+     "cla": "1A"
+    },
+    {
+     "num": 1,
+     "groupe": "Groupe E2SC",
+     "pilote": "DUMAS Romain",
+     "voiture": "Nova Proto NP01",
+     "grp": "E2SC",
+     "cla": "2A"
+    },
+    {
+     "num": 5,
+     "groupe": "Groupe E2SC",
+     "pilote": "BELLIERES Franck",
+     "voiture": "Osella PA27",
+     "grp": "E2SC",
+     "cla": "3A"
+    },
+    {
+     "num": 3,
+     "groupe": "Groupe E2SC",
+     "pilote": "JACQMIN Sébastien",
+     "voiture": "Nova Proto NP01 Turbo Emap",
+     "grp": "E2SC",
+     "cla": "3A"
+    },
+    {
+     "num": 7,
+     "groupe": "Groupe E2SC",
+     "pilote": "JEAN Guillaume",
+     "voiture": "Nova Proto NP01",
+     "grp": "E2SC",
+     "cla": "3B"
+    },
+    {
+     "num": 6,
+     "groupe": "Groupe E2SC",
+     "pilote": "GUTH Samuel",
+     "voiture": "Nova Proto NP01 Mugen",
+     "grp": "E2SC",
+     "cla": "3B"
+    },
+    {
+     "num": 4,
+     "groupe": "Groupe E2SC",
+     "pilote": "TORSELLINI Mirko",
+     "voiture": "Nova Proto NP01 1.7 Turbo",
+     "grp": "E2SC",
+     "cla": "3B"
+    }
+   ]
+  }
+ ],
+ "maj": "2026-12-06T09:40:45.044Z"
 }
