@@ -5,7 +5,7 @@
  "sousTitre": "6 décembre 2026",
  "statut": "En direct",
  "etat": 1,
- "version": "639321611185000000",
+ "version": "639321617884633333",
  "debut": "2026-12-05",
  "fin": "2026-12-06",
  "programme": [
@@ -3780,6 +3780,18 @@
    "lignes": [
     {
      "pos": 1,
+     "num": 291,
+     "pilote": "CAILLOT Thierry",
+     "voiture": "Renault Clio",
+     "grp": "A",
+     "cla": "3",
+     "t": 85665,
+     "temps": "1:25,665",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 2,
      "num": 2104,
      "pilote": "PIEYRE Alban",
      "voiture": "BMW M3 E36",
@@ -3791,7 +3803,7 @@
      "annexes": []
     },
     {
-     "pos": 2,
+     "pos": 3,
      "num": 2108,
      "pilote": "PEREZ Bruno",
      "voiture": "Honda Civic Type R",
@@ -3803,7 +3815,7 @@
      "annexes": []
     },
     {
-     "pos": 3,
+     "pos": 4,
      "num": 2100,
      "pilote": "DOS SANTOS Tristan",
      "voiture": "Peugeot 208",
@@ -3815,7 +3827,7 @@
      "annexes": []
     },
     {
-     "pos": 4,
+     "pos": 5,
      "num": 2102,
      "pilote": "ROUVEIROL Yoris",
      "voiture": "Citroën Saxo VTS",
@@ -3827,7 +3839,7 @@
      "annexes": []
     },
     {
-     "pos": 5,
+     "pos": 6,
      "num": 265,
      "pilote": "LATREILLE Matilde",
      "voiture": "Matra Bagheera",
@@ -3839,7 +3851,43 @@
      "annexes": []
     },
     {
-     "pos": 6,
+     "pos": 7,
+     "num": 263,
+     "pilote": "CHAMBOREDON Matheo",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2",
+     "t": 90025,
+     "temps": "1:30,025",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 8,
+     "num": 2109,
+     "pilote": "DELOS David",
+     "voiture": "Citroën Saxo",
+     "grp": "FN",
+     "cla": "2",
+     "t": 90795,
+     "temps": "1:30,795",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 9,
+     "num": 261,
+     "pilote": "NEULAT Alexandre",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2",
+     "t": 90910,
+     "temps": "1:30,910",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 10,
      "num": 2127,
      "pilote": "CONTE Nicolas",
      "voiture": "Peugeot 106 XSI",
@@ -3851,7 +3899,31 @@
      "annexes": []
     },
     {
-     "pos": 7,
+     "pos": 11,
+     "num": 290,
+     "pilote": "GARCIA Melvyn",
+     "voiture": "Peugeot 208 GT Line",
+     "grp": "A",
+     "cla": "4",
+     "t": 91346,
+     "temps": "1:31,346",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 12,
+     "num": 262,
+     "pilote": "GARNIER Christophe",
+     "voiture": "Funcup",
+     "grp": "GTTS",
+     "cla": "2",
+     "t": 91544,
+     "temps": "1:31,544",
+     "serie": "Voitures de Production",
+     "annexes": []
+    },
+    {
+     "pos": 13,
      "num": 2101,
      "pilote": "DUSSERE Axel",
      "voiture": "Peugeot 208",
@@ -3863,7 +3935,7 @@
      "annexes": []
     },
     {
-     "pos": 8,
+     "pos": 14,
      "num": 4120,
      "pilote": "DUMAS Dominique",
      "voiture": "Peugeot 206 CC",
@@ -3875,7 +3947,7 @@
      "annexes": []
     },
     {
-     "pos": 9,
+     "pos": 15,
      "num": 2117,
      "pilote": "CAZALENS Laurie",
      "voiture": "Alpine A110",
@@ -6458,5 +6530,5 @@
    ]
   }
  ],
- "maj": "2026-12-06T12:38:49.122Z"
+ "maj": "2026-12-06T12:50:08.902Z"
 }
