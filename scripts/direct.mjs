@@ -17,7 +17,7 @@ const DIRECT_TOUTES = 5000;                      // publication de live.json (br
 const DOSSIER_DIRECT = "/tmp/direct";
 
 const parisJour = () => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris" }).format(new Date());
-const parisHeure = () => +new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", hour12: false }).format(new Date());
+const parisHeure = () => +new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).find((p) => p.type === "hour").value;
 const lireJson = (f, d = null) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
 
 function envoyer(message) {
